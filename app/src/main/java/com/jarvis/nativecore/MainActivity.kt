@@ -196,4 +196,64 @@ class MainActivity : AppCompatActivity() {
             .putBoolean("stealth_active", stealthActive)
             .apply()
     }
+
+    private fun appendOutput(msg: String) {
+        runOnUiThread {
+            try {
+                val tvField = this.javaClass.declaredFields.firstOrNull {
+                    android.widget.TextView::class.java.isAssignableFrom(it.type)
+                }
+                if (tvField != null) {
+                    tvField.isAccessible = true
+                    val tv = tvField.get(this) as? android.widget.TextView
+                    if (tv != null) {
+                        val cur = tv.text?.toString().orEmpty()
+                        tv.text = if (cur.isBlank()) msg else "$cur\n$msg"
+                    }
+                }
+            } catch (_: Exception) {}
+        }
+    }
+
+    private fun callBridge(path: String, payloadJson: String?, onDone: (Boolean, String) -> Unit) {
+        Thread {
+            try {
+                val conn = (java.net.URL("http://127.0.0.1:8765$path").openConnection() as java.net.HttpURLConnection).apply {
+                    requestMethod = if (payloadJson != null) "POST" else "GET"
+                    connectTimeout = 3000
+                    readTimeout = 60000
+                    if (payloadJson != null) {
+                        doOutput = true
+                        setRequestProperty("Content-Type", "application/json; charset=utf-8")
+                        outputStream.use { it.write(payloadJson.toByteArray(Charsets.UTF_8)) }
+                    }
+                }
+                val ok = conn.responseCode in 200..299
+                val body = conn.inputStream.bufferedReader().use { it.readText() }
+                conn.disconnect()
+                val reply = try { org.json.JSONObject(body).optString("reply", body) } catch (_: Exception) { body }
+                runOnUiThread { onDone(ok, reply) }
+            } catch (e: Exception) {
+                runOnUiThread { onDone(false, "Bridge offline (8765): ${e.message}") }
+            }
+        }.start()
+    }
+
+    private fun syncModuleState(moduleId: String, enabled: Boolean) {
+        Thread {
+            try {
+                val payload = "{\"module\":\"$moduleId\",\"enabled\":$enabled}"
+                val conn = (java.net.URL("http://127.0.0.1:8765/module").openConnection() as java.net.HttpURLConnection).apply {
+                    requestMethod = "POST"
+                    connectTimeout = 2500
+                    readTimeout = 5000
+                    doOutput = true
+                    setRequestProperty("Content-Type", "application/json; charset=utf-8")
+                    outputStream.use { it.write(payload.toByteArray(Charsets.UTF_8)) }
+                }
+                conn.responseCode
+                conn.disconnect()
+            } catch (_: Exception) {}
+        }.start()
+    }
 }

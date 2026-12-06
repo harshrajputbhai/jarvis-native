@@ -120,4 +120,22 @@ class ModulesActivity : AppCompatActivity() {
         scroll.addView(container)
         setContentView(scroll)
     }
+
+    private fun syncModuleState(moduleId: String, enabled: Boolean) {
+        Thread {
+            try {
+                val payload = "{\"module\":\"$moduleId\",\"enabled\":$enabled}"
+                val conn = (java.net.URL("http://127.0.0.1:8765/module").openConnection() as java.net.HttpURLConnection).apply {
+                    requestMethod = "POST"
+                    connectTimeout = 2500
+                    readTimeout = 5000
+                    doOutput = true
+                    setRequestProperty("Content-Type", "application/json; charset=utf-8")
+                    outputStream.use { it.write(payload.toByteArray(Charsets.UTF_8)) }
+                }
+                conn.responseCode
+                conn.disconnect()
+            } catch (_: Exception) {}
+        }.start()
+    }
 }
