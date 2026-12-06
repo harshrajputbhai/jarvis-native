@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.jarvis.nativecore">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <application
+        android:allowBackup="true"
+        android:label="JARVIS OS"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.JarvisNative"
+        android:usesCleartextTraffic="true">
+
+        <activity
+            android:name=".SwarmM08Activity"
+            android:exported="false" />
+
+        <activity
+            android:name=".UiShellM04Activity"
+            android:exported="false" />
+
+        <activity
+            android:name=".HardwareM03Activity"
+            android:exported="false" />
+
+        <activity
+            android:name=".OrchestratorM02Activity"
+            android:exported="false" />
+
+        <activity
+            android:name=".KernelM01Activity"
+            android:exported="false" />
+
+        <activity
+            android:name=".SpatialM12Activity"
+            android:exported="false" />
+
+        <activity
+            android:name=".RadarM11Activity"
+            android:exported="false" />
+
+        <activity
+            android:name=".HealthM17Activity"
+            android:exported="false" />
+
+        <activity
+            android:name=".GamingM15Activity"
+            android:exported="false" />
+
+        <activity
+            android:name=".LabM13Activity"
+            android:exported="false" />
+
+        <activity
+            android:name=".FactoryM07Activity"
+            android:exported="false" />
+
+        <activity
+            android:name=".CreatorM10Activity"
+            android:exported="false" />
+
+        <activity
+            android:name=".DailyHubM09Activity"
+            android:exported="false" />
+
+        <activity
+            android:name=".AutopilotM16Activity"
+            android:exported="false" />
+
+        <activity
+            android:name=".FinanceM18Activity"
+            android:exported="false" />
+
+        <activity
+            android:name=".SecurityM14Activity"
+            android:exported="false" />
+
+        <activity
+            android:name=".StudySuiteActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".Vault5TbActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".CustomizationActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".ModulesActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+    </application>
+</manifest>
