@@ -1,6 +1,7 @@
 package com.jarvis.nativecore
 
 import android.content.Context
+import android.content.Intent
 import android.graphics.Color
 import android.os.Bundle
 import android.view.ViewGroup
@@ -16,24 +17,24 @@ class ModulesActivity : AppCompatActivity() {
 
         val prefs = getSharedPreferences("jarvis_modules_state", Context.MODE_PRIVATE)
         val moduleList = listOf(
-            "M01 • Kernel",
-            "M02 • Orchestrator",
-            "M03 • Hardware",
-            "M04 • UI Shell",
-            "M05 • Vault",
-            "M06 • Factory",
-            "M07 • Daily Hub",
-            "M08 • Creator",
-            "M09 • Radar",
-            "M10 • Spatial",
-            "M11 • Lab",
-            "M12 • Security",
-            "M13 • Gaming",
-            "M14 • Autopilot",
-            "M15 • Health",
-            "M16 • Finance",
-            "M17 • Memory",
-            "M18 • Bridge Sync"
+            Triple("M01", "Kernel", "KernelM01Activity"),
+            Triple("M02", "Orchestrator", "OrchestratorM02Activity"),
+            Triple("M03", "Hardware", "HardwareM03Activity"),
+            Triple("M04", "UI Shell", "UIShellM04Activity"),
+            Triple("M05", "Vault", "VaultM05Activity"),
+            Triple("M06", "Factory", "FactoryM06Activity"),
+            Triple("M07", "Daily Hub", "DailyHubM07Activity"),
+            Triple("M08", "Creator", "CreatorM08Activity"),
+            Triple("M09", "Radar", "RadarM09Activity"),
+            Triple("M10", "Spatial", "SpatialM10Activity"),
+            Triple("M11", "Lab", "LabM11Activity"),
+            Triple("M12", "Security", "SecurityM12Activity"),
+            Triple("M13", "Gaming", "GamingM13Activity"),
+            Triple("M14", "Autopilot", "AutopilotM14Activity"),
+            Triple("M15", "Health", "HealthM15Activity"),
+            Triple("M16", "Finance", "FinanceM16Activity"),
+            Triple("M17", "Memory", "MemoryM17Activity"),
+            Triple("M18", "Bridge Sync", "BridgeSyncM18Activity")
         )
 
         val scroll = ScrollView(this).apply {
@@ -46,58 +47,74 @@ class ModulesActivity : AppCompatActivity() {
 
         val container = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setPadding(36, 48, 36, 64)
-            layoutParams = ViewGroup.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT,
-                ViewGroup.LayoutParams.WRAP_CONTENT
-            )
+            setPadding(32, 44, 32, 64)
         }
 
         val title = TextView(this).apply {
-            text = "18 MEGA-MODULES • NATIVE ON/OFF MATRIX"
+            text = "18 MEGA-MODULES • NATIVE MATRIX"
             setTextColor(Color.parseColor("#E6EEFF"))
             textSize = 20f
-            setPadding(0, 0, 0, 12)
+            setPadding(0, 0, 0, 8)
         }
 
         val subtitle = TextView(this).apply {
-            text = "Tap any module to toggle ON/OFF (Saved locally)"
+            text = "Toggle ON/OFF or Open module • Ollama & Wikipedia OFF"
             setTextColor(Color.parseColor("#7AA2F7"))
-            textSize = 14f
-            setPadding(0, 0, 0, 28)
+            textSize = 13f
+            setPadding(0, 0, 0, 24)
         }
 
         container.addView(title)
         container.addView(subtitle)
 
-        for (item in moduleList) {
-            val codeName = item.substringBefore(" • ")
-            val isOn = prefs.getBoolean(codeName, false)
+        for ((codeId, name, actClass) in moduleList) {
+            val isOn = prefs.getBoolean(codeId, false)
 
-            val btn = Button(this).apply {
-                text = "$item  [" + (if (isOn) "ON" else "OFF") + "]"
-                setTextColor(Color.WHITE)
-                textSize = 15f
-                setBackgroundColor(
-                    Color.parseColor(if (isOn) "#1E40AF" else "#161B26")
-                )
+            val row = LinearLayout(this).apply {
+                orientation = LinearLayout.HORIZONTAL
                 val lp = LinearLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT,
                     ViewGroup.LayoutParams.WRAP_CONTENT
                 ).apply {
-                    setMargins(0, 0, 0, 18)
+                    setMargins(0, 0, 0, 16)
                 }
                 layoutParams = lp
+            }
+
+            val toggleBtn = Button(this).apply {
+                text = "$codeId • $name [" + (if (isOn) "ON" else "OFF") + "]"
+                setTextColor(Color.WHITE)
+                textSize = 13f
+                setBackgroundColor(Color.parseColor(if (isOn) "#1E40AF" else "#161B26"))
+                layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f).apply {
+                    setMargins(0, 0, 12, 0)
+                }
                 setOnClickListener {
-                    val nextState = !prefs.getBoolean(codeName, false)
-                    prefs.edit().putBoolean(codeName, nextState).apply()
-                    text = "$item  [" + (if (nextState) "ON" else "OFF") + "]"
-                    setBackgroundColor(
-                        Color.parseColor(if (nextState) "#1E40AF" else "#161B26")
-                    )
+                    val nextState = !prefs.getBoolean(codeId, false)
+                    prefs.edit().putBoolean(codeId, nextState).apply()
+                    text = "$codeId • $name [" + (if (nextState) "ON" else "OFF") + "]"
+                    setBackgroundColor(Color.parseColor(if (nextState) "#1E40AF" else "#161B26"))
                 }
             }
-            container.addView(btn)
+
+            val openBtn = Button(this).apply {
+                text = "Open"
+                setTextColor(Color.WHITE)
+                textSize = 13f
+                setBackgroundColor(Color.parseColor("#2563EB"))
+                layoutParams = LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.WRAP_CONTENT,
+                    ViewGroup.LayoutParams.WRAP_CONTENT
+                )
+                setOnClickListener {
+                    val cls = Class.forName("com.jarvis.nativecore.$actClass")
+                    startActivity(Intent(this@ModulesActivity, cls))
+                }
+            }
+
+            row.addView(toggleBtn)
+            row.addView(openBtn)
+            container.addView(row)
         }
 
         scroll.addView(container)

@@ -1,29 +1,19 @@
-import http.server
 import json
-import os
-import socketserver
-from datetime import datetime
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
 
 HOST = "127.0.0.1"
 PORT = 8765
-LOG_DIR = os.path.expanduser("~/jarvis_native/bridge_logs")
-os.makedirs(LOG_DIR, exist_ok=True)
-LOG_FILE = os.path.join(LOG_DIR, "bridge_events.jsonl")
+DATA_DIR = Path.home() / "jarvis_native" / "bridge_data"
+DATA_DIR.mkdir(parents=True, exist_ok=True)
+MEM_FILE = DATA_DIR / "memory.jsonl"
+
+DISABLED_PROVIDERS = {"ollama", "wikipedia"}
 
 
-def write_event(event_type: str, payload: dict):
-    record = {
-        "timestamp": datetime.now().isoformat(),
-        "event": event_type,
-        "data": payload,
-    }
-    with open(LOG_FILE, "a", encoding="utf-8") as f:
-        f.write(json.dumps(record, ensure_ascii=False) + "\n")
-
-
-class JarvisBridgeHandler(http.server.BaseHTTPRequestHandler):
-    def _send_json(self, code: int, body: dict):
-        raw = json.dumps(body, ensure_ascii=False).encode("utf-8")
+class JarvisBridgeHandler(BaseHTTPRequestHandler):
+    def _send_json(self, code: int, payload: dict):
+        raw = json.dumps(payload).encode("utf-8")
         self.send_response(code)
         self.send_header("Content-Type", "application/json; charset=utf-8")
         self.send_header("Content-Length", str(len(raw)))
@@ -31,46 +21,53 @@ class JarvisBridgeHandler(http.server.BaseHTTPRequestHandler):
         self.wfile.write(raw)
 
     def do_GET(self):
-        if self.path == "/health":
-            write_event("health_ping", {"status": "ok"})
+        if self.path in ("/", "/ping", "/status"):
             self._send_json(200, {
-                "status": "online",
-                "bridge": "JARVIS Native Bridge",
+                "ok": True,
+                "service": "jarvis-bridge",
                 "host": HOST,
                 "port": PORT,
-                "storage_policy": "local_light_5tb_drive_archive",
-                "excluded": ["wikipedia", "ollama"],
+                "ollama_enabled": False,
+                "wikipedia_enabled": False,
             })
-        else:
-            self._send_json(404, {"status": "error", "message": "Endpoint not found"})
+            return
+        self._send_json(404, {"ok": False, "error": "Not found"})
 
     def do_POST(self):
         length = int(self.headers.get("Content-Length", "0"))
-        raw_body = self.rfile.read(length).decode("utf-8") if length > 0 else "{}"
+        body_raw = self.rfile.read(length).decode("utf-8", errors="replace") if length > 0 else "{}"
         try:
-            parsed = json.loads(raw_body)
+            data = json.loads(body_raw)
         except json.JSONDecodeError:
-            parsed = {"raw": raw_body}
+            data = {"text": body_raw}
 
-        if self.path == "/command":
-            write_event("command", parsed)
-            self._send_json(200, {
-                "status": "accepted",
-                "received": parsed,
-            })
-        else:
-            self._send_json(404, {"status": "error", "message": "Endpoint not found"})
+        text = str(data.get("text", "")).strip()
+        lower = text.lower()
+        for blocked in DISABLED_PROVIDERS:
+            if blocked in lower:
+                self._send_json(200, {
+                    "ok": False,
+                    "blocked": blocked,
+                    "reply": f"{blocked.capitalize()} is disabled by policy.",
+                })
+                return
 
-    def log_message(self, format, *args):
-        return
+        with MEM_FILE.open("a", encoding="utf-8") as f:
+            f.write(json.dumps({"path": self.path, "data": data}, ensure_ascii=False) + "\n")
+
+        self._send_json(200, {
+            "ok": True,
+            "path": self.path,
+            "echo": text,
+            "saved_to": str(MEM_FILE),
+        })
 
 
-class ReusableTCPServer(socketserver.TCPServer):
-    allow_reuse_address = True
+def main():
+    server = ThreadingHTTPServer((HOST, PORT), JarvisBridgeHandler)
+    print(f"JARVIS Bridge listening on http://{HOST}:{PORT} (Ollama=OFF, Wikipedia=OFF)")
+    server.serve_forever()
 
 
 if __name__ == "__main__":
-    write_event("bridge_start", {"host": HOST, "port": PORT})
-    print(f"JARVIS Native Bridge running at http://{HOST}:{PORT}/health")
-    with ReusableTCPServer((HOST, PORT), JarvisBridgeHandler) as httpd:
-        httpd.serve_forever()
+    main()

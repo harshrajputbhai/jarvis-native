@@ -101,5 +101,20 @@
             </intent-filter>
         </activity>
 
+            <activity android:name=".UIShellM04Activity" android:exported="false" />
+        <activity android:name=".VaultM05Activity" android:exported="false" />
+        <activity android:name=".FactoryM06Activity" android:exported="false" />
+        <activity android:name=".DailyHubM07Activity" android:exported="false" />
+        <activity android:name=".CreatorM08Activity" android:exported="false" />
+        <activity android:name=".RadarM09Activity" android:exported="false" />
+        <activity android:name=".SpatialM10Activity" android:exported="false" />
+        <activity android:name=".LabM11Activity" android:exported="false" />
+        <activity android:name=".SecurityM12Activity" android:exported="false" />
+        <activity android:name=".GamingM13Activity" android:exported="false" />
+        <activity android:name=".AutopilotM14Activity" android:exported="false" />
+        <activity android:name=".HealthM15Activity" android:exported="false" />
+        <activity android:name=".FinanceM16Activity" android:exported="false" />
+        <activity android:name=".MemoryM17Activity" android:exported="false" />
+        <activity android:name=".BridgeSyncM18Activity" android:exported="false" />
     </application>
 </manifest>
