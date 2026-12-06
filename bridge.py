@@ -1,32 +1,44 @@
 import json
+import re
 import urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from api_pool import ask_pool, load_keys
+from api_pool import ask_multi_pool, pool_stats
+from manage_keys import load_cfg
 
 HOST = "127.0.0.1"
 PORT = 8765
-OLLAMA_URL = "http://127.0.0.1:11434/api/generate"
-DEFAULT_1B_MODEL = "llama3.2:1b"
 MEM_FILE = Path.home() / "jarvis_native" / "bridge_data" / "memory.jsonl"
 MEM_FILE.parent.mkdir(parents=True, exist_ok=True)
 
 
-def ask_local_1b(prompt: str, model: str = DEFAULT_1B_MODEL) -> str:
+def parse_model_prefix(prompt: str) -> tuple[str | None, str]:
+    m = re.match(r"^(?:model:|use\s+model\s+)([^\s]+)\s+([\s\S]*)$", prompt.strip(), flags=re.I)
+    if m:
+        return m.group(1).strip(), m.group(2).strip()
+    return None, prompt.strip()
+
+
+def ask_local_1b(prompt: str, model_override: str | None = None) -> str:
+    cfg = load_cfg()
+    base = str(cfg.get("local_url") or "http://127.0.0.1:11434").rstrip("/")
+    model = model_override or str(cfg.get("local_1b_model") or "llama3.2:1b")
     payload = json.dumps({
         "model": model,
         "prompt": prompt,
         "stream": False,
     }).encode("utf-8")
     req = urllib.request.Request(
-        OLLAMA_URL,
+        f"{base}/api/generate",
         data=payload,
         headers={"Content-Type": "application/json"},
         method="POST",
     )
     with urllib.request.urlopen(req, timeout=60) as resp:
         data = json.loads(resp.read().decode("utf-8"))
-    return data.get("response") or "Empty 1B response."
+    if data.get("error"):
+        raise RuntimeError(str(data["error"]))
+    return f"[{model}] {data.get('response') or 'Empty 1B response.'}"
 
 
 class BridgeHandler(BaseHTTPRequestHandler):
@@ -39,10 +51,11 @@ class BridgeHandler(BaseHTTPRequestHandler):
         self.wfile.write(raw)
 
     def do_GET(self):
-        _, keys = load_keys()
+        st = pool_stats()
         self._send(200, {
             "ok": True,
-            "reply": f"Bridge ON (8765) | 1B: {DEFAULT_1B_MODEL} | Keys: {len(keys)}",
+            "reply": f"Bridge ON (8765) | 1B: {st['local_1b_model']} | Total Keys: {st['total_keys']}",
+            "stats": st,
         })
 
     def do_POST(self):
@@ -53,14 +66,16 @@ class BridgeHandler(BaseHTTPRequestHandler):
         low = text.lower()
 
         if low.startswith("1b:") or low.startswith("local:"):
-            prompt = text.split(":", 1)[1].strip()
+            body = text.split(":", 1)[1].strip()
+            m_name, clean_q = parse_model_prefix(body)
             try:
-                reply = f"[{DEFAULT_1B_MODEL}] {ask_local_1b(prompt)}"
+                reply = ask_local_1b(clean_q, m_name)
             except Exception as e:
-                reply = f"1B error (11434 check karein): {e}"
+                reply = f"1B error (ollama serve 11434 check karein): {e}"
         elif low.startswith("api:") or low.startswith("pool:"):
-            prompt = text.split(":", 1)[1].strip()
-            reply = ask_pool(prompt)
+            body = text.split(":", 1)[1].strip()
+            m_name, clean_q = parse_model_prefix(body)
+            reply = ask_multi_pool(clean_q, custom_model=m_name)
         else:
             reply = f"Saved: {text}"
 
