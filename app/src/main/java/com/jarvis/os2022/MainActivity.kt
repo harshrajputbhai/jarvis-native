@@ -483,6 +483,52 @@ class MainActivity : Activity() {
                     postBridge("/ethsec", payload) { res -> logLine(res) }
                     return
                 }
+                low == "chrono timeline" -> {
+                    logLine(FullOsKernelHyper2.chronoTimeline(this))
+                    return
+                }
+                low.startsWith("chrono mark ") -> {
+                    val rest = q.substring(12).trim()
+                    val sp = rest.indexOf(' ')
+                    if (sp > 0) {
+                        logLine(FullOsKernelHyper2.chronoMark(this, rest.substring(0, sp), rest.substring(sp + 1)))
+                    } else {
+                        logLine("Usage: chrono mark <label> <note>")
+                    }
+                    return
+                }
+                low == "kv list" -> {
+                    logLine(FullOsKernelHyper2.kvList(this))
+                    return
+                }
+                low.startsWith("kv set ") -> {
+                    val rest = q.substring(7).trim()
+                    val eq = rest.indexOf('=')
+                    if (eq > 0) {
+                        logLine(FullOsKernelHyper2.kvSet(this, rest.substring(0, eq), rest.substring(eq + 1)))
+                    } else {
+                        logLine("Usage: kv set <key>=<value>")
+                    }
+                    return
+                }
+                low.startsWith("kv get ") -> {
+                    logLine(FullOsKernelHyper2.kvGet(this, q.substring(7)))
+                    return
+                }
+                low.startsWith("kv grep ") -> {
+                    logLine(FullOsKernelHyper2.kvGrep(this, q.substring(8)))
+                    return
+                }
+                low.startsWith("net probe ") -> {
+                    val parts = q.substring(10).trim().split(Regex("\\s+"))
+                    val host = parts.getOrElse(0) { "" }
+                    val port = parts.getOrElse(1) { "443" }.toIntOrNull() ?: 443
+                    Thread {
+                        val res = FullOsKernelHyper2.netProbe(host, port)
+                        runOnUiThread { logLine(res) }
+                    }.start()
+                    return
+                }
                 low == "arc status" -> {
                     logLine(FullOsKernelStark.arcStatus(this))
                     return
