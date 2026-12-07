@@ -484,6 +484,26 @@ class MainActivity : Activity() {
                     postBridge("/ethsec", payload) { res -> logLine(res) }
                     return
                 }
+                low == "hw probe" -> {
+                    logLine(FullOsKernelRich.hwProbe(this))
+                    return
+                }
+                low == "os stats" -> {
+                    logLine(FullOsKernelRich.osStats(this))
+                    return
+                }
+                low == "clip list" -> {
+                    logLine(FullOsKernelRich.clipList())
+                    return
+                }
+                low == "clip pop" -> {
+                    logLine(FullOsKernelRich.clipPop(this))
+                    return
+                }
+                low.startsWith("clip push ") -> {
+                    logLine(FullOsKernelRich.clipPush(this, q.substring(10)))
+                    return
+                }
                 low == "mega status" -> {
                     logLine(FullOsKernelMegaScale.megaStatus(this))
                     return
