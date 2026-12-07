@@ -541,6 +541,43 @@ class MainActivity : Activity() {
                     logLine(FullOsKernelDenseCore.atomQuery(this, q.substring(11)))
                     return
                 }
+                low == "os doctor_full" -> {
+                    logLine(FullOsKernelFutureProof.doctorFull(this))
+                    return
+                }
+                low == "bridge list" -> {
+                    logLine(FullOsKernelFutureProof.bridgeList(this))
+                    return
+                }
+                low.startsWith("bridge register ") -> {
+                    val rest = q.substring(16).trim()
+                    val eq = rest.indexOf('=')
+                    if (eq > 0) {
+                        logLine(FullOsKernelFutureProof.bridgeRegister(this, rest.substring(0, eq), rest.substring(eq + 1)))
+                    } else {
+                        logLine("Usage: bridge register <name>=<http://...>")
+                    }
+                    return
+                }
+                low.startsWith("bridge call ") -> {
+                    val rest = q.substring(12).trim()
+                    val sp = rest.indexOf(' ')
+                    val epName = if (sp > 0) rest.substring(0, sp) else rest
+                    val body = if (sp > 0) rest.substring(sp + 1) else ""
+                    Thread {
+                        val res = FullOsKernelFutureProof.bridgeCall(this, epName, body)
+                        runOnUiThread { logLine(res) }
+                    }.start()
+                    return
+                }
+                low.startsWith("integrity seal ") -> {
+                    logLine(FullOsKernelFutureProof.integritySeal(this, q.substring(15)))
+                    return
+                }
+                low.startsWith("integrity verify ") -> {
+                    logLine(FullOsKernelFutureProof.integrityVerify(this, q.substring(17)))
+                    return
+                }
                 low == "sys top" -> {
                     logLine(FullOsKernelDbKernel.sysTop(this))
                     return
