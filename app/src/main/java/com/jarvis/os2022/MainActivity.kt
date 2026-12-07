@@ -727,7 +727,7 @@ class MainActivity : Activity() {
                         logLine("[Replay #$idx] -> $targetCmd")
                         executeSingleCommand(targetCmd)
                     } else {
-                        logLine("Usage: replay <1..${history_index}> (check 'history list')")
+                        logLine("Usage: replay <1..N> (check 'history list')")
                     }
                     return
                 }
