@@ -314,6 +314,37 @@ class MainActivity : Activity() {
                     }
                     return
                 }
+                low == "drift scan" -> {
+                    logLine(FullOsKernel_Singularity.driftScan(this))
+                    return
+                }
+                low == "lockdown arm" -> {
+                    logLine(FullOsKernel_Singularity.lockdownArm(this))
+                    return
+                }
+                low == "lockdown status" -> {
+                    logLine(FullOsKernel_Singularity.lockdownStatus(this))
+                    return
+                }
+                low.startsWith("broadcast ") -> {
+                    val items = q.substring(10).split(";").map { it.trim() }.filter { it.isNotEmpty() }
+                    if (items.isEmpty()) {
+                        logLine("Usage: broadcast <cmd1 ; cmd2 ; ...>")
+                    } else {
+                        logLine("[Broadcast Dispatch] fanning out ${items.size} command(s)...")
+                        for (it in items) {
+                            executeSingleCommand(it)
+                        }
+                    }
+                    return
+                }
+                low == "apex singularity" || low == "singularity" -> {
+                    FullOsKernelSmoothCore.runAsync(
+                        task = { FullOsKernel_Singularity.singularityReport(this) },
+                        onDone = { out -> logLine(out) }
+                    )
+                    return
+                }
                 low == "atom validate" -> {
                     logLine(FullOsKernel_ReleaseSeal.atomValidate(this))
                     applyAtoms()
