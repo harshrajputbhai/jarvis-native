@@ -86,7 +86,7 @@ class MainActivity : Activity() {
             val low = q.lowercase()
             when {
                 low == "atom list" -> {
-                    logLine("[Atoms]\n${ctx.getSharedPreferences("jarvis_2022_open_atoms", android.content.Context.MODE_PRIVATE).all}")
+                    logLine("[Atoms]\n${this.getSharedPreferences("jarvis_2022_open_atoms", android.content.Context.MODE_PRIVATE).all}")
                     return
                 }
                 low.startsWith("atom set ") -> {
@@ -1965,3 +1965,5 @@ class MainActivity : Activity() {
 }
 
 // JARVIS 2022 Step 98 clean build fix
+
+// JARVIS 2022 Step 99 scope & ctx fix
