@@ -483,6 +483,32 @@ class MainActivity : Activity() {
                     postBridge("/ethsec", payload) { res -> logLine(res) }
                     return
                 }
+                low == "os capacity" -> {
+                    logLine(FullOsKernelOmni.osCapacity(this))
+                    return
+                }
+                low == "bridge ping" -> {
+                    getBridge("/ping") { res -> logLine(res) }
+                    return
+                }
+                low == "ingest list" -> {
+                    logLine(FullOsKernelOmni.ingestList(this))
+                    return
+                }
+                low.startsWith("ingest show ") -> {
+                    logLine(FullOsKernelOmni.ingestShow(this, q.substring(12)))
+                    return
+                }
+                low.startsWith("ingest ") -> {
+                    val rest = q.substring(7).trim()
+                    val sp = rest.indexOf(' ')
+                    if (sp > 0) {
+                        logLine(FullOsKernelOmni.ingestAppend(this, rest.substring(0, sp), rest.substring(sp + 1)))
+                    } else {
+                        logLine("Usage: ingest <slot> <data>")
+                    }
+                    return
+                }
                 low == "os verify" -> {
                     logLine(FullOsKernelAllIn.osVerify(this))
                     return
