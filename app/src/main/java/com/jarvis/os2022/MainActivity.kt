@@ -483,6 +483,33 @@ class MainActivity : Activity() {
                     postBridge("/ethsec", payload) { res -> logLine(res) }
                     return
                 }
+                low == "arc status" -> {
+                    logLine(FullOsKernelStark.arcStatus(this))
+                    return
+                }
+                low.startsWith("arc route ") -> {
+                    val parts = q.substring(10).trim().split(Regex("\\s+"))
+                    if (parts.size >= 2) {
+                        val lvl = parts[1].toIntOrNull() ?: 100
+                        logLine(FullOsKernelStark.arcRoute(this, parts[0], lvl))
+                    } else {
+                        logLine("Usage: arc route <subsystem> <0..100>")
+                    }
+                    return
+                }
+                low.startsWith("suit ") -> {
+                    val res = FullOsKernelStark.suitEngage(this, q.substring(5))
+                    logLine(res)
+                    applyAtoms()
+                    speakOut(res)
+                    return
+                }
+                low.startsWith("jarvis ") && !low.startsWith("jarvis brief") && !low.startsWith("jarvis caps") && !low.startsWith("jarvis power ") && !low.startsWith("jarvis cap ") && !low.startsWith("jarvis autopilot ") -> {
+                    val res = FullOsKernelStark.jarvisDirective(this, q.substring(7))
+                    logLine(res)
+                    speakOut("Directive acknowledged.")
+                    return
+                }
                 low == "os heal" -> {
                     logLine(FullOsKernelHyper.osHeal(this))
                     return
