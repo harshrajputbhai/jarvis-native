@@ -420,6 +420,14 @@ class MainActivity : Activity() {
                     applyAtoms()
                     return
                 }
+                low == "os dump" -> {
+                    logLine(FullOsKernelDaemon.osDump(this))
+                    return
+                }
+                low.startsWith("king 1b ") -> {
+                    logLine(FullOsKernelDaemon.king1bPlan(this, q.substring(8)))
+                    return
+                }
                 low == "daemon start" -> {
                     logLine(FullOsKernelDaemon.daemonStart(this))
                     return

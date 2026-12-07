@@ -8,6 +8,42 @@ import java.net.InetSocketAddress
 import java.net.Socket
 
 object FullOsKernelDaemon {
+    fun king1bPlan(ctx: Context, goal: String): String {
+        val g = goal.trim()
+        if (g.isEmpty()) return "Usage: king 1b <objective_or_prompt>"
+        val aiCap = FullOsKernel.getSubsystemCap(ctx, "ai")
+        if (aiCap == 0) return "[1B KING GATED] ai authority is 0/100."
+        val kbCtx = PowerOsEngine.offlineKbAsk(ctx, g)
+        val t1 = FullOsKernel.taskAdd(ctx, "1b:$g")
+        val t2 = FullOsKernel.taskAdd(ctx, "osint offline $g")
+        return """
+[1B KING SOVEREIGN ORCHESTRATOR @ ai=$aiCap/100]
+Primary Brain: 1B (llama3.2:1b offline/online) | BYO API Pool: Ready on demand
+Objective: $g
+Queued Execution:
+  -> $t1
+  -> $t2
+Local Context:
+$kbCtx
+Tip: Run 'task run' or '1b:$g' to execute directly.
+""".trimIndent()
+    }
+
+    fun osDump(ctx: Context): String {
+        return """
+=== JARVIS 2022 SOVEREIGN OS DUMP ===
+${FullOsKernel.capReport(ctx)}
+${EnvMatrixEngine.statusReport(ctx)}
+${daemonStatus(ctx)}
+${PowerOsEngine.deepTelemetry(ctx)}
+${PowerOsEngine.packList(ctx)}
+${PowerOsEngine.volInfo(ctx)}
+${FullOsKernel.regList(ctx)}
+${FullOsKernel.pluginList(ctx)}
+${FullOsKernel.watchList(ctx)}
+""".trimIndent()
+    }
+
     fun daemonStart(ctx: Context): String {
         val svc = Intent(ctx, JarvisDaemonService::class.java)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
