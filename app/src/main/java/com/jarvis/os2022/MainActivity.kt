@@ -1163,8 +1163,7 @@ class MainActivity : Activity() {
                 low == "jarvis brief" || low == "voice pulse" -> {
                     val radar = FullOsKernelStarkRadar.radarScan(this)
                     val line = FullOsKernelStarkRadar.buildSpokenBrief(this)
-                    logLine("$radar
-[JARVIS Voice Brief] $line")
+                    logLine("$radar\n[JARVIS Voice Brief] $line")
                     speakOut(line)
                     return
                 }
@@ -1231,8 +1230,7 @@ class MainActivity : Activity() {
                     return
                 }
                 low == "term clear" -> {
-                    logView?.text = ""
-                    logLine("[Terminal Cleared — Zero-Lag Fresh Buffer]")
+                                        logLine("[Terminal Cleared — Zero-Lag Fresh Buffer]")
                     return
                 }
                 low == "env detect" -> {
@@ -1509,7 +1507,7 @@ class MainActivity : Activity() {
                     val histText = FullOsKernelExt.showHistory()
                     val lines = histText.lines().drop(1)
                     if (idx in lines.indices) {
-                        val rawLine = lines[idx].replaceFirst(Regex("^\\d+\.\s*"), "").trim()
+                        val rawLine = lines[idx].replaceFirst(Regex("^\\d+\\.\\s*"), "").trim()
                         logLine("[Replay #${idx + 1}] $rawLine")
                         executeSingleCommand(rawLine)
                     } else {
