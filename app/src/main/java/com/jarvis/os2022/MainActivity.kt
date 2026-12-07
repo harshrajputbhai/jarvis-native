@@ -1361,6 +1361,20 @@ class MainActivity : Activity() {
                     logLine(FullOsKernelExt.showHistory())
                     return
                 }
+                low == "os score" -> {
+                    logLine(FullOsKernel_HealthTune.computeScore(this))
+                    return
+                }
+                low == "os tune" -> {
+                    FullOsKernelSmoothCore.runAsync(
+                        task = { FullOsKernel_HealthTune.autoTune(this) },
+                        onDone = { out ->
+                            applyAtoms()
+                            logLine(out)
+                        }
+                    )
+                    return
+                }
                 low == "profile list" -> {
                     logLine(FullOsKernel_Profiles.profileList(this))
                     return
