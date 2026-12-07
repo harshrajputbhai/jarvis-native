@@ -42,7 +42,7 @@ class MainActivity : Activity() {
         fun applyAtoms() {
             val accent = AtomConfig.getAtom(this, "ui.accent", OsPrefs.getAccent(this))
             val fontSp = AtomConfig.getAtom(this, "ui.font_sp", "13").toFloatOrNull()?.coerceIn(10f, 24f) ?: 13f
-            val hudBanner = AtomConfig.getAtom(this, "hud.title", "JARVIS 2022 • $currentProfile • #1 PowerOS 1B+BYO")
+            val hudBanner = AtomConfig.getAtom(this, "hud.title", "JARVIS 2022 • $currentProfile • Full OS #1 (1B+BYO)")
             try {
                 island.setTextColor(Color.parseColor(accent))
             } catch (_: Exception) {
@@ -118,16 +118,115 @@ class MainActivity : Activity() {
                     val rest = q.substring(11).trim()
                     val sp = rest.indexOf(' ')
                     if (sp > 0) {
-                        val tag = rest.substring(0, sp).trim()
-                        val bodyTxt = rest.substring(sp + 1).trim()
-                        logLine(PowerOsEngine.vaultSave(this, tag, bodyTxt))
+                        logLine(PowerOsEngine.vaultSave(this, rest.substring(0, sp).trim(), rest.substring(sp + 1).trim()))
                     } else {
                         logLine("Usage: vault save <tag> <text>")
                     }
                     return
                 }
+                low == "pack list" -> {
+                    logLine(PowerOsEngine.packList(this))
+                    return
+                }
+                low.startsWith("pack search ") -> {
+                    logLine(PowerOsEngine.packSearch(this, q.substring(12).trim()))
+                    return
+                }
+                low.startsWith("pack write ") || low.startsWith("pack append ") -> {
+                    val isAppend = low.startsWith("pack append ")
+                    val rest = q.substring(if (isAppend) 12 else 11).trim()
+                    val sp = rest.indexOf(' ')
+                    if (sp > 0) {
+                        logLine(PowerOsEngine.packWrite(this, rest.substring(0, sp).trim(), rest.substring(sp + 1).trim(), isAppend))
+                    } else {
+                        logLine("Usage: pack write|append <name> <text>")
+                    }
+                    return
+                }
+                low == "rule list" -> {
+                    logLine(PowerOsEngine.ruleList(this))
+                    return
+                }
+                low.startsWith("rule add ") -> {
+                    val rest = q.substring(9).trim()
+                    val eq = rest.indexOf('=')
+                    if (eq > 0) {
+                        logLine(PowerOsEngine.ruleAdd(this, rest.substring(0, eq), rest.substring(eq + 1)))
+                    } else {
+                        logLine("Usage: rule add <event>=<command>")
+                    }
+                    return
+                }
+                low.startsWith("rule fire ") -> {
+                    val ev = q.substring(10).trim()
+                    val bound = PowerOsEngine.ruleGet(this, ev)
+                    if (bound != null) {
+                        logLine("[Rule Fired:$ev] -> $bound")
+                        for (step in bound.split(";;").map { it.trim() }.filter { it.isNotEmpty() }) {
+                            executeSingleCommand(step)
+                        }
+                    } else {
+                        logLine("[Rule] No rule bound to '$ev'")
+                    }
+                    return
+                }
+                low == "task list" -> {
+                    logLine(FullOsKernel.taskList(this))
+                    return
+                }
+                low.startsWith("task add ") -> {
+                    logLine(FullOsKernel.taskAdd(this, q.substring(9)))
+                    return
+                }
+                low == "task run" -> {
+                    val batch = FullOsKernel.taskPopAll(this)
+                    if (batch.isEmpty()) {
+                        logLine("[Task Runner] Queue empty.")
+                    } else {
+                        logLine("[Task Runner] Running ${batch.size} queued tasks...")
+                        for ((tid, step) in batch) {
+                            logLine("[$tid] $step")
+                            executeSingleCommand(step)
+                        }
+                    }
+                    return
+                }
+                low == "snap list" -> {
+                    logLine(FullOsKernel.snapList(this))
+                    return
+                }
+                low.startsWith("snap save ") -> {
+                    logLine(FullOsKernel.snapSave(this, q.substring(10)))
+                    return
+                }
+                low.startsWith("snap load ") -> {
+                    val sName = q.substring(10).trim()
+                    val loaded = FullOsKernel.snapLoad(this, sName)
+                    if (loaded != null) {
+                        applyAtoms()
+                        logLine("[Snapshot Loaded '$sName'] $loaded")
+                    } else {
+                        logLine("[Snapshot] '$sName' not found.")
+                    }
+                    return
+                }
+                low.startsWith("event emit ") -> {
+                    val evName = q.substring(11).trim().lowercase()
+                    logLine("[Event Emitted] $evName")
+                    val bound = PowerOsEngine.ruleGet(this, evName)
+                    if (!bound.isNullOrBlank()) {
+                        for (step in bound.split(";;").map { it.trim() }.filter { it.isNotEmpty() }) {
+                            executeSingleCommand(step)
+                        }
+                    }
+                    return
+                }
                 low == "sys stats" -> {
                     logLine(PowerOsEngine.systemStats())
+                    return
+                }
+                low == "sys deep" -> {
+                    logLine(PowerOsEngine.deepTelemetry(this))
                     return
                 }
             }
@@ -161,6 +260,12 @@ class MainActivity : Activity() {
             val body = """{"module":"M04","action":"set","payload":${org.json.JSONObject.quote("$currentProfile 100")}}"""
             postBridge("/module_action", body) { res ->
                 logLine("\n[$currentProfile] $res")
+            }
+            val bound = PowerOsEngine.ruleGet(this, "on_${name.lowercase()}")
+            if (!bound.isNullOrBlank()) {
+                for (step in bound.split(";;").map { it.trim() }.filter { it.isNotEmpty() }) {
+                    executeSingleCommand(step)
+                }
             }
         }
 
@@ -211,7 +316,7 @@ class MainActivity : Activity() {
                 val pong = org.json.JSONObject(raw).optString("reply", raw)
                 runOnUiThread { logLine("\n$pong") }
             } catch (_: Exception) {
-                runOnUiThread { logLine("\nBridge standby — PowerOS engine, 1B & modules active.") }
+                runOnUiThread { logLine("\nBridge standby — Full OS kernel, 1B & modules active.") }
             }
         }
     }
