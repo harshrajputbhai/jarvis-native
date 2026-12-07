@@ -10,6 +10,39 @@ object FullOsKernel {
     private const val SNAP_PREF = "jarvis_2022_os_snapshots"
     private const val REG_PREF = "jarvis_2022_os_registry"
     private const val CAP_PREF = "jarvis_2022_manual_caps"
+    private const val SCRIPT_PREF = "jarvis_2022_os_scripts"
+
+    fun scriptSave(ctx: Context, name: String, body: String): String {
+        val n = name.trim().lowercase()
+        if (n.isEmpty() || body.trim().isEmpty()) return "Usage: script save <name> <cmd1 ;; cmd2 ...>"
+        ctx.getSharedPreferences(SCRIPT_PREF, Context.MODE_PRIVATE).edit().putString(n, body.trim()).apply()
+        return "[OS Script Saved] '$n' -> ${body.trim()}"
+    }
+
+    fun scriptGet(ctx: Context, name: String): String? =
+        ctx.getSharedPreferences(SCRIPT_PREF, Context.MODE_PRIVATE).getString(name.trim().lowercase(), null)
+
+    fun scriptList(ctx: Context): String {
+        val map = ctx.getSharedPreferences(SCRIPT_PREF, Context.MODE_PRIVATE).all
+        if (map.isEmpty()) return "[OS Scripts] None saved yet."
+        return "[OS Scripts (${map.size})]\n" + map.entries.sortedBy { it.key.toString() }
+            .joinToString("\n") { "${it.key} :: ${it.value}" }
+    }
+
+    fun exportOsBundle(ctx: Context): String {
+        val outFile = File(PowerOsEngine.localWorkspaceDir(ctx), "jarvis_2022_full_os_bundle.txt")
+        val content = buildString {
+            appendLine("=== JARVIS 2022 FULL-OS STATE BUNDLE ===")
+            appendLine(capReport(ctx))
+            appendLine(EnvMatrixEngine.statusReport(ctx))
+            appendLine(PowerOsEngine.systemStats())
+            appendLine(regList(ctx))
+            appendLine(snapList(ctx))
+            appendLine(scriptList(ctx))
+        }
+        outFile.writeText(content, Charsets.UTF_8)
+        return "[FullOS Bundle Exported] ${outFile.absolutePath} (${outFile.length()} bytes)"
+    }
 
     fun setMasterPower(ctx: Context, level: Int): String {
         val v = level.coerceIn(0, 100)
@@ -129,8 +162,8 @@ object FullOsKernel {
     fun osOverview(ctx: Context): String {
         return """
 === JARVIS 2022 FULL-OS MASTER OVERVIEW ===
-1. Manual 0..100 Authority: jarvis power <0..100> | jarvis cap <ai|automation|storage|osint|env|ui> <0..100> | jarvis caps
-2. Kernel & Scale: FullOsKernel + PowerOsEngine + AtomConfig + OsPrefs (unlimited scale, 20GB+ ready packs & volumes, snapshots, task queue, rules, macro ';;', loops, OS registry).
+1. Manual 0..100 Authority: jarvis power <0..100> | jarvis cap <ai|automation|storage|osint|env|ui> <0..100> | jarvis caps | jarvis autopilot <goal>
+2. Kernel & Scale: FullOsKernel + PowerOsEngine + AtomConfig + OsPrefs (unlimited scale, 20GB+ ready packs & volumes, snapshots, task queue, rules, macro ';;', loops, OS registry, scripts, bundle export).
 3. Env Matrix (0..100): NON_ROOT / ROOT / PC auto-detection & per-env 0..100 control scaling via EnvMatrixEngine.
 4. AI & Bridge: Zero hardcoded API keys | BYO multi-provider pool | Always-ready offline/online 1B (llama3.2:1b) fallback | Local bridge 127.0.0.1:8765.
 5. OSINT & Forensics: osint offline <target> | osint online <host_or_url> | sec hash/audit/netinfo.

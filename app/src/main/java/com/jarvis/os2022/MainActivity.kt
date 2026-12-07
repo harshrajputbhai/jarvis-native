@@ -303,6 +303,37 @@ class MainActivity : Activity() {
                     logLine(FullOsKernel.jarvisBrief(this))
                     return
                 }
+                low == "os export" -> {
+                    logLine(FullOsKernel.exportOsBundle(this))
+                    return
+                }
+                low == "script list" -> {
+                    logLine(FullOsKernel.scriptList(this))
+                    return
+                }
+                low.startsWith("script save ") -> {
+                    val rest = q.substring(12).trim()
+                    val sp = rest.indexOf(' ')
+                    if (sp > 0) {
+                        logLine(FullOsKernel.scriptSave(this, rest.substring(0, sp), rest.substring(sp + 1)))
+                    } else {
+                        logLine("Usage: script save <name> <cmd1 ;; cmd2>")
+                    }
+                    return
+                }
+                low.startsWith("script run ") -> {
+                    val sName = q.substring(11).trim()
+                    val body = FullOsKernel.scriptGet(this, sName)
+                    if (!body.isNullOrBlank()) {
+                        logLine("[Script Run:$sName] -> $body")
+                        for (step in body.split(";;").map { it.trim() }.filter { it.isNotEmpty() }) {
+                            executeSingleCommand(step)
+                        }
+                    } else {
+                        logLine("[Script] '$sName' not found.")
+                    }
+                    return
+                }
                 low == "os overview" -> {
                     logLine(FullOsKernel.osOverview(this))
                     return
