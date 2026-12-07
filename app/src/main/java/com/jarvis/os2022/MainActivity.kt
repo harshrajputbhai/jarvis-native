@@ -209,6 +209,15 @@ class MainActivity : Activity() {
                     }
                     return
                 }
+                low == "base status" || low == "base" -> {
+                    logLine(FullOsKernel_EnterpriseBase.baseStatus(this))
+                    return
+                }
+                low.startsWith("flight tail") -> {
+                    val n = if (q.length > 11) q.substring(11).trim().toIntOrNull() ?: 25 else 25
+                    logLine(FullOsKernel_EnterpriseBase.flightTail(this, n))
+                    return
+                }
                 low == "os selftest" || low == "selftest" -> {
                     FullOsKernelSmoothCore.runAsync(
                         task = { FullOsKernel_GlobalNo1.runSelfTest(this) },
