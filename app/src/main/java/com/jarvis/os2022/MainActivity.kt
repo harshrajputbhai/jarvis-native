@@ -483,6 +483,32 @@ class MainActivity : Activity() {
                     postBridge("/ethsec", payload) { res -> logLine(res) }
                     return
                 }
+                low == "os heal" -> {
+                    logLine(FullOsKernelHyper.osHeal(this))
+                    return
+                }
+                low.startsWith("snap diff ") -> {
+                    val parts = q.substring(10).trim().split(Regex("\\s+"))
+                    if (parts.size >= 2) {
+                        logLine(FullOsKernelHyper.snapDiff(this, parts[0], parts[1]))
+                    } else {
+                        logLine("Usage: snap diff <snap1> <snap2>")
+                    }
+                    return
+                }
+                low.startsWith("replay ") -> {
+                    val idx = (q.substring(7).trim().toIntOrNull() ?: 0) - 1
+                    val histText = FullOsKernelExt.showHistory()
+                    val lines = histText.lines().drop(1)
+                    if (idx in lines.indices) {
+                        val rawLine = lines[idx].replaceFirst(Regex("^\\d+\.\s*"), "").trim()
+                        logLine("[Replay #${idx + 1}] $rawLine")
+                        executeSingleCommand(rawLine)
+                    } else {
+                        logLine("Usage: replay <1..N> (check 'os history')")
+                    }
+                    return
+                }
                 low == "os dump" -> {
                     logLine(FullOsKernelDaemon.osDump(this))
                     return

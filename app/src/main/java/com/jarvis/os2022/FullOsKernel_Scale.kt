@@ -57,3 +57,34 @@ object FullOsKernelScale {
         }
     }
 }
+
+object FullOsKernelHyper {
+    fun osHeal(ctx: android.content.Context): String {
+        PowerOsEngine.localWorkspaceDir(ctx)
+        PowerOsEngine.volumeDir(ctx)
+        val idxReport = FullOsKernelDaemon.packIndex(ctx)
+        val auditReport = FullOsKernel.secAudit(ctx)
+        val capReport = FullOsKernel.capReport(ctx)
+        return "[JARVIS 2022 OS Self-Heal Complete]\n$capReport\n$idxReport\n$auditReport"
+    }
+
+    fun snapDiff(ctx: android.content.Context, a: String, b: String): String {
+        val sp = ctx.getSharedPreferences("jarvis_2022_os_snapshots", android.content.Context.MODE_PRIVATE)
+        val va = sp.getString(a.trim(), null) ?: return "[Snap Diff] Snapshot '$a' not found."
+        val vb = sp.getString(b.trim(), null) ?: return "[Snap Diff] Snapshot '$b' not found."
+        val mapA = va.split("|").mapNotNull {
+            val i = it.indexOf('='); if (i > 0) it.substring(0, i) to it.substring(i + 1) else null
+        }.toMap()
+        val mapB = vb.split("|").mapNotNull {
+            val i = it.indexOf('='); if (i > 0) it.substring(0, i) to it.substring(i + 1) else null
+        }.toMap()
+        val keys = (mapA.keys + mapB.keys).toSortedSet()
+        val diffs = keys.mapNotNull { k ->
+            val x = mapA[k] ?: "<none>"
+            val y = mapB[k] ?: "<none>"
+            if (x != y) "$k: '$x' -> '$y'" else null
+        }
+        return if (diffs.isEmpty()) "[Snap Diff '$a' vs '$b'] Identical state."
+        else "[Snap Diff '$a' vs '$b']\n" + diffs.joinToString("\n")
+    }
+}
