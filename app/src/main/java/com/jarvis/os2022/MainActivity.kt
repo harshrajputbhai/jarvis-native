@@ -48,10 +48,31 @@ class MainActivity : Activity() {
             }
         }
 
-        rootLayout = findViewById(0)
-        islandView = findViewById(0)
-        feedView = findViewById(0)
-        cmdInput = findViewById(0)
+        rootLayout = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setBackgroundColor(Color.parseColor("#05080F"))
+            val pad = (12 * resources.displayMetrics.density).toInt()
+            setPadding(pad, pad, pad, pad)
+        }
+        islandView = TextView(this).apply {
+            text = "JARVIS 2022 • iOS • Full OS #1 (1B+BYO)"
+            setTextColor(Color.parseColor("#00F0FF"))
+            textSize = 15f
+        }
+        feedView = TextView(this).apply {
+            text = "JARVIS 2022 Ready."
+            setTextColor(Color.parseColor("#E2E8F0"))
+            textSize = 13f
+        }
+        cmdInput = EditText(this).apply {
+            hint = "Enter JARVIS command..."
+            setTextColor(Color.WHITE)
+            setHintTextColor(Color.GRAY)
+        }
+        rootLayout.addView(islandView)
+        rootLayout.addView(feedView)
+        rootLayout.addView(cmdInput)
+        setContentView(rootLayout)
 
         val savedHistory = OsPrefs.getLog(this)
         if (savedHistory.isNotBlank()) {
