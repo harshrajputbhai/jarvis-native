@@ -484,6 +484,10 @@ class MainActivity : Activity() {
                     postBridge("/ethsec", payload) { res -> logLine(res) }
                     return
                 }
+                low == "os finale" -> {
+                    logLine(FullOsKernelFinale.osFinale(this))
+                    return
+                }
                 low == "os beastdump" -> {
                     logLine(FullOsKernelBeastMax.beastDump(this))
                     return
