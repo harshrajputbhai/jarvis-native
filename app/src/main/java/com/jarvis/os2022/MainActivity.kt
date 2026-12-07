@@ -314,6 +314,45 @@ class MainActivity : Activity() {
                     }
                     return
                 }
+                low == "pipeline list" -> {
+                    logLine(FullOsKernel_Pipelines.pipelineList(this))
+                    return
+                }
+                low.startsWith("pipeline save ") -> {
+                    val rest = q.substring(14)
+                    val bar = rest.indexOf('|')
+                    if (bar > 0) {
+                        logLine(FullOsKernel_Pipelines.pipelineSave(this, rest.substring(0, bar), rest.substring(bar + 1)))
+                    } else {
+                        logLine("Usage: pipeline save <name> | <cmd1 ; cmd2 ; ...>")
+                    }
+                    return
+                }
+                low.startsWith("pipeline run ") -> {
+                    val pName = q.substring(13).trim()
+                    val steps = FullOsKernel_Pipelines.pipelineGetSteps(this, pName)
+                    if (steps.isEmpty()) {
+                        logLine("[Pipeline] '$pName' not found or empty.")
+                    } else {
+                        logLine("[Pipeline Run: $pName] executing ${steps.size} steps...")
+                        for (st in steps) {
+                            executeSingleCommand(st)
+                        }
+                    }
+                    return
+                }
+                low.startsWith("chain ") -> {
+                    val parts = q.substring(6).split(";").map { it.trim() }.filter { it.isNotEmpty() }
+                    if (parts.isEmpty()) {
+                        logLine("Usage: chain <cmd1 ; cmd2 ; ...>")
+                    } else {
+                        logLine("[Chain Run] executing ${parts.size} commands...")
+                        for (c in parts) {
+                            executeSingleCommand(c)
+                        }
+                    }
+                    return
+                }
                 low == "os max_ready" || low == "max ready" -> {
                     FullOsKernelSmoothCore.runAsync(
                         task = { FullOsKernel_MaxReady.maxReadyReport(this) },
