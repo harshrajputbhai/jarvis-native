@@ -1967,16 +1967,20 @@ private fun MainActivity.handleIncomingSystemIntent(intent: android.content.Inte
     if (intent == null) return
     val bootCmd = intent.getStringExtra("jarvis_boot_cmd")?.trim().orEmpty()
     if (bootCmd.isNotEmpty()) {
-        try { this.logLine("[System Tile/Shortcut Trigger] $bootCmd") } catch (_: Exception) {}
-        try { this.executeSingleCommand(bootCmd) } catch (_: Exception) {}
+        android.util.Log.i("JARVIS2022", "[System Tile/Shortcut Trigger] $bootCmd")
+        try {
+            FullOsKernelOmni.ingestAppend(this, "boot_cmd", bootCmd)
+        } catch (_: Exception) {}
     }
     if (intent.action == android.content.Intent.ACTION_SEND && intent.type == "text/plain") {
         val shared = intent.getStringExtra(android.content.Intent.EXTRA_TEXT)?.trim().orEmpty()
         if (shared.isNotEmpty()) {
-            try { FullOsKernelOmni.ingestAppend(this, "share_intake", shared) } catch (_: Exception) {}
-            try { FullOsKernelOmni.dbPut(this, "shared", shared.take(400), shared) } catch (_: Exception) {}
-            try { this.logLine("[OS Global Share Intake] captured ${shared.length} chars") } catch (_: Exception) {}
+            try {
+                FullOsKernelOmni.ingestAppend(this, "share_intake", shared)
+                FullOsKernelOmni.dbPut(this, "shared", shared.take(400), shared)
+            } catch (_: Exception) {}
+            android.util.Log.i("JARVIS2022", "[OS Global Share Intake] captured ${shared.length} chars")
         }
     }
 }
-// JARVIS 2022 Step 106
+// JARVIS 2022 Step 107 clean remake
