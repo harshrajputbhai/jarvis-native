@@ -1,4 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">JARVIS 2022</string>
+    <string name="sc_titan_short">Titan Blueprint</string>
+    <string name="sc_titan_long">Engage JARVIS Titan Blueprint</string>
+    <string name="sc_matrix_short">OS Matrix</string>
+    <string name="sc_matrix_long">Inspect JARVIS 2022 Dense Matrix</string>
+    <string name="sc_wiki_short">Wiki Drive Check</string>
+    <string name="sc_wiki_long">Check Wiki Drive Updates</string>
 </resources>

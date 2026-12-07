@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="jarvis_titan"
+        android:enabled="true"
+        android:icon="@android:drawable/ic_menu_compass"
+        android:shortcutShortLabel="@string/sc_titan_short"
+        android:shortcutLongLabel="@string/sc_titan_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.jarvis.os2022"
+            android:targetClass="com.jarvis.os2022.MainActivity">
+            <extra android:name="jarvis_boot_cmd" android:value="blueprint titan" />
+        </intent>
+    </shortcut>
+    <shortcut
+        android:shortcutId="jarvis_matrix"
+        android:enabled="true"
+        android:icon="@android:drawable/ic_menu_manage"
+        android:shortcutShortLabel="@string/sc_matrix_short"
+        android:shortcutLongLabel="@string/sc_matrix_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.jarvis.os2022"
+            android:targetClass="com.jarvis.os2022.MainActivity">
+            <extra android:name="jarvis_boot_cmd" android:value="os matrix" />
+        </intent>
+    </shortcut>
+    <shortcut
+        android:shortcutId="jarvis_wiki"
+        android:enabled="true"
+        android:icon="@android:drawable/ic_menu_save"
+        android:shortcutShortLabel="@string/sc_wiki_short"
+        android:shortcutLongLabel="@string/sc_wiki_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.jarvis.os2022"
+            android:targetClass="com.jarvis.os2022.MainActivity">
+            <extra android:name="jarvis_boot_cmd" android:value="wiki check" />
+        </intent>
+    </shortcut>
+</shortcuts>

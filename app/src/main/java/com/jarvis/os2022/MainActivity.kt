@@ -34,6 +34,7 @@ class MainActivity : Activity() {
         setContentView(R.layout.activity_main)
         PowerOsEngine.localWorkspaceDir(this)
         FullOsKernelStability.armGlobalCrashGuard(this)
+        handleIncomingSystemIntent(intent)
         tts = TextToSpeech(this) { status -> if (status == TextToSpeech.SUCCESS) { tts?.language = Locale.US } }
 
         val root = findViewById<LinearLayout>(R.id.rootJarvis)
@@ -1387,4 +1388,24 @@ class MainActivity : Activity() {
             findViewById<Button>(R.id.btnExec).performClick()
         }
     }
+
+    private fun handleIncomingSystemIntent(intent: android.content.Intent?) {
+        if (intent == null) return
+        val bootCmd = intent.getStringExtra("jarvis_boot_cmd")?.trim().orEmpty()
+        if (bootCmd.isNotEmpty()) {
+            logLine("[System Tile/Shortcut Trigger] $bootCmd")
+            executeSingleCommand(bootCmd)
+        }
+        if (intent.action == android.content.Intent.ACTION_SEND && intent.type == "text/plain") {
+            val shared = intent.getStringExtra(android.content.Intent.EXTRA_TEXT)?.trim().orEmpty()
+            if (shared.isNotEmpty()) {
+                val r1 = FullOsKernelOmni.ingestAppend(this, "share_intake", shared)
+                val r2 = FullOsKernelDbKernel.dbPut(this, "shared", shared.take(40), shared)
+                logLine("[OS Global Share Intake]
+$r1
+$r2")
+            }
+        }
+    }
+
 }
