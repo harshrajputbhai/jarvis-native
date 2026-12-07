@@ -731,6 +731,10 @@ class MainActivity : Activity() {
                     }
                     return
                 }
+                low == "ecosystem status" || low == "ecosystem" -> {
+                    logLine(FullOsKernel_Ecosystem.ecosystemStatus(this))
+                    return
+                }
                 low == "os fingerprint" -> {
                     logLine(FullOsKernel_SovereignPulse.osFingerprint(this))
                     return
