@@ -252,6 +252,53 @@ class MainActivity : Activity() {
                     }
                     return
                 }
+                low == "jarvis caps" -> {
+                    logLine(FullOsKernel.capReport(this))
+                    return
+                }
+                low.startsWith("jarvis power ") -> {
+                    val v = q.substring(13).trim().toIntOrNull() ?: 100
+                    logLine(FullOsKernel.setMasterPower(this, v))
+                    return
+                }
+                low.startsWith("jarvis cap ") -> {
+                    val parts = q.substring(11).trim().split(Regex("\\s+"))
+                    if (parts.size >= 2) {
+                        val v = parts[1].toIntOrNull() ?: 100
+                        logLine(FullOsKernel.setSubsystemCap(this, parts[0], v))
+                    } else {
+                        logLine("Usage: jarvis cap <subsystem> <0..100>")
+                    }
+                    return
+                }
+                low.startsWith("jarvis autopilot ") -> {
+                    val goal = q.substring(17).trim()
+                    val pwr = FullOsKernel.getMasterPower(this)
+                    val env = EnvMatrixEngine.activeEnv(this)
+                    logLine("[JARVIS Autopilot @ power=$pwr/100 | env=$env] Goal='$goal'")
+                    logLine(FullOsKernel.taskAdd(this, "jarvis brief"))
+                    logLine(FullOsKernel.taskAdd(this, "osint offline $goal"))
+                    logLine(FullOsKernel.taskAdd(this, "kb ask $goal"))
+                    logLine("Run 'task run' to execute autopilot plan.")
+                    return
+                }
+                low.startsWith("osint offline ") -> {
+                    logLine(FullOsKernel.osintOffline(this, q.substring(14)))
+                    return
+                }
+                low.startsWith("osint online ") -> {
+                    val eff = FullOsKernel.getSubsystemCap(this, "osint")
+                    if (eff == 0) {
+                        logLine("[OSINT Gated] osint authority is 0/100.")
+                        return
+                    }
+                    val tgt = q.substring(13).trim()
+                    val payload = """{"target":${org.json.JSONObject.quote(tgt)}}"""
+                    postBridge("/osint", payload) { res ->
+                        logLine(res)
+                    }
+                    return
+                }
                 low == "jarvis brief" -> {
                     logLine(FullOsKernel.jarvisBrief(this))
                     return
