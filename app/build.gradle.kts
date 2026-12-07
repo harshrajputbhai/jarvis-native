@@ -4,7 +4,7 @@ plugins {
 }
 
 android {
-    namespace = "com.jarvis.nativecore"
+    namespace = "com.jarvis.os2022"
     compileSdk = 35
 
     defaultConfig {
