@@ -33,6 +33,7 @@ class MainActivity : Activity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
         PowerOsEngine.localWorkspaceDir(this)
+        FullOsKernelStability.armGlobalCrashGuard(this)
         tts = TextToSpeech(this) { status -> if (status == TextToSpeech.SUCCESS) { tts?.language = Locale.US } }
 
         val root = findViewById<LinearLayout>(R.id.rootJarvis)
@@ -481,6 +482,10 @@ class MainActivity : Activity() {
                     val tgt = q.substring(11).trim()
                     val payload = """{"mode":"dns","target":${org.json.JSONObject.quote(tgt)}}"""
                     postBridge("/ethsec", payload) { res -> logLine(res) }
+                    return
+                }
+                low == "os stability" -> {
+                    logLine(FullOsKernelStability.stabilityReport(this))
                     return
                 }
                 low == "os capacity" -> {
