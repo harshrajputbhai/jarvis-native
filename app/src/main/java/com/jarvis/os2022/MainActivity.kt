@@ -420,6 +420,69 @@ class MainActivity : Activity() {
                     applyAtoms()
                     return
                 }
+                low == "pkg bootstrap" -> {
+                    logLine(FullOsKernelEthSecPkg.pkgBootstrap(this))
+                    return
+                }
+                low == "pkg list" -> {
+                    logLine(FullOsKernelEthSecPkg.pkgList(this))
+                    return
+                }
+                low.startsWith("pkg install ") -> {
+                    val rest = q.substring(12).trim()
+                    val eq = rest.indexOf('=')
+                    if (eq > 0) {
+                        logLine(FullOsKernelEthSecPkg.pkgInstall(this, rest.substring(0, eq), rest.substring(eq + 1)))
+                    } else {
+                        logLine("Usage: pkg install <name>=<command>")
+                    }
+                    return
+                }
+                low.startsWith("pkg remove ") -> {
+                    logLine(FullOsKernelEthSecPkg.pkgRemove(this, q.substring(11)))
+                    return
+                }
+                low.startsWith("pkg run ") -> {
+                    val pName = q.substring(8).trim()
+                    val body = FullOsKernelEthSecPkg.pkgGet(this, pName)
+                    if (!body.isNullOrBlank()) {
+                        logLine("[OS Package Run:$pName] -> $body")
+                        for (step in body.split(";;").map { it.trim() }.filter { it.isNotEmpty() }) {
+                            executeSingleCommand(step)
+                        }
+                    } else {
+                        logLine("[OS Package] '$pName' not installed.")
+                    }
+                    return
+                }
+                low.startsWith("ethsec encode b64 ") -> {
+                    logLine(FullOsKernelEthSecPkg.encodeB64(q.substring(18)))
+                    return
+                }
+                low.startsWith("ethsec decode b64 ") -> {
+                    logLine(FullOsKernelEthSecPkg.decodeB64(q.substring(18)))
+                    return
+                }
+                low.startsWith("ethsec hex ") -> {
+                    logLine(FullOsKernelEthSecPkg.toHex(q.substring(11)))
+                    return
+                }
+                low.startsWith("ethsec jwt ") -> {
+                    logLine(FullOsKernelEthSecPkg.inspectJwt(q.substring(11)))
+                    return
+                }
+                low.startsWith("ethsec headers ") -> {
+                    val tgt = q.substring(15).trim()
+                    val payload = """{"mode":"headers","target":${org.json.JSONObject.quote(tgt)}}"""
+                    postBridge("/ethsec", payload) { res -> logLine(res) }
+                    return
+                }
+                low.startsWith("ethsec dns ") -> {
+                    val tgt = q.substring(11).trim()
+                    val payload = """{"mode":"dns","target":${org.json.JSONObject.quote(tgt)}}"""
+                    postBridge("/ethsec", payload) { res -> logLine(res) }
+                    return
+                }
                 low == "os dump" -> {
                     logLine(FullOsKernelDaemon.osDump(this))
                     return
