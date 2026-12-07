@@ -1967,16 +1967,16 @@ private fun MainActivity.handleIncomingSystemIntent(intent: android.content.Inte
     if (intent == null) return
     val bootCmd = intent.getStringExtra("jarvis_boot_cmd")?.trim().orEmpty()
     if (bootCmd.isNotEmpty()) {
-        this.logLine("[System Tile/Shortcut Trigger] $bootCmd")
-        this.executeSingleCommand(bootCmd)
+        try { this.logLine("[System Tile/Shortcut Trigger] $bootCmd") } catch (_: Exception) {}
+        try { this.executeSingleCommand(bootCmd) } catch (_: Exception) {}
     }
     if (intent.action == android.content.Intent.ACTION_SEND && intent.type == "text/plain") {
         val shared = intent.getStringExtra(android.content.Intent.EXTRA_TEXT)?.trim().orEmpty()
         if (shared.isNotEmpty()) {
-            FullOsKernelOmni.ingestAppend(this, "share_intake", shared)
-            FullOsKernelOmni.dbPut(this, "shared", shared.take(400), shared)
-            this.logLine("[OS Global Share Intake] captured ${shared.length} chars")
+            try { FullOsKernelOmni.ingestAppend(this, "share_intake", shared) } catch (_: Exception) {}
+            try { FullOsKernelOmni.dbPut(this, "shared", shared.take(400), shared) } catch (_: Exception) {}
+            try { this.logLine("[OS Global Share Intake] captured ${shared.length} chars") } catch (_: Exception) {}
         }
     }
 }
-// JARVIS 2022 Step 105 exact brace balance & top-level extension
+// JARVIS 2022 Step 106
