@@ -356,6 +356,16 @@ class MainActivity : Activity() {
                     logLine(FullOsKernelExt.vaultUnseal(this, q.substring(13)))
                     return
                 }
+                low.startsWith("atom import ") -> {
+                    logLine(AtomConfig.importFromFile(this, q.substring(12)))
+                    applyAtoms()
+                    return
+                }
+                low.startsWith("atom export") -> {
+                    val fn = if (q.length > 11) q.substring(11).trim() else "atoms_export.txt"
+                    logLine(AtomConfig.exportToFile(this, fn))
+                    return
+                }
                 low.startsWith("atom bulk ") -> {
                     logLine(AtomConfig.bulkSet(this, q.substring(10)))
                     applyAtoms()
