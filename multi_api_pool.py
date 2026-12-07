@@ -1,6 +1,7 @@
 import json
 import threading
 import time
+import urllib.error
 import urllib.request
 from pathlib import Path
 from manage_keys import load_cfg, CFG_PATH
@@ -14,29 +15,11 @@ SPECS = {
     "cerebras": ("https://api.cerebras.ai/v1/chat/completions", "llama3.1-8b"),
     "mistral": ("https://api.mistral.ai/v1/chat/completions", "mistral-small-latest"),
 }
+
 ORDER = ["groq", "gemini", "openrouter", "deepseek", "nvidia", "sambanova", "cerebras", "mistral"]
 _LOCK = threading.Lock()
 _IDX = {}
 
-def import_keys_from_txt(txt_path: str) -> dict:
-    p = Path(txt_path).expanduser()
-    if not p.exists():
-        return {"ok": False, "error": f"Missing: {p}"}
-    cfg = load_cfg()
-    provs = cfg.setdefault("providers", {})
-    added = 0
-    for line in p.read_text(encoding="utf-8", errors="ignore").splitlines():
-        s = line.strip()
-        if not s or s.startswith("#") or ":" not in s:
-            continue
-        prov, key = [x.strip() for x in s.split(":", 1)]
-        if prov.lower() in provs and key:
-            arr = provs[prov.lower()].setdefault("keys", [])
-            if key not in arr:
-                arr.append(key)
-                added += 1
-    CFG_PATH.write_text(json.dumps(cfg, indent=2), encoding="utf-8")
-    return {"ok": True, "added": added}
 
 def _pick_key(prov: str, keys: list) -> str | None:
     if not keys:
@@ -46,67 +29,106 @@ def _pick_key(prov: str, keys: list) -> str | None:
         _IDX[prov] = (i + 1) % len(keys)
         return str(keys[i]).strip()
 
+
 def _call_one(prov: str, key: str, prompt: str, timeout: float = 16.0) -> str:
     if prov == "gemini":
         url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key={key}"
         body = json.dumps({"contents": [{"parts": [{"text": prompt}]}]}).encode("utf-8")
-        req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json"}, method="POST")
+        req = urllib.request.Request(
+            url, data=body, headers={"Content-Type": "application/json"}, method="POST"
+        )
         with urllib.request.urlopen(req, timeout=timeout) as r:
             d = json.loads(r.read().decode("utf-8", errors="replace"))
             return d["candidates"][0]["content"]["parts"][0]["text"].strip()
+
     ep, model = SPECS[prov]
-    body = json.dumps({"model": model, "messages": [{"role": "user", "content": prompt}]}).encode("utf-8")
+    body = json.dumps(
+        {"model": model, "messages": [{"role": "user", "content": prompt}]}
+    ).encode("utf-8")
     req = urllib.request.Request(
-        ep, data=body,
-        headers={"Content-Type": "application/json", "Authorization": f"Bearer {key}"},
+        ep,
+        data=body,
+        headers={
+            "Content-Type": "application/json",
+            "Authorization": f"Bearer {key}",
+        },
         method="POST",
     )
     with urllib.request.urlopen(req, timeout=timeout) as r:
         d = json.loads(r.read().decode("utf-8", errors="replace"))
         return d["choices"][0]["message"]["content"].strip()
 
+
 def ask_ollama_1b(prompt: str, cfg: dict | None = None) -> str:
     c = cfg or load_cfg()
     url = str(c.get("local_url") or "http://127.0.0.1:11434").rstrip("/")
     model = str(c.get("local_1b_model") or "llama3.2:1b")
     body = json.dumps({"model": model, "prompt": prompt, "stream": False}).encode("utf-8")
-    req = urllib.request.Request(f"{url}/api/generate", data=body, headers={"Content-Type": "application/json"}, method="POST")
+    req = urllib.request.Request(
+        f"{url}/api/generate",
+        data=body,
+        headers={"Content-Type": "application/json"},
+        method="POST",
+    )
     with urllib.request.urlopen(req, timeout=50) as r:
         d = json.loads(r.read().decode("utf-8", errors="replace"))
         return str(d.get("response") or "").strip() or "(Empty 1B)"
 
+
+def pool_health_summary(cfg: dict | None = None) -> str:
+    c = cfg or load_cfg()
+    provs = c.get("providers") or {}
+    parts = [f"{p}:{len((provs.get(p) or {}).get('keys') or [])}" for p in ORDER]
+    tot = sum(len((provs.get(p) or {}).get("keys") or []) for p in ORDER)
+    return f"Total={tot} | " + " | ".join(parts)
+
+
 def route_pool_query(prompt: str, mode: str = "pool", cfg: dict | None = None) -> str:
     c = cfg or load_cfg()
     provs = c.get("providers") or {}
-    if mode in ("swarm", "battle"):
+    m = (mode or "pool").strip().lower()
+
+    if m in ("swarm", "battle"):
         out = []
-        limit = 3 if mode == "swarm" else 2
+        limit = 3 if m == "swarm" else 2
         for pname in ORDER:
             ks = (provs.get(pname) or {}).get("keys") or []
             k = _pick_key(pname, ks)
             if not k:
                 continue
+            t0 = time.time()
             try:
                 ans = _call_one(pname, k, prompt, timeout=15.0)
-                out.append(f"[{pname.upper()}] {ans[:260]}")
+                dt = int((time.time() - t0) * 1000)
+                out.append(f"[{pname.upper()} {dt}ms] {ans[:260]}")
+            except urllib.error.HTTPError as e:
+                out.append(f"[{pname.upper()} HTTP {e.code}]")
             except Exception:
                 continue
-            if len(out) >= limit:
+            if len([x for x in out if "HTTP " not in x]) >= limit:
                 break
         if out:
-            return f"{mode.upper()}:\n" + "\n".join(out)
+            return f"{m.upper()}:\n" + "\n".join(out)
 
     for pname in ORDER:
         ks = (provs.get(pname) or {}).get("keys") or []
-        for _ in range(min(len(ks), 3)):
+        tries = min(len(ks), 3)
+        for _ in range(tries):
             k = _pick_key(pname, ks)
             if not k:
                 continue
+            t0 = time.time()
             try:
-                return f"[{pname}] " + _call_one(pname, k, prompt, timeout=16.0)
+                ans = _call_one(pname, k, prompt, timeout=16.0)
+                dt = int((time.time() - t0) * 1000)
+                return f"[{pname} {dt}ms] {ans}"
             except Exception:
                 time.sleep(0.08)
+
     try:
-        return "[1B Fallback] " + ask_ollama_1b(prompt, c)
+        t0 = time.time()
+        ans = ask_ollama_1b(prompt, c)
+        dt = int((time.time() - t0) * 1000)
+        return f"[1B Fallback {dt}ms] {ans}"
     except Exception:
-        return "Pool mein active key nahi mili aur 1B offline hai."
+        return f"No live pool key & 1B offline. ({pool_health_summary(c)})"

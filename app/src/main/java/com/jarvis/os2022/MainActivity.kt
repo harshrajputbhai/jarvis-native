@@ -221,6 +221,35 @@ class MainActivity : Activity() {
                     }
                     return
                 }
+                low == "env status" -> {
+                    logLine(EnvMatrixEngine.statusReport(this))
+                    return
+                }
+                low.startsWith("env mode ") -> {
+                    logLine(EnvMatrixEngine.setMode(this, q.substring(9)))
+                    applyAtoms()
+                    return
+                }
+                low.startsWith("env level ") -> {
+                    val parts = q.substring(10).trim().split(Regex("\\s+"))
+                    if (parts.size >= 2) {
+                        val lvl = parts[1].toIntOrNull() ?: 100
+                        logLine(EnvMatrixEngine.setLevel(this, parts[0], lvl))
+                    } else {
+                        logLine("Usage: env level <non_root|root|pc> <0..100>")
+                    }
+                    return
+                }
+                low.startsWith("env atom ") -> {
+                    val rest = q.substring(9).trim()
+                    val eq = rest.indexOf('=')
+                    if (eq > 0) {
+                        logLine(EnvMatrixEngine.dispatchEnvAtom(this, rest.substring(0, eq), rest.substring(eq + 1)))
+                    } else {
+                        logLine("Usage: env atom <name>=<value>")
+                    }
+                    return
+                }
                 low == "sys stats" -> {
                     logLine(PowerOsEngine.systemStats())
                     return
