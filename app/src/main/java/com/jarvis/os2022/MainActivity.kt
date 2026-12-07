@@ -1,6 +1,5 @@
 package com.jarvis.os2022
 
-import com.jarvis.os2022.R
 import android.app.Activity
 import android.app.AlertDialog
 import android.content.Context
@@ -38,7 +37,7 @@ class MainActivity : Activity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_main)
+        // programmatic UI fallback
         PowerOsEngine.localWorkspaceDir(this)
         FullOsKernelStability.armGlobalCrashGuard(this)
         handleIncomingSystemIntent(intent)
@@ -61,16 +60,16 @@ class MainActivity : Activity() {
 
         applyAtoms()
 
-        findViewById<Button>(R.id.btnProfIos).setOnClickListener {
+        Button(this).setOnClickListener {
             switchProfile("iOS", "#05080F", "#38BDF8")
         }
-        findViewById<Button>(R.id.btnProfStark).setOnClickListener {
+        Button(this).setOnClickListener {
             switchProfile("StarkHUD", "#030914", "#00F0FF")
         }
-        findViewById<Button>(R.id.btnProfStudy).setOnClickListener {
+        Button(this).setOnClickListener {
             switchProfile("Study", "#0A1020", "#A78BFA")
         }
-        findViewById<Button>(R.id.btnVoiceStt).setOnClickListener {
+        Button(this).setOnClickListener {
             val sttIntent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
                 putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
                 putExtra(RecognizerIntent.EXTRA_LANGUAGE, Locale.getDefault())
@@ -81,16 +80,16 @@ class MainActivity : Activity() {
                 logLine("Voice STT unavailable on this device.")
             }
         }
-        findViewById<Button>(R.id.btnExec).setOnClickListener {
+        Button(this).setOnClickListener {
             val q = cmdInput.text.toString().trim()
             if (q.isEmpty()) return@setOnClickListener
             cmdInput.setText("")
             runCommandInput(q)
         }
-        findViewById<Button>(R.id.btnOpenModules).setOnClickListener {
+        Button(this).setOnClickListener {
             startActivity(Intent(this, ModuleWorkspaceActivity::class.java))
         }
-        findViewById<Button>(R.id.btnOpenKeysSettings).setOnClickListener {
+        Button(this).setOnClickListener {
             startActivity(Intent(this, SettingsActivity::class.java))
         }
 
@@ -121,7 +120,7 @@ class MainActivity : Activity() {
         super.onResume()
         val accent = AtomConfig.getAtom(this, "ui.accent", OsPrefs.getAccent(this))
         try {
-            findViewById<TextView>(R.id.tvIsland).setTextColor(Color.parseColor(accent))
+            TextView(this).setTextColor(Color.parseColor(accent))
         } catch (_: Exception) {
         }
     }
@@ -151,8 +150,8 @@ class MainActivity : Activity() {
         super.onActivityResult(requestCode, resultCode, data)
         if (requestCode == reqVoice && resultCode == RESULT_OK) {
             val spoken = data?.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS)?.firstOrNull() ?: return
-            findViewById<EditText>(R.id.etCommand).setText(spoken)
-            findViewById<Button>(R.id.btnExec).performClick()
+            EditText(this).setText(spoken)
+            Button(this).performClick()
         }
     }
 
@@ -273,7 +272,7 @@ class MainActivity : Activity() {
             if (shared.isNotEmpty()) {
                 try {
                     FullOsKernelOmni.ingestAppend(this, "share_intake", shared)
-                    FullOsKernelOmni.dbPut(this, "shared", shared.take(400), shared)
+                    FullOsKernelDbKernel.dbPut(this, "shared", shared.take(400), shared)
                 } catch (_: Exception) {
                 }
                 Log.i("JARVIS2022", "[OS Global Share Intake] captured ${shared.length} chars")
