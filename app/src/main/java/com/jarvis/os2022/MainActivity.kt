@@ -86,7 +86,7 @@ class MainActivity : Activity() {
             val low = q.lowercase()
             when {
                 low == "atom list" -> {
-                    logLine("[Atoms]\n${AtomConfig.allAtoms(this)}")
+                    logLine("[Atoms]\n${ctx.getSharedPreferences("jarvis_2022_open_atoms", android.content.Context.MODE_PRIVATE).all}")
                     return
                 }
                 low.startsWith("atom set ") -> {
@@ -1942,6 +1942,9 @@ class MainActivity : Activity() {
             findViewById<Button>(R.id.btnExec).performClick()
         }
     }
+    
+
+
     private fun handleIncomingSystemIntent(intent: android.content.Intent?) {
         if (intent == null) return
         val bootCmd = intent.getStringExtra("jarvis_boot_cmd")?.trim().orEmpty()
@@ -1952,33 +1955,13 @@ class MainActivity : Activity() {
         if (intent.action == android.content.Intent.ACTION_SEND && intent.type == "text/plain") {
             val shared = intent.getStringExtra(android.content.Intent.EXTRA_TEXT)?.trim().orEmpty()
             if (shared.isNotEmpty()) {
-                val r1 = FullOsKernelOmni.ingestAppend(this, "share_intake", shared)
-                val r2 = FullOsKernelDbKernel.dbPut(this, "shared", shared.take(40), shared)
-                logLine("[OS Global Share Intake]\n$r1\n$r2")
+                FullOsKernelOmni.ingestAppend(this, "share_intake", shared)
+                FullOsKernelOmni.dbPut(this, "shared", shared.take(400), shared)
+                logLine("[OS Global Share Intake] captured ${shared.length} chars")
             }
         }
     }
 
-private fun MainActivity.getBridge(path: String, onResult: (String) -> Unit) {
-    FullOsKernelSmoothCore.runAsync(
-        task = {
-            try {
-                val pClean = if (path.startsWith("/")) path else "/$path"
-                val conn = java.net.URL("http://127.0.0.1:8765$pClean").openConnection() as java.net.HttpURLConnection
-                conn.connectTimeout = 1500
-                conn.readTimeout = 2000
-                val code = conn.responseCode
-                val body = try { conn.inputStream.bufferedReader().use { it.readText() } } catch (_: Exception) { "" }
-                conn.disconnect()
-                "[Bridge $pClean -> HTTP $code] ${body.take(180)}"
-            } catch (e: Exception) {
-                "[Bridge Offline $path] ${e.message ?: "unreachable"} (1B King offline/local fallback active)"
-            }
-        },
-        onDone = onResult
-    )
 }
 
-}
-
-// JARVIS 2022 Step 97 bridge helper & build trigger
+// JARVIS 2022 Step 98 clean build fix
