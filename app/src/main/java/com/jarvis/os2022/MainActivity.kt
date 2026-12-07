@@ -303,6 +303,81 @@ class MainActivity : Activity() {
                     logLine(FullOsKernel.jarvisBrief(this))
                     return
                 }
+                low == "os manifest" -> {
+                    logLine(FullOsKernel.osManifest(this))
+                    return
+                }
+                low == "plugin list" -> {
+                    logLine(FullOsKernel.pluginList(this))
+                    return
+                }
+                low.startsWith("plugin register ") -> {
+                    val rest = q.substring(16).trim()
+                    val eq = rest.indexOf('=')
+                    if (eq > 0) {
+                        logLine(FullOsKernel.pluginRegister(this, rest.substring(0, eq), rest.substring(eq + 1)))
+                    } else {
+                        logLine("Usage: plugin register <name>=<command>")
+                    }
+                    return
+                }
+                low.startsWith("plugin run ") -> {
+                    val pname = q.substring(11).trim()
+                    val cmd = FullOsKernel.pluginGet(this, pname)
+                    if (!cmd.isNullOrBlank()) {
+                        logLine("[Plugin Run:$pname] -> $cmd")
+                        for (step in cmd.split(";;").map { it.trim() }.filter { it.isNotEmpty() }) {
+                            executeSingleCommand(step)
+                        }
+                    } else {
+                        logLine("[Plugin] '$pname' not registered.")
+                    }
+                    return
+                }
+                low == "watch list" -> {
+                    logLine(FullOsKernel.watchList(this))
+                    return
+                }
+                low.startsWith("watch add ") -> {
+                    val rest = q.substring(10).trim()
+                    val parts = rest.split("=")
+                    if (parts.size >= 3) {
+                        val k = parts[0]
+                        val exp = parts[1]
+                        val act = parts.drop(2).joinToString("=")
+                        logLine(FullOsKernel.watchAdd(this, k, exp, act))
+                    } else {
+                        logLine("Usage: watch add <key>=<expected>=<command>")
+                    }
+                    return
+                }
+                low.startsWith("watch check ") -> {
+                    val rest = q.substring(12).trim()
+                    val eq = rest.indexOf('=')
+                    if (eq > 0) {
+                        val k = rest.substring(0, eq)
+                        val actual = rest.substring(eq + 1)
+                        val triggered = FullOsKernel.watchEvaluate(this, k, actual)
+                        if (!triggered.isNullOrBlank()) {
+                            logLine("[Watcher Triggered:$k==$actual] -> $triggered")
+                            for (step in triggered.split(";;").map { it.trim() }.filter { it.isNotEmpty() }) {
+                                executeSingleCommand(step)
+                            }
+                        } else {
+                            logLine("[Watcher] Condition not met for $k=$actual")
+                        }
+                    } else {
+                        logLine("Usage: watch check <key>=<actual>")
+                    }
+                    return
+                }
+                low.startsWith("shard plan ") -> {
+                    val parts = q.substring(11).trim().split(Regex("\\s+"))
+                    val pfx = parts.getOrElse(0) { "os_shard" }
+                    val n = parts.getOrElse(1) { "4" }.toIntOrNull() ?: 4
+                    logLine(FullOsKernel.shardPlan(this, pfx, n))
+                    return
+                }
                 low == "os export" -> {
                     logLine(FullOsKernel.exportOsBundle(this))
                     return

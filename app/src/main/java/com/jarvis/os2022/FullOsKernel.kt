@@ -11,6 +11,76 @@ object FullOsKernel {
     private const val REG_PREF = "jarvis_2022_os_registry"
     private const val CAP_PREF = "jarvis_2022_manual_caps"
     private const val SCRIPT_PREF = "jarvis_2022_os_scripts"
+    private const val PLUGIN_PREF = "jarvis_2022_os_plugins"
+    private const val WATCH_PREF = "jarvis_2022_os_watchers"
+
+    fun pluginRegister(ctx: Context, name: String, cmdChain: String): String {
+        val k = name.trim().lowercase()
+        val v = cmdChain.trim()
+        if (k.isEmpty() || v.isEmpty()) return "Usage: plugin register <name>=<cmd1 ;; cmd2>"
+        ctx.getSharedPreferences(PLUGIN_PREF, Context.MODE_PRIVATE).edit().putString(k, v).apply()
+        return "[Plugin Registered] '$k' -> $v"
+    }
+
+    fun pluginGet(ctx: Context, name: String): String? =
+        ctx.getSharedPreferences(PLUGIN_PREF, Context.MODE_PRIVATE).getString(name.trim().lowercase(), null)
+
+    fun pluginList(ctx: Context): String {
+        val map = ctx.getSharedPreferences(PLUGIN_PREF, Context.MODE_PRIVATE).all
+        if (map.isEmpty()) return "[Plugin Bus] Ready for future plugins (use: plugin register <name>=<cmd>)."
+        return "[Plugin Bus (${map.size})]\n" + map.entries.sortedBy { it.key.toString() }
+            .joinToString("\n") { "${it.key} => ${it.value}" }
+    }
+
+    fun watchAdd(ctx: Context, key: String, expected: String, actionCmd: String): String {
+        val k = key.trim().lowercase()
+        val exp = expected.trim()
+        val act = actionCmd.trim()
+        if (k.isEmpty() || exp.isEmpty() || act.isEmpty()) {
+            return "Usage: watch add <key>=<expected>=<command>"
+        }
+        ctx.getSharedPreferences(WATCH_PREF, Context.MODE_PRIVATE).edit().putString(k, "$exp||$act").apply()
+        return "[Watcher Armed] if '$k' == '$exp' -> $act"
+    }
+
+    fun watchList(ctx: Context): String {
+        val map = ctx.getSharedPreferences(WATCH_PREF, Context.MODE_PRIVATE).all
+        if (map.isEmpty()) return "[Watchers] None armed."
+        return "[Watchers (${map.size})]\n" + map.entries.sortedBy { it.key.toString() }
+            .joinToString("\n") { "${it.key}: ${it.value}" }
+    }
+
+    fun watchEvaluate(ctx: Context, key: String, actualVal: String): String? {
+        val k = key.trim().lowercase()
+        val raw = ctx.getSharedPreferences(WATCH_PREF, Context.MODE_PRIVATE).getString(k, null) ?: return null
+        val sep = raw.indexOf("||")
+        if (sep <= 0) return null
+        val expected = raw.substring(0, sep).trim()
+        val cmd = raw.substring(sep + 2).trim()
+        return if (actualVal.trim().equals(expected, ignoreCase = true)) cmd else null
+    }
+
+    fun shardPlan(ctx: Context, prefix: String, parts: Int): String {
+        val pfx = prefix.trim().replace(Regex("[^a-zA-Z0-9._-]"), "_").ifEmpty { "os_shard" }
+        val n = parts.coerceIn(1, 128)
+        val planFile = File(PowerOsEngine.volumeDir(ctx), "${pfx}_shards.plan")
+        val entries = (1..n).map { idx -> "${pfx}_part_${"%03d".format(idx)}.bin" }
+        planFile.writeText(entries.joinToString("\n") + "\n", Charsets.UTF_8)
+        return "[Shard Plan Created] ${planFile.name} ($n shards: ${entries.first()} .. ${entries.last()})"
+    }
+
+    fun osManifest(ctx: Context): String {
+        return """
+=== JARVIS 2022 FULL-OS ARCHITECTURE MANIFEST ===
+- Architecture: Native Android Full-OS (Kotlin + XML) + Local Python Bridge (127.0.0.1:8765)
+- Environments: NON_ROOT | ROOT | PC with 0..100 atomic scaling & per-subsystem caps
+- AI Engine: Zero hardcoded API keys | Multi-provider BYO pool + always-available offline/online 1B (llama3.2:1b) fallback
+- Storage & Scale: Unlimited volume/pack engine (power_os_20gb_ready), sharded plans, vaults, snapshots, OS bundle export
+- Execution & Extensibility: Macro chains (';;'), repeat loops ('loop'), task queue, event rules, conditional watchers, dynamic plugin bus, OS registry
+- Intelligence & Defense: Offline + online public OSINT, SHA-256 forensic hashing, security posture audit, live network diagnostics
+- Scope Policy: M01..M18 active (Wikipedia deferred for later)
+""".trimIndent()
+    }
 
     fun scriptSave(ctx: Context, name: String, body: String): String {
         val n = name.trim().lowercase()
@@ -39,6 +109,8 @@ object FullOsKernel {
             appendLine(regList(ctx))
             appendLine(snapList(ctx))
             appendLine(scriptList(ctx))
+            appendLine(pluginList(ctx))
+            appendLine(watchList(ctx))
         }
         outFile.writeText(content, Charsets.UTF_8)
         return "[FullOS Bundle Exported] ${outFile.absolutePath} (${outFile.length()} bytes)"
@@ -163,7 +235,7 @@ object FullOsKernel {
         return """
 === JARVIS 2022 FULL-OS MASTER OVERVIEW ===
 1. Manual 0..100 Authority: jarvis power <0..100> | jarvis cap <ai|automation|storage|osint|env|ui> <0..100> | jarvis caps | jarvis autopilot <goal>
-2. Kernel & Scale: FullOsKernel + PowerOsEngine + AtomConfig + OsPrefs (unlimited scale, 20GB+ ready packs & volumes, snapshots, task queue, rules, macro ';;', loops, OS registry, scripts, bundle export).
+2. Kernel & Scale: FullOsKernel + PowerOsEngine + AtomConfig + OsPrefs (unlimited scale, 20GB+ ready packs & volumes, shards, snapshots, task queue, rules, watchers, plugins, macro ';;', loops, OS registry, scripts, bundle export).
 3. Env Matrix (0..100): NON_ROOT / ROOT / PC auto-detection & per-env 0..100 control scaling via EnvMatrixEngine.
 4. AI & Bridge: Zero hardcoded API keys | BYO multi-provider pool | Always-ready offline/online 1B (llama3.2:1b) fallback | Local bridge 127.0.0.1:8765.
 5. OSINT & Forensics: osint offline <target> | osint online <host_or_url> | sec hash/audit/netinfo.
