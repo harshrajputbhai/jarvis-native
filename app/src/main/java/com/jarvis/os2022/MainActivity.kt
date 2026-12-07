@@ -484,6 +484,37 @@ class MainActivity : Activity() {
                     postBridge("/ethsec", payload) { res -> logLine(res) }
                     return
                 }
+                low == "os beastdump" -> {
+                    logLine(FullOsKernelBeastMax.beastDump(this))
+                    return
+                }
+                low == "policy show" -> {
+                    logLine(FullOsKernelBeastMax.policyShow(this))
+                    return
+                }
+                low == "policy export" -> {
+                    logLine(FullOsKernelBeastMax.policyExport(this))
+                    return
+                }
+                low.startsWith("policy set ") -> {
+                    val rest = q.substring(11).trim()
+                    val eq = rest.indexOf('=')
+                    if (eq > 0) {
+                        logLine(FullOsKernelBeastMax.policySet(this, rest.substring(0, eq), rest.substring(eq + 1)))
+                    } else {
+                        logLine("Usage: policy set <section>=<text>")
+                    }
+                    return
+                }
+                low.startsWith("beast ") -> {
+                    val v = q.substring(6).trim().toIntOrNull() ?: 100
+                    logLine(FullOsKernelBeastMax.setBeastPower(this, v))
+                    return
+                }
+                low.startsWith("ask ") -> {
+                    logLine(FullOsKernelBeastMax.humanIntentResolve(this, q.substring(4)))
+                    return
+                }
                 low == "hw probe" -> {
                     logLine(FullOsKernelRich.hwProbe(this))
                     return
