@@ -541,6 +541,39 @@ class MainActivity : Activity() {
                     logLine(FullOsKernelDenseCore.atomQuery(this, q.substring(11)))
                     return
                 }
+                low == "sys top" -> {
+                    logLine(FullOsKernelDbKernel.sysTop(this))
+                    return
+                }
+                low == "db stats" -> {
+                    logLine(FullOsKernelDbKernel.dbStats(this))
+                    return
+                }
+                low == "db sync" -> {
+                    Thread {
+                        val res = FullOsKernelDbKernel.dbSyncWorkspace(this)
+                        runOnUiThread { logLine(res) }
+                    }.start()
+                    return
+                }
+                low.startsWith("db put ") -> {
+                    val parts = q.substring(7).split("|", limit = 3)
+                    if (parts.size >= 3) {
+                        logLine(FullOsKernelDbKernel.dbPut(this, parts[0], parts[1], parts[2]))
+                    } else {
+                        logLine("Usage: db put <tag> | <title> | <body>")
+                    }
+                    return
+                }
+                low.startsWith("db search ") -> {
+                    logLine(FullOsKernelDbKernel.dbSearch(this, q.substring(10)))
+                    return
+                }
+                low.startsWith("blueprint ") -> {
+                    logLine(FullOsKernelDbKernel.runBlueprint(this, q.substring(10)))
+                    applyAtoms()
+                    return
+                }
                 low.startsWith("king crown ") -> {
                     logLine(FullOsKernelGlobalKing.kingCrown(this, q.substring(11)))
                     applyAtoms()
