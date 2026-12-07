@@ -706,6 +706,39 @@ class MainActivity : Activity() {
                     logLine(FullOsKernelGlobalKing.findCommand(q.substring(8)))
                     return
                 }
+                low == "king1b status" -> {
+                    logLine(FullOsKernelImmortal1B.king1bStatus(this))
+                    return
+                }
+                low.startsWith("king1b model ") -> {
+                    logLine(FullOsKernelImmortal1B.king1bSetModel(this, q.substring(13)))
+                    return
+                }
+                low.startsWith("king1b param ") -> {
+                    val rest = q.substring(13).trim()
+                    val eq = rest.indexOf('=')
+                    if (eq > 0) {
+                        logLine(FullOsKernelImmortal1B.king1bSetParam(this, rest.substring(0, eq), rest.substring(eq + 1)))
+                    } else {
+                        logLine("Usage: king1b param <key>=<value>")
+                    }
+                    return
+                }
+                low.startsWith("immortal remember ") -> {
+                    val rest = q.substring(18)
+                    val bar = rest.indexOf('|')
+                    if (bar > 0) {
+                        logLine(FullOsKernelImmortal1B.rememberImmortal(this, rest.substring(0, bar), rest.substring(bar + 1)))
+                    } else {
+                        logLine("Usage: immortal remember <topic> | <fact>")
+                    }
+                    return
+                }
+                low.startsWith("immortal recall") -> {
+                    val kw = if (q.length > 15) q.substring(15).trim() else ""
+                    logLine(FullOsKernelImmortal1B.recallImmortal(this, kw))
+                    return
+                }
                 low == "overdrive" -> {
                     Thread {
                         val res = FullOsKernelOverdrive.runOverdrive(this)
