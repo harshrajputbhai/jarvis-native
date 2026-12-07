@@ -31,14 +31,18 @@ class MainActivity : Activity() {
         val out = findViewById<TextView>(R.id.tvOutput)
         val input = findViewById<EditText>(R.id.etPrompt)
 
+        fun runQuick(mod: String, act: String, pay: String) {
+            out.text = "Running $mod:$act..."
+            val body = """{"module":${org.json.JSONObject.quote(mod)},"action":${org.json.JSONObject.quote(act)},"payload":${org.json.JSONObject.quote(pay)}}"""
+            postJson("/module_action", body) { r -> runOnUiThread { out.text = r } }
+        }
+
         fun applyProfile(name: String, bgHex: String, accentHex: Int) {
             activeProfile = name
             root.setBackgroundColor(Color.parseColor(bgHex))
             island.setTextColor(accentHex)
             island.text = "iOS HUD • Profile: $activeProfile • Mode: ${modePrefix.dropLast(1).uppercase()}"
-            postJson("/module_action", """{"module":"M04","action":"set","payload":"$activeProfile 80"}""") { r ->
-                runOnUiThread { out.text = r }
-            }
+            runQuick("M04", "set", "$activeProfile 85")
         }
 
         findViewById<Button>(R.id.btnProfileIos).setOnClickListener {
@@ -55,15 +59,18 @@ class MainActivity : Activity() {
         }
         findViewById<Button>(R.id.btnPool).setOnClickListener {
             modePrefix = "pool:"
-            island.text = "iOS HUD • Profile: $activeProfile • Mode: POOL 50+"
+            island.text = "iOS HUD • Profile: $activeProfile • Mode: POOL 57+"
+            runQuick("M01", "briefing", "")
         }
         findViewById<Button>(R.id.btnSwarm).setOnClickListener {
             modePrefix = "swarm:"
             island.text = "iOS HUD • Profile: $activeProfile • Mode: SWARM"
+            runQuick("M16", "xp", "25")
         }
         findViewById<Button>(R.id.btn1B).setOnClickListener {
             modePrefix = "1b:"
             island.text = "iOS HUD • Profile: $activeProfile • Mode: LOCAL 1B"
+            runQuick("M09", "calc", "12*12")
         }
         findViewById<Button>(R.id.btnVoice).setOnClickListener {
             val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {

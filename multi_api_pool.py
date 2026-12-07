@@ -6,11 +6,11 @@ from pathlib import Path
 from manage_keys import load_cfg, CFG_PATH
 
 SPECS = {
-    "groq": ("https://api.groq.com/openai/v1/chat/completions", "llama-3.1-8b-instant"),
-    "openrouter": ("https://openrouter.ai/api/v1/chat/completions", "meta-llama/llama-3.1-8b-instruct:free"),
+    "groq": ("https://api.groq.com/openai/v1/chat/completions", "llama-3.3-70b-versatile"),
+    "openrouter": ("https://openrouter.ai/api/v1/chat/completions", "meta-llama/llama-3.3-70b-instruct:free"),
     "deepseek": ("https://api.deepseek.com/chat/completions", "deepseek-chat"),
-    "nvidia": ("https://integrate.api.nvidia.com/v1/chat/completions", "meta/llama-3.1-8b-instruct"),
-    "sambanova": ("https://api.sambanova.ai/v1/chat/completions", "Meta-Llama-3.1-8B-Instruct"),
+    "nvidia": ("https://integrate.api.nvidia.com/v1/chat/completions", "meta/llama-3.1-70b-instruct"),
+    "sambanova": ("https://api.sambanova.ai/v1/chat/completions", "Meta-Llama-3.3-70B-Instruct"),
     "cerebras": ("https://api.cerebras.ai/v1/chat/completions", "llama3.1-8b"),
     "mistral": ("https://api.mistral.ai/v1/chat/completions", "mistral-small-latest"),
 }
