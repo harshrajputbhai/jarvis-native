@@ -420,6 +420,32 @@ class MainActivity : Activity() {
                     applyAtoms()
                     return
                 }
+                low == "job list" -> {
+                    logLine(FullOsKernelScale.jobList(this))
+                    return
+                }
+                low.startsWith("job add ") -> {
+                    val rest = q.substring(8).trim()
+                    val sp = rest.indexOf(' ')
+                    if (sp > 0) {
+                        logLine(FullOsKernelScale.jobAdd(this, rest.substring(0, sp), rest.substring(sp + 1)))
+                    } else {
+                        logLine("Usage: job add <name> <spec>")
+                    }
+                    return
+                }
+                low.startsWith("tune profile ") -> {
+                    logLine(FullOsKernelScale.tuneProfile(this, q.substring(13)))
+                    applyAtoms()
+                    return
+                }
+                low.startsWith("batch ") -> {
+                    val pipeline = q.substring(6).trim()
+                    for (stage in pipeline.split("|").map { it.trim() }.filter { it.isNotEmpty() }) {
+                        executeSingleCommand(stage)
+                    }
+                    return
+                }
                 low == "os history" -> {
                     logLine(FullOsKernelExt.showHistory())
                     return
