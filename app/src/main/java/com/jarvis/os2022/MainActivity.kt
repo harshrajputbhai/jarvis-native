@@ -252,6 +252,26 @@ class MainActivity : Activity() {
                     }
                     return
                 }
+                low == "jarvis brief" -> {
+                    logLine(FullOsKernel.jarvisBrief(this))
+                    return
+                }
+                low == "os overview" -> {
+                    logLine(FullOsKernel.osOverview(this))
+                    return
+                }
+                low == "sec audit" -> {
+                    logLine(FullOsKernel.secAudit(this))
+                    return
+                }
+                low == "sec netinfo" -> {
+                    logLine(FullOsKernel.secNetInfo())
+                    return
+                }
+                low.startsWith("sec hash ") -> {
+                    logLine(FullOsKernel.secHash(q.substring(9)))
+                    return
+                }
                 low == "os doctor" -> {
                     logLine(FullOsKernel.osDoctor(this))
                     return
