@@ -483,6 +483,38 @@ class MainActivity : Activity() {
                     postBridge("/ethsec", payload) { res -> logLine(res) }
                     return
                 }
+                low == "os verify" -> {
+                    logLine(FullOsKernelAllIn.osVerify(this))
+                    return
+                }
+                low.startsWith("pipe ") -> {
+                    logLine(FullOsKernelAllIn.pipeTransform(q.substring(5)))
+                    return
+                }
+                low.startsWith("sched run ") -> {
+                    val parts = q.substring(10).trim().split(Regex("\\s+"), limit = 3)
+                    if (parts.size >= 3) {
+                        val times = (parts[0].toIntOrNull() ?: 1).coerceIn(1, 20)
+                        val delayMs = (parts[1].toLongOrNull() ?: 100L).coerceIn(0L, 5000L)
+                        val cmd = parts[2].trim()
+                        Thread {
+                            for (i in 1..times) {
+                                runOnUiThread {
+                                    logLine("[Sched $i/$times @ ${delayMs}ms] $cmd")
+                                    for (step in cmd.split(";;").map { it.trim() }.filter { it.isNotEmpty() }) {
+                                        executeSingleCommand(step)
+                                    }
+                                }
+                                if (i < times && delayMs > 0L) {
+                                    try { Thread.sleep(delayMs) } catch (_: InterruptedException) {}
+                                }
+                            }
+                        }.start()
+                    } else {
+                        logLine("Usage: sched run <count> <delay_ms> <command>")
+                    }
+                    return
+                }
                 low == "chrono timeline" -> {
                     logLine(FullOsKernelHyper2.chronoTimeline(this))
                     return
