@@ -89,4 +89,6 @@ Flight Recorder  : ${f.length()} bytes (auto-rotating 256KB black-box log)
 ====================================================
 """.trimIndent()
     }
+        } catch (_: Throwable) {
+        }
 }
