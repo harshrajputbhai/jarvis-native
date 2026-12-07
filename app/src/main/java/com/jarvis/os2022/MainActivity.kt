@@ -420,6 +420,32 @@ class MainActivity : Activity() {
                     applyAtoms()
                     return
                 }
+                low == "daemon start" -> {
+                    logLine(FullOsKernelDaemon.daemonStart(this))
+                    return
+                }
+                low == "daemon stop" -> {
+                    logLine(FullOsKernelDaemon.daemonStop(this))
+                    return
+                }
+                low == "daemon status" -> {
+                    logLine(FullOsKernelDaemon.daemonStatus(this))
+                    return
+                }
+                low == "pack index" -> {
+                    logLine(FullOsKernelDaemon.packIndex(this))
+                    return
+                }
+                low.startsWith("pc ping ") -> {
+                    val parts = q.substring(8).trim().split(Regex("\\s+"))
+                    val ip = parts.getOrElse(0) { "" }
+                    val port = parts.getOrElse(1) { "8765" }.toIntOrNull() ?: 8765
+                    Thread {
+                        val res = FullOsKernelDaemon.pcPing(ip, port)
+                        runOnUiThread { logLine(res) }
+                    }.start()
+                    return
+                }
                 low == "job list" -> {
                     logLine(FullOsKernelScale.jobList(this))
                     return
