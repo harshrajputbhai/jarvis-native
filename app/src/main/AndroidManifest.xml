@@ -13,7 +13,7 @@
         android:theme="@style/Theme.MaterialComponents.DayNight.NoActionBar">
 
         <activity
-            android:name=".MainActivity"
+            android:name="com.jarvis.os2022.MainActivity"
             android:exported="true"
             android:launchMode="singleTask"
             android:windowSoftInputMode="adjustResize">
@@ -26,11 +26,12 @@
         </activity>
 
         <activity
-            android:name=".ModulesActivity"
-            android:exported="false" />
+            android:name="com.jarvis.os2022.ModuleWorkspaceActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
 
         <activity
-            android:name=".ModuleWorkspaceActivity"
+            android:name="com.jarvis.os2022.SettingsActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
     </application>
