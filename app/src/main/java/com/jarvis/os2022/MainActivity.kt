@@ -173,6 +173,49 @@ class MainActivity : Activity() {
                     )
                     return
                 }
+                low == "model status" || low == "model" -> {
+                    logLine(FullOsKernel_GlobalNo1.modelStatus(this))
+                    return
+                }
+                low.startsWith("model route ") -> {
+                    val rest = q.substring(12).trim()
+                    val spIdx = rest.indexOf(' ')
+                    val rMode = if (spIdx > 0) rest.substring(0, spIdx) else rest
+                    val rTarget = if (spIdx > 0) rest.substring(spIdx + 1).trim() else ""
+                    logLine(FullOsKernel_GlobalNo1.modelRouteSet(this, rMode, rTarget))
+                    return
+                }
+                low == "job list" -> {
+                    logLine(FullOsKernel_GlobalNo1.jobList(this))
+                    return
+                }
+                low.startsWith("job add ") -> {
+                    val rest = q.substring(8)
+                    val bar = rest.indexOf('|')
+                    if (bar > 0) {
+                        logLine(FullOsKernel_GlobalNo1.jobAdd(this, rest.substring(0, bar), rest.substring(bar + 1)))
+                    } else {
+                        logLine("Usage: job add <job_name> | <command>")
+                    }
+                    return
+                }
+                low == "job run_next" || low == "job next" -> {
+                    val popped = FullOsKernel_GlobalNo1.jobPopNext(this)
+                    if (popped != null) {
+                        logLine("[Job Execute ${popped.first}] -> ${popped.second}")
+                        executeSingleCommand(popped.second)
+                    } else {
+                        logLine("[Job Queue] No QUEUED jobs pending.")
+                    }
+                    return
+                }
+                low == "os selftest" || low == "selftest" -> {
+                    FullOsKernelSmoothCore.runAsync(
+                        task = { FullOsKernel_GlobalNo1.runSelfTest(this) },
+                        onDone = { out -> logLine(out) }
+                    )
+                    return
+                }
                 low == "vault list" -> {
                     logLine(PowerOsEngine.vaultList(this))
                     return
