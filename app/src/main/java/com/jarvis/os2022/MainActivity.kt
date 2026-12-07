@@ -706,6 +706,35 @@ class MainActivity : Activity() {
                     logLine(FullOsKernelGlobalKing.findCommand(q.substring(8)))
                     return
                 }
+                low == "watch pulse" -> {
+                    FullOsKernelSmoothCore.runAsync(
+                        task = { FullOsKernel_SovereignPulse.watchPulse(this) },
+                        onDone = { out ->
+                            applyAtoms()
+                            logLine(out)
+                        }
+                    )
+                    return
+                }
+                low == "history list" || low == "history" -> {
+                    logLine(FullOsKernel_SovereignPulse.historyList())
+                    return
+                }
+                low.startsWith("replay ") -> {
+                    val idx = q.substring(7).trim().toIntOrNull() ?: -1
+                    val targetCmd = FullOsKernel_SovereignPulse.getHistoryAt(idx)
+                    if (!targetCmd.isNullOrBlank()) {
+                        logLine("[Replay #$idx] -> $targetCmd")
+                        executeSingleCommand(targetCmd)
+                    } else {
+                        logLine("Usage: replay <1..${history_index}> (check 'history list')")
+                    }
+                    return
+                }
+                low == "os fingerprint" -> {
+                    logLine(FullOsKernel_SovereignPulse.osFingerprint(this))
+                    return
+                }
                 low == "heal full" || low == "heal" -> {
                     logLine(FullOsKernel_ImmortalHeal.healFull(this))
                     applyAtoms()
