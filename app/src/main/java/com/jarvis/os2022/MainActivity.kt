@@ -706,6 +706,15 @@ class MainActivity : Activity() {
                     logLine(FullOsKernelGlobalKing.findCommand(q.substring(8)))
                     return
                 }
+                low == "ui smooth" -> {
+                    logLine(FullOsKernelSmoothCore.smoothReport(this))
+                    return
+                }
+                low == "term clear" -> {
+                    logView?.text = ""
+                    logLine("[Terminal Cleared — Zero-Lag Fresh Buffer]")
+                    return
+                }
                 low == "env detect" -> {
                     logLine(FullOsKernelEnvGate.detectEnv(this))
                     return
