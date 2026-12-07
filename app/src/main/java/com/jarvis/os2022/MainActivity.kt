@@ -1,7 +1,5 @@
 package com.jarvis.os2022
-
 import com.jarvis.os2022.R
-
 import android.app.Activity
 import android.app.AlertDialog
 import android.content.Intent
@@ -21,14 +19,12 @@ import java.net.HttpURLConnection
 import java.net.URL
 import java.util.Locale
 import kotlin.concurrent.thread
-
 class MainActivity : Activity() {
     private val reqVoice = 702
     private var currentProfile = "iOS"
     private var unlocked = false
     private var tts: TextToSpeech? = null
     private var voiceEnabled = false
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
@@ -36,17 +32,14 @@ class MainActivity : Activity() {
         FullOsKernelStability.armGlobalCrashGuard(this)
         handleIncomingSystemIntent(intent)
         tts = TextToSpeech(this) { status -> if (status == TextToSpeech.SUCCESS) { tts?.language = Locale.US } }
-
         val root = findViewById<LinearLayout>(R.id.rootJarvis)
         val island = findViewById<TextView>(R.id.tvIsland)
         val feed = findViewById<TextView>(R.id.tvFeed)
         val cmdInput = findViewById<EditText>(R.id.etCommand)
-
         val savedHistory = OsPrefs.getLog(this)
         if (savedHistory.isNotBlank()) {
             feed.text = savedHistory.trim()
         }
-
         fun applyAtoms() {
             val accent = AtomConfig.getAtom(this, "ui.accent", OsPrefs.getAccent(this))
             val fontSp = AtomConfig.getAtom(this, "ui.font_sp", "13").toFloatOrNull()?.coerceIn(10f, 24f) ?: 13f
@@ -60,18 +53,15 @@ class MainActivity : Activity() {
             island.text = hudBanner
         }
         applyAtoms()
-
         fun speakOut(msg: String) {
             if (voiceEnabled && msg.isNotBlank()) {
                 tts?.speak(msg.take(280), TextToSpeech.QUEUE_FLUSH, null, "jarvis_utt")
             }
         }
-
         fun logLine(text: String) {
             feed.append("\n$text")
             OsPrefs.appendLog(this, text)
         }
-
         fun postBridge(path: String, jsonBody: String, onDone: (String) -> Unit) = thread {
             try {
                 val conn = (URL("http://127.0.0.1:8765$path").openConnection() as HttpURLConnection).apply {
@@ -92,7 +82,6 @@ class MainActivity : Activity() {
                 runOnUiThread { onDone("Bridge notice: ${e.message}") }
             }
         }
-
         fun executeSingleCommand(q: String) {
             val low = q.lowercase()
             when {
@@ -1833,13 +1822,11 @@ class MainActivity : Activity() {
                     return
                 }
             }
-
             val body = """{"text":${org.json.JSONObject.quote(q)}}"""
             postBridge("/chat", body) { res ->
                 logLine(res)
             }
         }
-
         fun runCommandInput(rawQ: String) {
             val q = rawQ.trim()
             if (q.isEmpty()) return
@@ -1853,7 +1840,6 @@ class MainActivity : Activity() {
                 executeSingleCommand(q)
             }
         }
-
         fun switchProfile(name: String, bgHex: String, accentHex: String) {
             currentProfile = name
             root.setBackgroundColor(Color.parseColor(bgHex))
@@ -1871,7 +1857,6 @@ class MainActivity : Activity() {
                 }
             }
         }
-
         findViewById<Button>(R.id.btnProfIos).setOnClickListener {
             switchProfile("iOS", "#05080F", "#38BDF8")
         }
@@ -1892,23 +1877,19 @@ class MainActivity : Activity() {
                 logLine("Voice STT unavailable on this device.")
             }
         }
-
         findViewById<Button>(R.id.btnExec).setOnClickListener {
             val q = cmdInput.text.toString().trim()
             if (q.isEmpty()) return@setOnClickListener
             cmdInput.setText("")
             runCommandInput(q)
         }
-
         findViewById<Button>(R.id.btnOpenModules).setOnClickListener {
             startActivity(Intent(this, ModuleWorkspaceActivity::class.java))
         }
         findViewById<Button>(R.id.btnOpenKeysSettings).setOnClickListener {
             startActivity(Intent(this, SettingsActivity::class.java))
         }
-
         checkPinGate()
-
         thread {
             try {
                 val conn = (URL("http://127.0.0.1:8765/ping").openConnection() as HttpURLConnection).apply {
@@ -1923,13 +1904,11 @@ class MainActivity : Activity() {
             }
         }
     }
-
     override fun onDestroy() {
         tts?.stop()
         tts?.shutdown()
         super.onDestroy()
     }
-
     override fun onResume() {
         super.onResume()
         val accent = AtomConfig.getAtom(this, "ui.accent", OsPrefs.getAccent(this))
@@ -1937,7 +1916,6 @@ class MainActivity : Activity() {
             findViewById<TextView>(R.id.tvIsland).setTextColor(Color.parseColor(accent))
         } catch (_: Exception) {}
     }
-
     private fun checkPinGate() {
         val savedPin = OsPrefs.getPin(this)
         if (savedPin.isEmpty() || unlocked) return
@@ -1958,7 +1936,6 @@ class MainActivity : Activity() {
             }
             .show()
     }
-
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
         if (requestCode == reqVoice && resultCode == RESULT_OK) {
@@ -1967,7 +1944,6 @@ class MainActivity : Activity() {
             findViewById<Button>(R.id.btnExec).performClick()
         }
     }
-
     private fun handleIncomingSystemIntent(intent: android.content.Intent?) {
         if (intent == null) return
         val bootCmd = intent.getStringExtra("jarvis_boot_cmd")?.trim().orEmpty()
@@ -1980,11 +1956,8 @@ class MainActivity : Activity() {
             if (shared.isNotEmpty()) {
                 val r1 = FullOsKernelOmni.ingestAppend(this, "share_intake", shared)
                 val r2 = FullOsKernelDbKernel.dbPut(this, "shared", shared.take(40), shared)
-                logLine("[OS Global Share Intake]
-$r1
-$r2")
+                logLine("[OS Global Share Intake]\n$r1\n$r2")
             }
         }
     }
-
 }
