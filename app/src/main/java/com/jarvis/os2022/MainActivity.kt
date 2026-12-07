@@ -314,6 +314,14 @@ class MainActivity : Activity() {
                     }
                     return
                 }
+                low.startsWith("state diff ") -> {
+                    logLine(FullOsKernel_DeepAudit.stateDiff(this, q.substring(11)))
+                    return
+                }
+                low == "bridge check" -> {
+                    logLine(FullOsKernel_DeepAudit.bridgeCheck(this))
+                    return
+                }
                 low == "snap list" -> {
                     logLine(FullOsKernel.snapList(this))
                     return
