@@ -314,6 +314,16 @@ class MainActivity : Activity() {
                     }
                     return
                 }
+                low == "os max_ready" || low == "max ready" -> {
+                    FullOsKernelSmoothCore.runAsync(
+                        task = { FullOsKernel_MaxReady.maxReadyReport(this) },
+                        onDone = { out ->
+                            applyAtoms()
+                            logLine(out)
+                        }
+                    )
+                    return
+                }
                 low.startsWith("state diff ") -> {
                     logLine(FullOsKernel_DeepAudit.stateDiff(this, q.substring(11)))
                     return
