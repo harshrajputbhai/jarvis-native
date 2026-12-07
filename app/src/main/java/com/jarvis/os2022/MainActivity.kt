@@ -541,6 +541,45 @@ class MainActivity : Activity() {
                     logLine(FullOsKernelDenseCore.atomQuery(this, q.substring(11)))
                     return
                 }
+                low == "mode status" || low == "mode" -> {
+                    logLine(FullOsKernelUltraProMax.modeStatus(this))
+                    return
+                }
+                low.startsWith("mode ") -> {
+                    logLine(FullOsKernelUltraProMax.setMode(this, q.substring(5)))
+                    return
+                }
+                low == "macro list" -> {
+                    logLine(FullOsKernelUltraProMax.macroList(this))
+                    return
+                }
+                low.startsWith("macro save ") -> {
+                    val rest = q.substring(11).trim()
+                    val eq = rest.indexOf('=')
+                    if (eq > 0) {
+                        logLine(FullOsKernelUltraProMax.macroSave(this, rest.substring(0, eq), rest.substring(eq + 1)))
+                    } else {
+                        logLine("Usage: macro save <name>=<cmd1 ;; cmd2>")
+                    }
+                    return
+                }
+                low.startsWith("macro run ") -> {
+                    val mName = q.substring(10).trim()
+                    val body = FullOsKernelUltraProMax.macroGet(this, mName)
+                    if (!body.isNullOrBlank()) {
+                        logLine("[Macro Run:$mName] -> $body")
+                        for (step in body.split(";;").map { it.trim() }.filter { it.isNotEmpty() }) {
+                            executeSingleCommand(step)
+                        }
+                    } else {
+                        logLine("[Macro] '$mName' not found.")
+                    }
+                    return
+                }
+                low.startsWith("fusion ") -> {
+                    logLine(FullOsKernelUltraProMax.fusionQuery(this, q.substring(7)))
+                    return
+                }
                 low == "wiki drive" || low == "wiki status" -> {
                     logLine(FullOsKernelWikiDrive.driveStatus(this))
                     return
