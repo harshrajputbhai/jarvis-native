@@ -355,6 +355,21 @@ class MainActivity : Activity() {
                     logLine(FullOsKernelExt.vaultUnseal(this, q.substring(13)))
                     return
                 }
+                low.startsWith("atom bulk ") -> {
+                    logLine(AtomConfig.bulkSet(this, q.substring(10)))
+                    applyAtoms()
+                    return
+                }
+                low.startsWith("atom inspect") -> {
+                    val pfx = if (q.length > 12) q.substring(12).trim() else ""
+                    logLine(AtomConfig.inspectAtoms(this, pfx))
+                    return
+                }
+                low.startsWith("atom delete ") -> {
+                    logLine(AtomConfig.deleteAtom(this, q.substring(12)))
+                    applyAtoms()
+                    return
+                }
                 low == "ckpt list" -> {
                     logLine(FullOsKernelExt.ckptList(this))
                     return
