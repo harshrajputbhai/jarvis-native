@@ -355,6 +355,36 @@ class MainActivity : Activity() {
                     logLine(FullOsKernelExt.vaultUnseal(this, q.substring(13)))
                     return
                 }
+                low == "os history" -> {
+                    logLine(FullOsKernelExt.showHistory())
+                    return
+                }
+                low == "alias list" -> {
+                    logLine(FullOsKernelExt.aliasList(this))
+                    return
+                }
+                low.startsWith("alias set ") -> {
+                    val rest = q.substring(10).trim()
+                    val eq = rest.indexOf('=')
+                    if (eq > 0) {
+                        logLine(FullOsKernelExt.aliasSet(this, rest.substring(0, eq), rest.substring(eq + 1)))
+                    } else {
+                        logLine("Usage: alias set <name>=<command>")
+                    }
+                    return
+                }
+                low.startsWith("alias run ") -> {
+                    val aName = q.substring(10).trim()
+                    val cmd = FullOsKernelExt.aliasGet(this, aName)
+                    if (!cmd.isNullOrBlank()) {
+                        for (step in cmd.split(";;").map { it.trim() }.filter { it.isNotEmpty() }) {
+                            executeSingleCommand(step)
+                        }
+                    } else {
+                        logLine("[Alias] '$aName' not found.")
+                    }
+                    return
+                }
                 low == "os manifest" -> {
                     logLine(FullOsKernel.osManifest(this))
                     return
