@@ -1361,6 +1361,19 @@ class MainActivity : Activity() {
                     logLine(FullOsKernelExt.showHistory())
                     return
                 }
+                low == "profile list" -> {
+                    logLine(FullOsKernel_Profiles.profileList(this))
+                    return
+                }
+                low.startsWith("profile save ") -> {
+                    logLine(FullOsKernel_Profiles.profileSave(this, q.substring(13)))
+                    return
+                }
+                low.startsWith("profile load ") -> {
+                    logLine(FullOsKernel_Profiles.profileLoad(this, q.substring(13)))
+                    applyAtoms()
+                    return
+                }
                 low == "alias list" -> {
                     logLine(FullOsKernelExt.aliasList(this))
                     return
