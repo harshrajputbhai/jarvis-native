@@ -1,0 +1,295 @@
+=== 1. ALL SOURCE & RES FILES ===
+app/build.gradle.kts (1019 bytes)
+app/src/main/AndroidManifest.xml (3097 bytes)
+app/src/main/assets/sample_pc_micro.atoms (259 bytes)
+app/src/main/java/com/jarvis/os2022/AtomConfig.kt (7604 bytes)
+app/src/main/java/com/jarvis/os2022/EnvMatrixEngine.kt (4320 bytes)
+app/src/main/java/com/jarvis/os2022/FullOsKernel.kt (17022 bytes)
+app/src/main/java/com/jarvis/os2022/FullOsKernel_AllIn.kt (1955 bytes)
+app/src/main/java/com/jarvis/os2022/FullOsKernel_ApexV2.kt (3157 bytes)
+app/src/main/java/com/jarvis/os2022/FullOsKernel_BeastEngine.kt (5780 bytes)
+app/src/main/java/com/jarvis/os2022/FullOsKernel_BeastMax.kt (4972 bytes)
+app/src/main/java/com/jarvis/os2022/FullOsKernel_BuildAudit.kt (1168 bytes)
+app/src/main/java/com/jarvis/os2022/FullOsKernel_CommandSuite.kt (4868 bytes)
+app/src/main/java/com/jarvis/os2022/FullOsKernel_CryptoVoiceGuard.kt (6276 bytes)
+app/src/main/java/com/jarvis/os2022/FullOsKernel_Daemon.kt (3272 bytes)
+app/src/main/java/com/jarvis/os2022/FullOsKernel_DbKernel.kt (6702 bytes)
+app/src/main/java/com/jarvis/os2022/FullOsKernel_DeadlyApex.kt (5850 bytes)
+app/src/main/java/com/jarvis/os2022/FullOsKernel_DeepAudit.kt (2332 bytes)
+app/src/main/java/com/jarvis/os2022/FullOsKernel_DenseCore.kt (3354 bytes)
+app/src/main/java/com/jarvis/os2022/FullOsKernel_Ecosystem.kt (1411 bytes)
+app/src/main/java/com/jarvis/os2022/FullOsKernel_EnvGate.kt (2807 bytes)
+app/src/main/java/com/jarvis/os2022/FullOsKernel_EthSecPkg.kt (3550 bytes)
+app/src/main/java/com/jarvis/os2022/FullOsKernel_EverythingHub.kt (3068 bytes)
+app/src/main/java/com/jarvis/os2022/FullOsKernel_Ext.kt (8187 bytes)
+app/src/main/java/com/jarvis/os2022/FullOsKernel_FutureProof.kt (4801 bytes)
+app/src/main/java/com/jarvis/os2022/FullOsKernel_GlobalKing.kt (5691 bytes)
+app/src/main/java/com/jarvis/os2022/FullOsKernel_GlobalNo1.kt (5224 bytes)
+app/src/main/java/com/jarvis/os2022/FullOsKernel_GodVm.kt (5459 bytes)
+app/src/main/java/com/jarvis/os2022/FullOsKernel_HealthTune.kt (1896 bytes)
+app/src/main/java/com/jarvis/os2022/FullOsKernel_Hyper2.kt (4040 bytes)
+app/src/main/java/com/jarvis/os2022/FullOsKernel_Immortal1B.kt (4218 bytes)
+app/src/main/java/com/jarvis/os2022/FullOsKernel_ImmortalHeal.kt (4576 bytes)
+app/src/main/java/com/jarvis/os2022/FullOsKernel_IronManMax.kt (5916 bytes)
+app/src/main/java/com/jarvis/os2022/FullOsKernel_MaxReady.kt (926 bytes)
+app/src/main/java/com/jarvis/os2022/FullOsKernel_MegaScale.kt (3023 bytes)
+app/src/main/java/com/jarvis/os2022/FullOsKernel_OmegaCore.kt (6289 bytes)
+app/src/main/java/com/jarvis/os2022/FullOsKernel_Omni.kt (2235 bytes)
+app/src/main/java/com/jarvis/os2022/FullOsKernel_Overdrive.kt (4094 bytes)
+app/src/main/java/com/jarvis/os2022/FullOsKernel_Pipelines.kt (1307 bytes)
+app/src/main/java/com/jarvis/os2022/FullOsKernel_Profiles.kt (2109 bytes)
+app/src/main/java/com/jarvis/os2022/FullOsKernel_ReleaseSeal.kt (3936 bytes)
+app/src/main/java/com/jarvis/os2022/FullOsKernel_Rich.kt (2708 bytes)
+app/src/main/java/com/jarvis/os2022/FullOsKernel_Scale.kt (4346 bytes)
+app/src/main/java/com/jarvis/os2022/FullOsKernel_ScriptRunner.kt (800 bytes)
+app/src/main/java/com/jarvis/os2022/FullOsKernel_Singularity.kt (3294 bytes)
+app/src/main/java/com/jarvis/os2022/FullOsKernel_SmoothCore.kt (1413 bytes)
+app/src/main/java/com/jarvis/os2022/FullOsKernel_SovereignPulse.kt (1858 bytes)
+app/src/main/java/com/jarvis/os2022/FullOsKernel_Stability.kt (1843 bytes)
+app/src/main/java/com/jarvis/os2022/FullOsKernel_Stark.kt (3588 bytes)
+app/src/main/java/com/jarvis/os2022/FullOsKernel_StarkRadar.kt (2362 bytes)
+app/src/main/java/com/jarvis/os2022/FullOsKernel_UltraProMax.kt (3816 bytes)
+app/src/main/java/com/jarvis/os2022/FullOsKernel_WikiDrive.kt (4505 bytes)
+app/src/main/java/com/jarvis/os2022/JarvisApp.kt (359 bytes)
+app/src/main/java/com/jarvis/os2022/JarvisBootReceiver.kt (952 bytes)
+app/src/main/java/com/jarvis/os2022/JarvisDaemonService.kt (2096 bytes)
+app/src/main/java/com/jarvis/os2022/JarvisQuickTileService.kt (1492 bytes)
+app/src/main/java/com/jarvis/os2022/MainActivity.kt (521 bytes)
+app/src/main/java/com/jarvis/os2022/ModuleWorkspaceActivity.kt (6405 bytes)
+app/src/main/java/com/jarvis/os2022/OsPrefs.kt (1273 bytes)
+app/src/main/java/com/jarvis/os2022/PowerOsEngine.kt (8671 bytes)
+app/src/main/java/com/jarvis/os2022/SettingsActivity.kt (7519 bytes)
+app/src/main/res/drawable/bg_dock_bar.xml (269 bytes)
+app/src/main/res/drawable/bg_glass_card.xml (267 bytes)
+app/src/main/res/drawable/bg_island_pill.xml (272 bytes)
+app/src/main/res/drawable/ic_launcher_jarvis_fg.xml (786 bytes)
+app/src/main/res/layout/activity_main.xml (3581 bytes)
+app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml (271 bytes)
+app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml (271 bytes)
+app/src/main/res/values/colors.xml (514 bytes)
+app/src/main/res/values/strings.xml (499 bytes)
+app/src/main/res/xml/shortcuts.xml (1830 bytes)
+
+=== 2. CHECK APPLICATION & ACTIVITIES IN MANIFEST ===
+Manifest attr: android:name="android.permission.INTERNET"
+Manifest attr: android:name="android.permission.RECORD_AUDIO"
+Manifest attr: android:name="android.permission.VIBRATE"
+Manifest attr: android:name="android.permission.SYSTEM_ALERT_WINDOW"
+Manifest attr: android:name="android.permission.FOREGROUND_SERVICE"
+Manifest attr: android:name="android.permission.RECEIVE_BOOT_COMPLETED"
+Manifest attr: android:name="android.permission.POST_NOTIFICATIONS"
+Manifest attr: android:name=".JarvisApp"
+Manifest attr: android:theme="@style/Theme.MaterialComponents.DayNight.NoActionBar"
+Manifest attr: android:name="com.jarvis.os2022.MainActivity"
+Manifest attr: android:name="android.intent.action.MAIN"
+Manifest attr: android:name="android.intent.category.LAUNCHER"
+Manifest attr: android:name="android.intent.category.HOME"
+Manifest attr: android:name="android.intent.category.DEFAULT"
+Manifest attr: android:name="android.intent.action.SEND"
+Manifest attr: android:name="android.intent.category.DEFAULT"
+Manifest attr: android:name="android.app.shortcuts"
+Manifest attr: android:resource="@xml/shortcuts"
+Manifest attr: android:name="com.jarvis.os2022.ModuleWorkspaceActivity"
+Manifest attr: android:name="com.jarvis.os2022.SettingsActivity"
+Manifest attr: android:name=".JarvisDaemonService"
+Manifest attr: android:name=".JarvisBootReceiver"
+Manifest attr: android:name="android.intent.action.BOOT_COMPLETED"
+Manifest attr: android:name=".JarvisQuickTileService"
+Manifest attr: android:icon="@android:drawable/ic_menu_compass"
+Manifest attr: android:name="android.service.quicksettings.action.QS_TILE"
+
+=== 3. SCAN KOTLIN/JAVA FILES FOR CRASH / UNSAFE PATTERNS ===
+
+-- app/src/main/java/com/jarvis/os2022/AtomConfig.kt --
+  L16 [getAtom\s*\(]: fun getAtom(ctx: Context, key: String, defaultVal: String = ""): String =
+  L98 [\bR\.[a-zA-Z0-9_.]+\b]: "hud.title=J.A.R.V.I.S. MK-XLII FULL OS | hud.prompt=stark@arc-core:~$ | " +
+  L111 [localWorkspaceDir]: return File(PowerOsEngine.localWorkspaceDir(ctx), clean.removePrefix("/"))
+
+-- app/src/main/java/com/jarvis/os2022/FullOsKernel.kt --
+  L103 [localWorkspaceDir]: val outFile = File(PowerOsEngine.localWorkspaceDir(ctx), "jarvis_2022_full_os_bundle.txt")
+  L166 [localWorkspaceDir]: val files = PowerOsEngine.localWorkspaceDir(ctx).listFiles() ?: emptyArray()
+  L202 [localWorkspaceDir]: val wsFiles = PowerOsEngine.localWorkspaceDir(ctx).listFiles()?.size ?: 0
+  L267 [localWorkspaceDir]: val ws = PowerOsEngine.localWorkspaceDir(ctx)
+  L311 [getAtom\s*\(]: val accent = AtomConfig.getAtom(ctx, "ui.accent", OsPrefs.getAccent(ctx))
+  L312 [getAtom\s*\(]: val fontSp = AtomConfig.getAtom(ctx, "ui.font_sp", "13")
+  L313 [getAtom\s*\(]: val hudTitle = AtomConfig.getAtom(ctx, "hud.title", "")
+  L319 [localWorkspaceDir]: val snapFile = File(PowerOsEngine.localWorkspaceDir(ctx), "snap_$n.txt")
+
+-- app/src/main/java/com/jarvis/os2022/FullOsKernel_BeastEngine.kt --
+  L32 [localWorkspaceDir]: val out = File(PowerOsEngine.localWorkspaceDir(ctx), name)
+  L43 [getAtom\s*\(]: val kingModel = AtomConfig.getAtom(ctx, "king.1b.model", "llama3.2:1b")
+  L44 [getAtom\s*\(]: val shell = AtomConfig.getAtom(ctx, "ui.shell", "STARK_HUD")
+  L45 [getAtom\s*\(]: val accent = AtomConfig.getAtom(ctx, "ui.accent", "#00F0FF")
+  L78 [localWorkspaceDir]: val ws = PowerOsEngine.localWorkspaceDir(ctx)
+  L105 [getAtom\s*\(]: 1B King Brain  : ${AtomConfig.getAtom(ctx, "king.1b.model", "llama3.2:1b")} PRIMARY | 0 hardcoded keys | BYO p
+
+-- app/src/main/java/com/jarvis/os2022/FullOsKernel_BeastMax.kt --
+  L39 [localWorkspaceDir]: val out = File(PowerOsEngine.localWorkspaceDir(ctx), "jarvis_2022_policy_charter.txt")
+
+-- app/src/main/java/com/jarvis/os2022/FullOsKernel_BuildAudit.kt --
+  L9 [localWorkspaceDir]: val ws = PowerOsEngine.localWorkspaceDir(ctx)
+
+-- app/src/main/java/com/jarvis/os2022/FullOsKernel_CommandSuite.kt --
+  L22 [\bR\.[a-zA-Z0-9_.]+\b]: "suit <mark42|stealth|overcharge|lab>" to "Switch Iron Man J.A.R.V.I.S. suit protocol",
+
+-- app/src/main/java/com/jarvis/os2022/FullOsKernel_CryptoVoiceGuard.kt --
+  L17 [localWorkspaceDir]: val d = File(PowerOsEngine.localWorkspaceDir(ctx), "crypto_vault")
+
+-- app/src/main/java/com/jarvis/os2022/FullOsKernel_Daemon.kt --
+  L63 [getAtom\s*\(]: val bootFlag = AtomConfig.getAtom(ctx, "os.boot_daemon", "0")
+  L81 [localWorkspaceDir]: val ws = PowerOsEngine.localWorkspaceDir(ctx)
+
+-- app/src/main/java/com/jarvis/os2022/FullOsKernel_DbKernel.kt --
+  L79 [localWorkspaceDir]: val ws = PowerOsEngine.localWorkspaceDir(ctx)
+  L124 [localWorkspaceDir]: val ws: File = PowerOsEngine.localWorkspaceDir(ctx)
+
+-- app/src/main/java/com/jarvis/os2022/FullOsKernel_DeadlyApex.kt --
+  L25 [armGlobalCrashGuard]: FullOsKernelStability.armGlobalCrashGuard(ctx)
+  L96 [getAtom\s*\(]: val kingModel = AtomConfig.getAtom(ctx, "king.1b.model", "llama3.2:1b")
+
+-- app/src/main/java/com/jarvis/os2022/FullOsKernel_DeepAudit.kt --
+  L19 [getAtom\s*\(]: "king1b" to AtomConfig.getAtom(ctx, "king.1b.model", "llama3.2:1b"),
+  L20 [getAtom\s*\(]: "shell" to AtomConfig.getAtom(ctx, "ui.shell", "STARK_HUD"),
+  L21 [getAtom\s*\(]: "accent" to AtomConfig.getAtom(ctx, "ui.accent", "#00F0FF")
+  L38 [getAtom\s*\(]: val king1b = AtomConfig.getAtom(ctx, "king.1b.model", "llama3.2:1b")
+
+-- app/src/main/java/com/jarvis/os2022/FullOsKernel_DenseCore.kt --
+  L8 [localWorkspaceDir]: val f = File(PowerOsEngine.localWorkspaceDir(ctx), "jarvis_2022_os_wal.log")
+  L59 [getAtom\s*\(]: val suit = AtomConfig.getAtom(ctx, "suit.mode", "STANDARD")
+
+-- app/src/main/java/com/jarvis/os2022/FullOsKernel_Ecosystem.kt --
+  L9 [getAtom\s*\(]: val kingModel = AtomConfig.getAtom(ctx, "king.1b.model", "llama3.2:1b")
+
+-- app/src/main/java/com/jarvis/os2022/FullOsKernel_EthSecPkg.kt --
+  L15 [localWorkspaceDir]: val pkgDir = File(PowerOsEngine.localWorkspaceDir(ctx), "installed_pkgs")
+  L28 [localWorkspaceDir]: File(File(PowerOsEngine.localWorkspaceDir(ctx), "installed_pkgs"), "$k.pkg").delete()
+
+-- app/src/main/java/com/jarvis/os2022/FullOsKernel_FutureProof.kt --
+  L69 [localWorkspaceDir]: val f = File(PowerOsEngine.localWorkspaceDir(ctx), clean)
+  L83 [localWorkspaceDir]: val f = File(PowerOsEngine.localWorkspaceDir(ctx), clean)
+
+-- app/src/main/java/com/jarvis/os2022/FullOsKernel_GlobalKing.kt --
+  L36 [localWorkspaceDir]: val out = File(PowerOsEngine.localWorkspaceDir(ctx), name)
+  L54 [localWorkspaceDir]: val f = File(PowerOsEngine.localWorkspaceDir(ctx), name)
+
+-- app/src/main/java/com/jarvis/os2022/FullOsKernel_GlobalNo1.kt --
+  L32 [getAtom\s*\(]: val king1b = AtomConfig.getAtom(ctx, "king.1b.model", "llama3.2:1b")
+  L92 [getAtom\s*\(]: check("Micro-Atom Engine", AtomConfig.getAtom(ctx, "selftest.probe", "") == "OK", "set/get verified")
+  L94 [localWorkspaceDir]: val ws = PowerOsEngine.localWorkspaceDir(ctx)
+
+-- app/src/main/java/com/jarvis/os2022/FullOsKernel_GodVm.kt --
+  L11 [localWorkspaceDir]: val d = File(PowerOsEngine.localWorkspaceDir(ctx), "vm_guests")
+  L72 [getAtom\s*\(]: ?: AtomConfig.getAtom(ctx, "feed.$k", "")
+
+-- app/src/main/java/com/jarvis/os2022/FullOsKernel_Immortal1B.kt --
+  L69 [localWorkspaceDir]: val mirror = File(PowerOsEngine.localWorkspaceDir(ctx), "immortal_memory_vault.log")
+
+-- app/src/main/java/com/jarvis/os2022/FullOsKernel_ImmortalHeal.kt --
+  L25 [localWorkspaceDir]: val ws = PowerOsEngine.localWorkspaceDir(ctx)
+  L34 [armGlobalCrashGuard]: FullOsKernelStability.armGlobalCrashGuard(ctx)
+  L74 [getAtom\s*\(]: val cur = AtomConfig.getAtom(ctx, k, "")
+  L87 [localWorkspaceDir]: val f = File(PowerOsEngine.localWorkspaceDir(ctx), clean)
+
+-- app/src/main/java/com/jarvis/os2022/FullOsKernel_IronManMax.kt --
+  L19 [\bR\.[a-zA-Z0-9_.]+\b]: return "[J.A.R.V.I.S. Voice Lock Enrolled] Owner='$name' | strict_owner_mode=ON | others treated as GUEST_ASSI
+  L45 [\bR\.[a-zA-Z0-9_.]+\b]: "[Voice Verified: Welcome back, $owner] J.A.R.V.I.S. full authority unlocked."
+  L72 [\bR\.[a-zA-Z0-9_.]+\b]: return "[J.A.R.V.I.S. Suit Protocol: $s] $desc (Master Power=$pwr/100)"
+  L90 [\bR\.[a-zA-Z0-9_.]+\b]: J.A.R.V.I.S. FULL TACTICAL SWEEP & DIAGNOSTICS
+
+-- app/src/main/java/com/jarvis/os2022/FullOsKernel_MegaScale.kt --
+  L11 [localWorkspaceDir]: val ws = PowerOsEngine.localWorkspaceDir(ctx)
+  L27 [localWorkspaceDir]: val f = File(PowerOsEngine.localWorkspaceDir(ctx), cleanRel)
+
+-- app/src/main/java/com/jarvis/os2022/FullOsKernel_OmegaCore.kt --
+  L49 [localWorkspaceDir]: val outFile = File(PowerOsEngine.localWorkspaceDir(ctx), clean)
+  L77 [localWorkspaceDir]: val inFile = File(PowerOsEngine.localWorkspaceDir(ctx), clean)
+
+-- app/src/main/java/com/jarvis/os2022/FullOsKernel_Omni.kt --
+  L8 [localWorkspaceDir]: val d = File(PowerOsEngine.localWorkspaceDir(ctx), "omni_ingest")
+  L39 [localWorkspaceDir]: val ws = PowerOsEngine.localWorkspaceDir(ctx)
+
+-- app/src/main/java/com/jarvis/os2022/FullOsKernel_Overdrive.kt --
+  L8 [localWorkspaceDir]: val d = File(PowerOsEngine.localWorkspaceDir(ctx), "code_studio")
+  L40 [localWorkspaceDir]: val ws = PowerOsEngine.localWorkspaceDir(ctx)
+
+-- app/src/main/java/com/jarvis/os2022/FullOsKernel_Profiles.kt --
+  L13 [getAtom\s*\(]: val king1b = AtomConfig.getAtom(ctx, "king.1b.model", "llama3.2:1b")
+  L14 [getAtom\s*\(]: val shell = AtomConfig.getAtom(ctx, "ui.shell", "STARK_HUD")
+
+-- app/src/main/java/com/jarvis/os2022/FullOsKernel_ReleaseSeal.kt --
+  L24 [getAtom\s*\(]: val cur = AtomConfig.getAtom(ctx, k, "")
+  L42 [getAtom\s*\(]: val king1b = AtomConfig.getAtom(ctx, "king.1b.model", "llama3.2:1b")
+  L46 [\bR\.[a-zA-Z0-9_.]+\b]: low.startsWith("suit") || low.startsWith("arc ") || low.startsWith("protocol") || low.startsWith("stark ") || 
+  L68 [getAtom\s*\(]: 1B King Brain  : ${AtomConfig.getAtom(ctx, "king.1b.model", "llama3.2:1b")} PRIMARY (0 hardcoded keys)
+
+-- app/src/main/java/com/jarvis/os2022/FullOsKernel_Rich.kt --
+  L62 [getAtom\s*\(]: val suit = AtomConfig.getAtom(ctx, "suit.mode", "STANDARD")
+
+-- app/src/main/java/com/jarvis/os2022/FullOsKernel_Scale.kt --
+  L63 [localWorkspaceDir]: PowerOsEngine.localWorkspaceDir(ctx)
+
+-- app/src/main/java/com/jarvis/os2022/FullOsKernel_ScriptRunner.kt --
+  L10 [localWorkspaceDir]: val ws = PowerOsEngine.localWorkspaceDir(ctx)
+
+-- app/src/main/java/com/jarvis/os2022/FullOsKernel_Singularity.kt --
+  L9 [getAtom\s*\(]: val kingModel = AtomConfig.getAtom(ctx, "king.1b.model", "")
+  L10 [getAtom\s*\(]: val kingPrio = AtomConfig.getAtom(ctx, "king.1b.priority", "")
+  L53 [getAtom\s*\(]: Sovereign 1B   : ${AtomConfig.getAtom(ctx, "king.1b.model", "llama3.2:1b")} PRIMARY | 0 hardcoded keys | BYO p
+
+-- app/src/main/java/com/jarvis/os2022/FullOsKernel_SmoothCore.kt --
+  L26 [getAtom\s*\(]: val shell = AtomConfig.getAtom(ctx, "ui.shell", "STARK_HUD")
+  L27 [getAtom\s*\(]: val spacing = AtomConfig.getAtom(ctx, "term.line_spacing", "1.2")
+
+-- app/src/main/java/com/jarvis/os2022/FullOsKernel_SovereignPulse.kt --
+  L32 [getAtom\s*\(]: val kingModel = AtomConfig.getAtom(ctx, "king.1b.model", "llama3.2:1b")
+
+-- app/src/main/java/com/jarvis/os2022/FullOsKernel_Stability.kt --
+  L13 [armGlobalCrashGuard]: fun armGlobalCrashGuard(ctx: Context) {
+  L15 [Thread\.setDefaultUncaughtExceptionHandler]: Thread.setDefaultUncaughtExceptionHandler { thread, throwable ->
+  L21 [localWorkspaceDir]: val crashLog = File(PowerOsEngine.localWorkspaceDir(ctx), "crash_shield.log")
+  L36 [localWorkspaceDir]: val crashFile = File(PowerOsEngine.localWorkspaceDir(ctx), "crash_shield.log")
+
+-- app/src/main/java/com/jarvis/os2022/FullOsKernel_Stark.kt --
+  L56 [getAtom\s*\(]: val suit = AtomConfig.getAtom(ctx, "suit.mode", "STANDARD")
+  L72 [getAtom\s*\(]: val suit = AtomConfig.getAtom(ctx, "suit.mode", "STANDARD")
+
+-- app/src/main/java/com/jarvis/os2022/FullOsKernel_StarkRadar.kt --
+  L22 [getAtom\s*\(]: val suit = AtomConfig.getAtom(ctx, "suit.mode", "MARK_XLII")
+  L25 [\bR\.[a-zA-Z0-9_.]+\b]: J.A.R.V.I.S. 2022 TACTICAL RADAR SCAN
+
+-- app/src/main/java/com/jarvis/os2022/FullOsKernel_UltraProMax.kt --
+  L21 [getAtom\s*\(]: val offlineLock = AtomConfig.getAtom(ctx, "net.offline_lock", "0") == "1"
+
+-- app/src/main/java/com/jarvis/os2022/FullOsKernel_WikiDrive.kt --
+  L12 [getAtom\s*\(]: val custom = AtomConfig.getAtom(ctx, "wiki.drive.path", "")
+  L15 [localWorkspaceDir]: return ext ?: File(PowerOsEngine.localWorkspaceDir(ctx), "wiki_drive")
+  L35 [getAtom\s*\(]: val sourceUrl = AtomConfig.getAtom(ctx, "wiki.source.url", "https://dumps.wikimedia.org/other/kiwix/zim/wikipe
+  L53 [getAtom\s*\(]: val srcUrl = AtomConfig.getAtom(ctx, "wiki.source.url", "https://dumps.wikimedia.org/other/kiwix/zim/wikipedia
+  L90 [getAtom\s*\(]: source_url=${AtomConfig.getAtom(ctx, "wiki.source.url", "https://dumps.wikimedia.org/other/kiwix/zim/wikipedia
+
+-- app/src/main/java/com/jarvis/os2022/JarvisApp.kt --
+  L10 [localWorkspaceDir]: PowerOsEngine.localWorkspaceDir(this)
+
+-- app/src/main/java/com/jarvis/os2022/JarvisBootReceiver.kt --
+  L11 [getAtom\s*\(]: val autoDaemon = AtomConfig.getAtom(context, "os.boot_daemon", "0") == "1"
+
+-- app/src/main/java/com/jarvis/os2022/JarvisDaemonService.kt --
+  L64 [\bR\.[a-zA-Z0-9_.]+\b]: .setSmallIcon(android.R.drawable.stat_notify_sync)
+
+-- app/src/main/java/com/jarvis/os2022/JarvisQuickTileService.kt --
+  L16 [getAtom\s*\(]: tile.label = AtomConfig.getAtom(this, "tile.label", "JARVIS 2022").ifBlank { "JARVIS 2022" }
+  L33 [getAtom\s*\(]: putExtra("jarvis_boot_cmd", AtomConfig.getAtom(this@JarvisQuickTileService, "tile.cmd", "os matrix"))
+
+-- app/src/main/java/com/jarvis/os2022/OsPrefs.kt --
+  L29 [getLog\s*\(]: fun getLog(ctx: Context): String =
+
+-- app/src/main/java/com/jarvis/os2022/PowerOsEngine.kt --
+  L42 [localWorkspaceDir]: fun localWorkspaceDir(ctx: Context): File {
+  L49 [localWorkspaceDir]: val dir = File(localWorkspaceDir(ctx), "volumes")
+  L72 [localWorkspaceDir]: return File(localWorkspaceDir(ctx), targetName)
+  L82 [localWorkspaceDir]: val files = localWorkspaceDir(ctx).listFiles()?.filter { it.isFile }?.sortedBy { it.name } ?: emptyList()
+  L92 [localWorkspaceDir]: val files = localWorkspaceDir(ctx).listFiles() ?: emptyArray()
+  L122 [localWorkspaceDir]: val files = localWorkspaceDir(ctx).listFiles() ?: emptyArray()
+
+=== 4. CHECK RES XML / DRAWABLE / MENU / VALUES ===
+NON-XML IN RES: app/src/main/res/values/colors.xml

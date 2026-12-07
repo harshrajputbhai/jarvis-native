@@ -1,0 +1,544 @@
+=== 1. ALL FOLDERS & FILES (EXCLUDING .git & build) ===
+[FILE] .api_keys.json (1602B)
+[DIR]  .github/
+[DIR]  .github/scripts/
+[FILE] .github/scripts/build_apk.sh (907B)
+[DIR]  .github/workflows/
+[FILE] .github/workflows/build-apk.yml (1573B)
+[FILE] .gitignore (47B)
+[DIR]  __pycache__/
+[FILE] __pycache__/add_keys_now.cpython-314.pyc (1708B)
+[FILE] __pycache__/add_provider_keys.cpython-314.pyc (1797B)
+[FILE] __pycache__/android_build_inspector.cpython-314.pyc (3317B)
+[FILE] __pycache__/api_pool.cpython-314.pyc (5379B)
+[FILE] __pycache__/apk_and_env_audit.cpython-314.pyc (2273B)
+[FILE] __pycache__/apk_and_source_checker.cpython-314.pyc (2745B)
+[FILE] __pycache__/apk_and_workflow_audit.cpython-314.pyc (2500B)
+[FILE] __pycache__/apk_install_guide.cpython-314.pyc (1499B)
+[FILE] __pycache__/apk_launch_helper.cpython-314.pyc (1555B)
+[FILE] __pycache__/apk_package_auditor.cpython-314.pyc (2826B)
+[FILE] __pycache__/apk_readiness.cpython-314.pyc (2952B)
+[FILE] __pycache__/backup_integrity_verifier.cpython-314.pyc (1696B)
+[FILE] __pycache__/backup_safety_check.cpython-314.pyc (1863B)
+[FILE] __pycache__/bridge.cpython-314.pyc (10451B)
+[FILE] __pycache__/bridge_and_ollama_runner.cpython-314.pyc (5103B)
+[FILE] __pycache__/bridge_e2e_suite.cpython-314.pyc (2579B)
+[FILE] __pycache__/bridge_health_watchdog.cpython-314.pyc (3758B)
+[FILE] __pycache__/bridge_latency_bench.cpython-314.pyc (2639B)
+[FILE] __pycache__/bridge_live_probe.cpython-314.pyc (2983B)
+[FILE] __pycache__/bridge_supervisor.cpython-314.pyc (4166B)
+[FILE] __pycache__/bridge_watchdog.cpython-314.pyc (3710B)
+[FILE] __pycache__/drive_backup_and_git_sync.cpython-314.pyc (1950B)
+[FILE] __pycache__/end_to_end_readiness_report.cpython-314.pyc (4623B)
+[FILE] __pycache__/final_sync_and_backup.cpython-314.pyc (1773B)
+[FILE] __pycache__/full_sync_and_release.cpython-314.pyc (1954B)
+[FILE] __pycache__/git_push_part41.cpython-314.pyc (1804B)
+[FILE] __pycache__/health_check.cpython-314.pyc (2528B)
+[FILE] __pycache__/install_latest_apk.cpython-314.pyc (1457B)
+[FILE] __pycache__/key_bulk_loader.cpython-314.pyc (2848B)
+[FILE] __pycache__/key_pool_manager_pro.cpython-314.pyc (4838B)
+[FILE] __pycache__/key_pool_readiness.cpython-314.pyc (3532B)
+[FILE] __pycache__/key_vault_suite.cpython-314.pyc (5304B)
+[FILE] __pycache__/keys_batch_helper.cpython-314.pyc (2665B)
+[FILE] __pycache__/launch_and_logcat.cpython-314.pyc (1477B)
+[FILE] __pycache__/live_e2e_verify.cpython-314.pyc (3795B)
+[FILE] __pycache__/m18_toggle_matrix.cpython-314.pyc (5014B)
+[FILE] __pycache__/manage_keys.cpython-314.pyc (4921B)
+[FILE] __pycache__/mega_modules_matrix.cpython-314.pyc (5047B)
+[FILE] __pycache__/memory_archive_tool.cpython-314.pyc (3380B)
+[FILE] __pycache__/memory_json_inspector.cpython-314.pyc (2333B)
+[FILE] __pycache__/memory_log_auditor.cpython-314.pyc (3374B)
+[FILE] __pycache__/memory_manager.cpython-314.pyc (3200B)
+[FILE] __pycache__/memory_snapshot_helper.cpython-314.pyc (2216B)
+[FILE] __pycache__/memory_vault_tool.cpython-314.pyc (4340B)
+[FILE] __pycache__/module_and_bridge_audit.cpython-314.pyc (2926B)
+[FILE] __pycache__/module_controller.cpython-314.pyc (4431B)
+[FILE] __pycache__/modules_batch_scheduler.cpython-314.pyc (5145B)
+[FILE] __pycache__/modules_engine.cpython-314.pyc (7459B)
+[FILE] __pycache__/modules_matrix_sync.cpython-314.pyc (5473B)
+[FILE] __pycache__/modules_preset_controller.cpython-314.pyc (5418B)
+[FILE] __pycache__/multi_api_pool.cpython-314.pyc (11947B)
+[FILE] __pycache__/part42_backup_and_push.cpython-314.pyc (1787B)
+[FILE] __pycache__/provider_key_importer.cpython-314.pyc (2326B)
+[FILE] __pycache__/provider_key_quick_check.cpython-314.pyc (1475B)
+[FILE] __pycache__/provider_key_sanitizer.cpython-314.pyc (3886B)
+[FILE] __pycache__/provider_pool_inspector.cpython-314.pyc (2168B)
+[FILE] __pycache__/provider_rotator.cpython-314.pyc (4559B)
+[FILE] __pycache__/quick_key_wizard.cpython-314.pyc (2537B)
+[FILE] __pycache__/release_pack_and_push.cpython-314.pyc (1919B)
+[FILE] __pycache__/runtime_env_doctor.cpython-314.pyc (1893B)
+[FILE] __pycache__/smoke_test.cpython-314.pyc (3031B)
+[FILE] __pycache__/storage_and_backup_guard.cpython-314.pyc (1943B)
+[FILE] __pycache__/system_status.cpython-314.pyc (4643B)
+[FILE] __pycache__/test_all_modes.cpython-314.pyc (2013B)
+[FILE] __pycache__/verify_keys_pool.cpython-314.pyc (2267B)
+[FILE] add_keys_now.py (884B)
+[FILE] add_provider_keys.py (822B)
+[FILE] android_build_inspector.py (1488B)
+[FILE] api_pool.py (3067B)
+[FILE] apk_and_env_audit.py (1081B)
+[FILE] apk_and_source_checker.py (1265B)
+[FILE] apk_and_workflow_audit.py (1084B)
+[FILE] apk_install_guide.py (704B)
+[FILE] apk_launch_helper.py (691B)
+[FILE] apk_package_auditor.py (1293B)
+[FILE] apk_readiness.py (1382B)
+[DIR]  app/
+[FILE] app/build.gradle.kts (1019B)
+[DIR]  app/src/
+[DIR]  app/src/main/
+[FILE] app/src/main/AndroidManifest.xml (3097B)
+[DIR]  app/src/main/assets/
+[FILE] app/src/main/assets/sample_pc_micro.atoms (259B)
+[DIR]  app/src/main/java/
+[DIR]  app/src/main/java/com/
+[DIR]  app/src/main/java/com/jarvis/
+[DIR]  app/src/main/java/com/jarvis/os2022/
+[FILE] app/src/main/java/com/jarvis/os2022/AtomConfig.kt (7604B)
+[FILE] app/src/main/java/com/jarvis/os2022/EnvMatrixEngine.kt (4320B)
+[FILE] app/src/main/java/com/jarvis/os2022/FullOsKernel.kt (17022B)
+[FILE] app/src/main/java/com/jarvis/os2022/FullOsKernel_AllIn.kt (1955B)
+[FILE] app/src/main/java/com/jarvis/os2022/FullOsKernel_ApexV2.kt (3157B)
+[FILE] app/src/main/java/com/jarvis/os2022/FullOsKernel_BeastEngine.kt (5780B)
+[FILE] app/src/main/java/com/jarvis/os2022/FullOsKernel_BeastMax.kt (4972B)
+[FILE] app/src/main/java/com/jarvis/os2022/FullOsKernel_BuildAudit.kt (1168B)
+[FILE] app/src/main/java/com/jarvis/os2022/FullOsKernel_CommandSuite.kt (4868B)
+[FILE] app/src/main/java/com/jarvis/os2022/FullOsKernel_CryptoVoiceGuard.kt (6276B)
+[FILE] app/src/main/java/com/jarvis/os2022/FullOsKernel_Daemon.kt (3272B)
+[FILE] app/src/main/java/com/jarvis/os2022/FullOsKernel_DbKernel.kt (6702B)
+[FILE] app/src/main/java/com/jarvis/os2022/FullOsKernel_DeadlyApex.kt (5850B)
+[FILE] app/src/main/java/com/jarvis/os2022/FullOsKernel_DeepAudit.kt (2332B)
+[FILE] app/src/main/java/com/jarvis/os2022/FullOsKernel_DenseCore.kt (3354B)
+[FILE] app/src/main/java/com/jarvis/os2022/FullOsKernel_Ecosystem.kt (1411B)
+[FILE] app/src/main/java/com/jarvis/os2022/FullOsKernel_EnvGate.kt (2807B)
+[FILE] app/src/main/java/com/jarvis/os2022/FullOsKernel_EthSecPkg.kt (3550B)
+[FILE] app/src/main/java/com/jarvis/os2022/FullOsKernel_EverythingHub.kt (3068B)
+[FILE] app/src/main/java/com/jarvis/os2022/FullOsKernel_Ext.kt (8187B)
+[FILE] app/src/main/java/com/jarvis/os2022/FullOsKernel_FutureProof.kt (4801B)
+[FILE] app/src/main/java/com/jarvis/os2022/FullOsKernel_GlobalKing.kt (5691B)
+[FILE] app/src/main/java/com/jarvis/os2022/FullOsKernel_GlobalNo1.kt (5224B)
+[FILE] app/src/main/java/com/jarvis/os2022/FullOsKernel_GodVm.kt (5459B)
+[FILE] app/src/main/java/com/jarvis/os2022/FullOsKernel_HealthTune.kt (1896B)
+[FILE] app/src/main/java/com/jarvis/os2022/FullOsKernel_Hyper2.kt (4040B)
+[FILE] app/src/main/java/com/jarvis/os2022/FullOsKernel_Immortal1B.kt (4218B)
+[FILE] app/src/main/java/com/jarvis/os2022/FullOsKernel_ImmortalHeal.kt (4576B)
+[FILE] app/src/main/java/com/jarvis/os2022/FullOsKernel_IronManMax.kt (5916B)
+[FILE] app/src/main/java/com/jarvis/os2022/FullOsKernel_MaxReady.kt (926B)
+[FILE] app/src/main/java/com/jarvis/os2022/FullOsKernel_MegaScale.kt (3023B)
+[FILE] app/src/main/java/com/jarvis/os2022/FullOsKernel_OmegaCore.kt (6289B)
+[FILE] app/src/main/java/com/jarvis/os2022/FullOsKernel_Omni.kt (2235B)
+[FILE] app/src/main/java/com/jarvis/os2022/FullOsKernel_Overdrive.kt (4094B)
+[FILE] app/src/main/java/com/jarvis/os2022/FullOsKernel_Pipelines.kt (1307B)
+[FILE] app/src/main/java/com/jarvis/os2022/FullOsKernel_Profiles.kt (2109B)
+[FILE] app/src/main/java/com/jarvis/os2022/FullOsKernel_ReleaseSeal.kt (3936B)
+[FILE] app/src/main/java/com/jarvis/os2022/FullOsKernel_Rich.kt (2708B)
+[FILE] app/src/main/java/com/jarvis/os2022/FullOsKernel_Scale.kt (4346B)
+[FILE] app/src/main/java/com/jarvis/os2022/FullOsKernel_ScriptRunner.kt (800B)
+[FILE] app/src/main/java/com/jarvis/os2022/FullOsKernel_Singularity.kt (3294B)
+[FILE] app/src/main/java/com/jarvis/os2022/FullOsKernel_SmoothCore.kt (1413B)
+[FILE] app/src/main/java/com/jarvis/os2022/FullOsKernel_SovereignPulse.kt (1858B)
+[FILE] app/src/main/java/com/jarvis/os2022/FullOsKernel_Stability.kt (1843B)
+[FILE] app/src/main/java/com/jarvis/os2022/FullOsKernel_Stark.kt (3588B)
+[FILE] app/src/main/java/com/jarvis/os2022/FullOsKernel_StarkRadar.kt (2362B)
+[FILE] app/src/main/java/com/jarvis/os2022/FullOsKernel_UltraProMax.kt (3816B)
+[FILE] app/src/main/java/com/jarvis/os2022/FullOsKernel_WikiDrive.kt (4505B)
+[FILE] app/src/main/java/com/jarvis/os2022/JarvisApp.kt (359B)
+[FILE] app/src/main/java/com/jarvis/os2022/JarvisBootReceiver.kt (952B)
+[FILE] app/src/main/java/com/jarvis/os2022/JarvisDaemonService.kt (2096B)
+[FILE] app/src/main/java/com/jarvis/os2022/JarvisQuickTileService.kt (1492B)
+[FILE] app/src/main/java/com/jarvis/os2022/MainActivity.kt (521B)
+[FILE] app/src/main/java/com/jarvis/os2022/ModuleWorkspaceActivity.kt (6405B)
+[FILE] app/src/main/java/com/jarvis/os2022/OsPrefs.kt (1273B)
+[FILE] app/src/main/java/com/jarvis/os2022/PowerOsEngine.kt (8671B)
+[FILE] app/src/main/java/com/jarvis/os2022/SettingsActivity.kt (7519B)
+[DIR]  app/src/main/res/
+[DIR]  app/src/main/res/drawable/
+[FILE] app/src/main/res/drawable/bg_dock_bar.xml (269B)
+[FILE] app/src/main/res/drawable/bg_glass_card.xml (267B)
+[FILE] app/src/main/res/drawable/bg_island_pill.xml (272B)
+[FILE] app/src/main/res/drawable/ic_launcher_jarvis_fg.xml (786B)
+[DIR]  app/src/main/res/layout/
+[FILE] app/src/main/res/layout/activity_main.xml (3581B)
+[DIR]  app/src/main/res/mipmap-anydpi-v26/
+[FILE] app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml (271B)
+[FILE] app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml (271B)
+[DIR]  app/src/main/res/values/
+[FILE] app/src/main/res/values/colors.xml (514B)
+[FILE] app/src/main/res/values/strings.xml (499B)
+[DIR]  app/src/main/res/xml/
+[FILE] app/src/main/res/xml/shortcuts.xml (1830B)
+[FILE] backup_integrity_verifier.py (673B)
+[FILE] backup_safety_check.py (802B)
+[FILE] bridge.py (5487B)
+[FILE] bridge_and_ollama_runner.py (2610B)
+[DIR]  bridge_data/
+[FILE] bridge_data/bridge.log (22B)
+[DIR]  bridge_data/clones/
+[FILE] bridge_data/finance_state.json (205B)
+[FILE] bridge_data/ios_customization.json (36B)
+[FILE] bridge_data/memory.jsonl (4555B)
+[FILE] bridge_data/modules_state.json (272B)
+[DIR]  bridge_data/notes/
+[FILE] bridge_data/ollama.log (0B)
+[FILE] bridge_data/rpg_state.json (29B)
+[DIR]  bridge_data/vault/
+[FILE] bridge_e2e_suite.py (1244B)
+[FILE] bridge_health_watchdog.py (1750B)
+[FILE] bridge_latency_bench.py (1285B)
+[FILE] bridge_live_probe.py (1315B)
+[DIR]  bridge_logs/
+[FILE] bridge_logs/bridge_events.jsonl (815B)
+[FILE] bridge_logs/bridge_runtime.log (706B)
+[FILE] bridge_supervisor.py (2027B)
+[FILE] bridge_watchdog.py (803B)
+[FILE] deep_scan.py (1516B)
+[DIR]  docs_os_packs/
+[FILE] docs_os_packs/JARVIS_2022_FULL_OS_SPEC.md (754B)
+[FILE] docs_os_packs/SECURITY_AND_OSINT_METHODOLOGY.md (953B)
+[FILE] docs_os_packs/SYSTEMS_AND_KERNEL_BLUEPRINT.md (1806B)
+[FILE] docs_os_packs/WORKFLOW_PLAYBOOKS.md (517B)
+[FILE] drive_backup_and_git_sync.py (1345B)
+[FILE] end_to_end_readiness_report.py (2166B)
+[FILE] final_sync_and_backup.py (1153B)
+[FILE] full_sync_and_release.py (1356B)
+[FILE] git_push_part41.py (1241B)
+[FILE] gradle.properties (145B)
+[FILE] health_check.py (1009B)
+[FILE] install_latest_apk.py (655B)
+[FILE] jarvis.apk (5979995B)
+[FILE] key_bulk_loader.py (1311B)
+[FILE] key_pool_manager_pro.py (2403B)
+[FILE] key_pool_readiness.py (1514B)
+[FILE] key_vault_suite.py (2668B)
+[FILE] keys_batch_helper.py (1419B)
+[FILE] launch_and_logcat.py (801B)
+[FILE] live_e2e_verify.py (1851B)
+[FILE] m18_toggle_matrix.py (2031B)
+[FILE] manage_keys.py (3106B)
+[FILE] mega_modules_matrix.py (2081B)
+[FILE] memory_archive_tool.py (1440B)
+[FILE] memory_json_inspector.py (1023B)
+[FILE] memory_log_auditor.py (1402B)
+[FILE] memory_manager.py (1322B)
+[FILE] memory_snapshot_helper.py (944B)
+[FILE] memory_vault_tool.py (1705B)
+[FILE] module_and_bridge_audit.py (1230B)
+[FILE] module_controller.py (1902B)
+[FILE] modules_batch_scheduler.py (2133B)
+[FILE] modules_engine.py (4045B)
+[FILE] modules_matrix_sync.py (2456B)
+[FILE] modules_preset_controller.py (2380B)
+[FILE] multi_api_pool.py (5772B)
+[FILE] part42_backup_and_push.py (1219B)
+[FILE] provider_key_importer.py (1145B)
+[FILE] provider_key_quick_check.py (436B)
+[FILE] provider_key_sanitizer.py (1645B)
+[FILE] provider_pool_inspector.py (899B)
+[FILE] provider_rotator.py (1693B)
+[FILE] quick_key_wizard.py (1254B)
+[FILE] release_pack_and_push.py (1328B)
+[FILE] repo_audit.txt (19184B)
+[FILE] runtime_env_doctor.py (996B)
+[FILE] smoke_test.py (1468B)
+[FILE] storage_and_backup_guard.py (1004B)
+[FILE] system_status.py (2030B)
+[FILE] test_all_modes.py (798B)
+[FILE] verify_keys_pool.py (1230B)
+[FILE] write_main.py (16444B)
+
+=== 2. PACKAGE DECLARATIONS IN ALL .KT / .JAVA FILES ===
+app/src/main/java/com/jarvis/os2022/AtomConfig.kt -> pkg=['com.jarvis.os2022'] | decls=['AtomConfig']
+app/src/main/java/com/jarvis/os2022/EnvMatrixEngine.kt -> pkg=['com.jarvis.os2022'] | decls=['EnvMatrixEngine']
+app/src/main/java/com/jarvis/os2022/FullOsKernel.kt -> pkg=['com.jarvis.os2022'] | decls=['FullOsKernel']
+app/src/main/java/com/jarvis/os2022/FullOsKernel_AllIn.kt -> pkg=['com.jarvis.os2022'] | decls=['FullOsKernelAllIn']
+app/src/main/java/com/jarvis/os2022/FullOsKernel_ApexV2.kt -> pkg=['com.jarvis.os2022'] | decls=['FullOsKernel_ApexV2']
+app/src/main/java/com/jarvis/os2022/FullOsKernel_BeastEngine.kt -> pkg=['com.jarvis.os2022'] | decls=['FullOsKernel_BeastEngine']
+app/src/main/java/com/jarvis/os2022/FullOsKernel_BeastMax.kt -> pkg=['com.jarvis.os2022'] | decls=['FullOsKernelBeastMax', 'FullOsKernelFinale']
+app/src/main/java/com/jarvis/os2022/FullOsKernel_BuildAudit.kt -> pkg=['com.jarvis.os2022'] | decls=['FullOsKernel_BuildAudit']
+app/src/main/java/com/jarvis/os2022/FullOsKernel_CommandSuite.kt -> pkg=['com.jarvis.os2022'] | decls=['FullOsKernel_CommandSuite']
+app/src/main/java/com/jarvis/os2022/FullOsKernel_CryptoVoiceGuard.kt -> pkg=['com.jarvis.os2022'] | decls=['FullOsKernel_CryptoVoiceGuard']
+app/src/main/java/com/jarvis/os2022/FullOsKernel_Daemon.kt -> pkg=['com.jarvis.os2022'] | decls=['FullOsKernelDaemon']
+app/src/main/java/com/jarvis/os2022/FullOsKernel_DbKernel.kt -> pkg=['com.jarvis.os2022'] | decls=['JarvisFtsDbHelper', 'FullOsKernelDbKernel']
+app/src/main/java/com/jarvis/os2022/FullOsKernel_DeadlyApex.kt -> pkg=['com.jarvis.os2022'] | decls=['FullOsKernel_DeadlyApex']
+app/src/main/java/com/jarvis/os2022/FullOsKernel_DeepAudit.kt -> pkg=['com.jarvis.os2022'] | decls=['FullOsKernel_DeepAudit']
+app/src/main/java/com/jarvis/os2022/FullOsKernel_DenseCore.kt -> pkg=['com.jarvis.os2022'] | decls=['FullOsKernelDenseCore']
+app/src/main/java/com/jarvis/os2022/FullOsKernel_Ecosystem.kt -> pkg=['com.jarvis.os2022'] | decls=['FullOsKernel_Ecosystem']
+app/src/main/java/com/jarvis/os2022/FullOsKernel_EnvGate.kt -> pkg=['com.jarvis.os2022'] | decls=['FullOsKernelEnvGate']
+app/src/main/java/com/jarvis/os2022/FullOsKernel_EthSecPkg.kt -> pkg=['com.jarvis.os2022'] | decls=['FullOsKernelEthSecPkg']
+app/src/main/java/com/jarvis/os2022/FullOsKernel_EverythingHub.kt -> pkg=['com.jarvis.os2022'] | decls=['FullOsKernelEverythingHub']
+app/src/main/java/com/jarvis/os2022/FullOsKernel_Ext.kt -> pkg=['com.jarvis.os2022'] | decls=['FullOsKernelExt']
+app/src/main/java/com/jarvis/os2022/FullOsKernel_FutureProof.kt -> pkg=['com.jarvis.os2022'] | decls=['FullOsKernelFutureProof']
+app/src/main/java/com/jarvis/os2022/FullOsKernel_GlobalKing.kt -> pkg=['com.jarvis.os2022'] | decls=['FullOsKernelGlobalKing']
+app/src/main/java/com/jarvis/os2022/FullOsKernel_GlobalNo1.kt -> pkg=['com.jarvis.os2022'] | decls=['FullOsKernel_GlobalNo1']
+app/src/main/java/com/jarvis/os2022/FullOsKernel_GodVm.kt -> pkg=['com.jarvis.os2022'] | decls=['FullOsKernelGodVm']
+app/src/main/java/com/jarvis/os2022/FullOsKernel_HealthTune.kt -> pkg=['com.jarvis.os2022'] | decls=['FullOsKernel_HealthTune']
+app/src/main/java/com/jarvis/os2022/FullOsKernel_Hyper2.kt -> pkg=['com.jarvis.os2022'] | decls=['FullOsKernelHyper2']
+app/src/main/java/com/jarvis/os2022/FullOsKernel_Immortal1B.kt -> pkg=['com.jarvis.os2022'] | decls=['FullOsKernelImmortal1B']
+app/src/main/java/com/jarvis/os2022/FullOsKernel_ImmortalHeal.kt -> pkg=['com.jarvis.os2022'] | decls=['FullOsKernel_ImmortalHeal']
+app/src/main/java/com/jarvis/os2022/FullOsKernel_IronManMax.kt -> pkg=['com.jarvis.os2022'] | decls=['FullOsKernel_IronManMax']
+app/src/main/java/com/jarvis/os2022/FullOsKernel_MaxReady.kt -> pkg=['com.jarvis.os2022'] | decls=['FullOsKernel_MaxReady']
+app/src/main/java/com/jarvis/os2022/FullOsKernel_MegaScale.kt -> pkg=['com.jarvis.os2022'] | decls=['FullOsKernelMegaScale']
+app/src/main/java/com/jarvis/os2022/FullOsKernel_OmegaCore.kt -> pkg=['com.jarvis.os2022'] | decls=['FullOsKernel_OmegaCore']
+app/src/main/java/com/jarvis/os2022/FullOsKernel_Omni.kt -> pkg=['com.jarvis.os2022'] | decls=['FullOsKernelOmni']
+app/src/main/java/com/jarvis/os2022/FullOsKernel_Overdrive.kt -> pkg=['com.jarvis.os2022'] | decls=['FullOsKernelOverdrive']
+app/src/main/java/com/jarvis/os2022/FullOsKernel_Pipelines.kt -> pkg=['com.jarvis.os2022'] | decls=['FullOsKernel_Pipelines']
+app/src/main/java/com/jarvis/os2022/FullOsKernel_Profiles.kt -> pkg=['com.jarvis.os2022'] | decls=['FullOsKernel_Profiles']
+app/src/main/java/com/jarvis/os2022/FullOsKernel_ReleaseSeal.kt -> pkg=['com.jarvis.os2022'] | decls=['FullOsKernel_ReleaseSeal']
+app/src/main/java/com/jarvis/os2022/FullOsKernel_Rich.kt -> pkg=['com.jarvis.os2022'] | decls=['FullOsKernelRich']
+app/src/main/java/com/jarvis/os2022/FullOsKernel_Scale.kt -> pkg=['com.jarvis.os2022'] | decls=['FullOsKernelScale', 'FullOsKernelHyper']
+app/src/main/java/com/jarvis/os2022/FullOsKernel_ScriptRunner.kt -> pkg=['com.jarvis.os2022'] | decls=['FullOsKernel_ScriptRunner']
+app/src/main/java/com/jarvis/os2022/FullOsKernel_Singularity.kt -> pkg=['com.jarvis.os2022'] | decls=['FullOsKernel_Singularity']
+app/src/main/java/com/jarvis/os2022/FullOsKernel_SmoothCore.kt -> pkg=['com.jarvis.os2022'] | decls=['FullOsKernelSmoothCore']
+app/src/main/java/com/jarvis/os2022/FullOsKernel_SovereignPulse.kt -> pkg=['com.jarvis.os2022'] | decls=['FullOsKernel_SovereignPulse']
+app/src/main/java/com/jarvis/os2022/FullOsKernel_Stability.kt -> pkg=['com.jarvis.os2022'] | decls=['FullOsKernelStability']
+app/src/main/java/com/jarvis/os2022/FullOsKernel_Stark.kt -> pkg=['com.jarvis.os2022'] | decls=['FullOsKernelStark']
+app/src/main/java/com/jarvis/os2022/FullOsKernel_StarkRadar.kt -> pkg=['com.jarvis.os2022'] | decls=['FullOsKernelStarkRadar']
+app/src/main/java/com/jarvis/os2022/FullOsKernel_UltraProMax.kt -> pkg=['com.jarvis.os2022'] | decls=['FullOsKernelUltraProMax']
+app/src/main/java/com/jarvis/os2022/FullOsKernel_WikiDrive.kt -> pkg=['com.jarvis.os2022'] | decls=['FullOsKernelWikiDrive']
+app/src/main/java/com/jarvis/os2022/JarvisApp.kt -> pkg=['com.jarvis.os2022'] | decls=['JarvisApp']
+app/src/main/java/com/jarvis/os2022/JarvisBootReceiver.kt -> pkg=['com.jarvis.os2022'] | decls=['JarvisBootReceiver']
+app/src/main/java/com/jarvis/os2022/JarvisDaemonService.kt -> pkg=['com.jarvis.os2022'] | decls=['JarvisDaemonService']
+app/src/main/java/com/jarvis/os2022/JarvisQuickTileService.kt -> pkg=['com.jarvis.os2022'] | decls=['JarvisQuickTileService']
+app/src/main/java/com/jarvis/os2022/MainActivity.kt -> pkg=['com.jarvis.os2022'] | decls=['MainActivity']
+app/src/main/java/com/jarvis/os2022/ModuleWorkspaceActivity.kt -> pkg=['com.jarvis.os2022'] | decls=['ModuleWorkspaceActivity']
+app/src/main/java/com/jarvis/os2022/OsPrefs.kt -> pkg=['com.jarvis.os2022'] | decls=['OsPrefs']
+app/src/main/java/com/jarvis/os2022/PowerOsEngine.kt -> pkg=['com.jarvis.os2022'] | decls=['PowerOsEngine']
+app/src/main/java/com/jarvis/os2022/SettingsActivity.kt -> pkg=['com.jarvis.os2022'] | decls=['SettingsActivity']
+
+=== 3. CHECK DRAWABLES / XML / VALUES / MANIFEST REFS ===
+Manifest lines:
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <application
+        android:name=".JarvisApp"
+        android:allowBackup="true"
+        android:label="@string/app_name"
+        android:usesCleartextTraffic="true"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.MaterialComponents.DayNight.NoActionBar">
+
+        <activity
+            android:name="com.jarvis.os2022.MainActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.HOME" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+                    <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
+        </activity>
+
+        <activity
+            android:name="com.jarvis.os2022.ModuleWorkspaceActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name="com.jarvis.os2022.SettingsActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+            <service
+            android:name=".JarvisDaemonService"
+            android:exported="false" />
+        <receiver
+            android:name=".JarvisBootReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
+            <service
+            android:name=".JarvisQuickTileService"
+            android:exported="true"
+            android:icon="@android:drawable/ic_menu_compass"
+            android:label="JARVIS 2022"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+    </application>
+</manifest>
+
+
+--- app/src/main/res/drawable/bg_dock_bar.xml (269B) ---
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <solid android:color="@color/os_surface" />
+    <stroke android:width="1dp" android:color="@color/os_border" />
+    <corners android:radius="22dp" />
+</shape>
+
+
+--- app/src/main/res/drawable/bg_glass_card.xml (267B) ---
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <solid android:color="@color/os_glass" />
+    <stroke android:width="1dp" android:color="@color/os_border" />
+    <corners android:radius="18dp" />
+</shape>
+
+
+--- app/src/main/res/drawable/bg_island_pill.xml (272B) ---
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <solid android:color="@color/os_surface" />
+    <stroke android:width="1.2dp" android:color="@color/stark_cyan" />
+    <corners android:radius="24dp" />
+</shape>
+
+
+--- app/src/main/res/drawable/ic_launcher_jarvis_fg.xml (786B) ---
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#040B14"
+        android:pathData="M0,0h108v108h-108z" />
+    <path
+        android:strokeColor="#00F0FF"
+        android:strokeWidth="4"
+        android:fillColor="#00000000"
+        android:pathData="M54,20A34,34 0 1,1 53.9,20Z" />
+    <path
+        android:strokeColor="#38BDF8"
+        android:strokeWidth="3"
+        android:fillColor="#00000000"
+        android:pathData="M54,32A22,22 0 1,1 53.9,32Z" />
+    <path
+        android:fillColor="#00F0FF"
+        android:pathData="M54,42A12,12 0 1,1 53.9,42Z" />
+</vector>
+
+
+--- app/src/main/res/layout/activity_main.xml (3581B) ---
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/rootJarvis"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#05080F"
+    android:padding="12dp">
+
+    <TextView
+        android:id="@+id/tvIsland"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="JARVIS 2022 • Full OS #1 (1B+BYO)"
+        android:textColor="#00F0FF"
+        android:textSize="15sp"
+        android:paddingBottom="8dp" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingBottom="6dp">
+
+        <Button
+            android:id="@+id/btnProfIos"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="iOS" />
+
+        <Button
+            android:id="@+id/btnProfStark"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:lay
+
+--- app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml (271B) ---
+<?xml version="1.0" encoding="utf-8"?>
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@drawable/ic_launcher_jarvis_fg" />
+    <foreground android:drawable="@drawable/ic_launcher_jarvis_fg" />
+</adaptive-icon>
+
+
+--- app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml (271B) ---
+<?xml version="1.0" encoding="utf-8"?>
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@drawable/ic_launcher_jarvis_fg" />
+    <foreground android:drawable="@drawable/ic_launcher_jarvis_fg" />
+</adaptive-icon>
+
+
+--- app/src/main/res/values/colors.xml (514B) ---
+<resources>
+    <color name="os_bg">#05080F</color>
+    <color name="os_surface">#0E1525</color>
+    <color name="os_glass">#162038</color>
+    <color name="os_border">#253659</color>
+    <color name="ios_blue">#0A84FF</color>
+    <color name="stark_cyan">#00F0FF</color>
+    <color name="stark_gold">#F59E0B</color>
+    <color name="emerald_ok">#10B981</color>
+    <color name="crimson_warn">#EF4444</color>
+    <color name="text_primary">#F8FAFC</color>
+    <color name="text_muted">#94A3B8</color>
+</resources>
+
+
+--- app/src/main/res/values/strings.xml (499B) ---
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">JARVIS 2022</string>
+    <string name="sc_titan_short">Titan Blueprint</string>
+    <string name="sc_titan_long">Engage JARVIS Titan Blueprint</string>
+    <string name="sc_matrix_short">OS Matrix</string>
+    <string name="sc_matrix_long">Inspect JARVIS 2022 Dense Matrix</string>
+    <string name="sc_wiki_short">Wiki Drive Check</string>
+    <string name="sc_wiki_long">Check Wiki Drive Updates</string>
+</resources>
+
+
+--- app/src/main/res/xml/shortcuts.xml (1830B) ---
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="jarvis_titan"
+        android:enabled="true"
+        android:icon="@android:drawable/ic_menu_compass"
+        android:shortcutShortLabel="@string/sc_titan_short"
+        android:shortcutLongLabel="@string/sc_titan_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.jarvis.os2022"
+            android:targetClass="com.jarvis.os2022.MainActivity">
+            <extra android:name="jarvis_boot_cmd" android:value="blueprint titan" />
+        </intent>
+    </shortcut>
+    <shortcut
+        android:shortcutId="jarvis_matrix"
+        android:enabled="true"
+        android:icon="@android:drawable/ic_menu_manage"
+        android:shortcutShortLabel="@string/sc_matrix_short"
+        android:shortcutLongLabel="@string/sc_matrix_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.jarvis.os2022"
+            android:targetClass="com.jarvis.os2022.MainActivity">
+            <extra android:name="jarvis_boot_cmd" android:v
