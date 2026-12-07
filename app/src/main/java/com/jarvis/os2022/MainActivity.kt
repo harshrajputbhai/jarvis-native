@@ -7,7 +7,6 @@ import android.content.Context
 import android.content.Intent
 import android.graphics.Color
 import android.os.Bundle
-ecognizerIntent
 import android.speech.tts.TextToSpeech
 import android.text.InputType
 import android.util.Log
