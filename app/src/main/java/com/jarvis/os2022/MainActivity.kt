@@ -706,6 +706,43 @@ class MainActivity : Activity() {
                     logLine(FullOsKernelGlobalKing.findCommand(q.substring(8)))
                     return
                 }
+                low == "overdrive" -> {
+                    Thread {
+                        val res = FullOsKernelOverdrive.runOverdrive(this)
+                        runOnUiThread {
+                            applyAtoms()
+                            logLine(res)
+                            speakOut("Sovereign overdrive engaged. All systems at one hundred percent.")
+                        }
+                    }.start()
+                    return
+                }
+                low == "os ledger" -> {
+                    logLine(FullOsKernelOverdrive.osLedger(this))
+                    return
+                }
+                low == "code list" -> {
+                    logLine(FullOsKernelOverdrive.codeList(this))
+                    return
+                }
+                low.startsWith("code read ") -> {
+                    logLine(FullOsKernelOverdrive.codeRead(this, q.substring(10)))
+                    return
+                }
+                low.startsWith("code grep ") -> {
+                    logLine(FullOsKernelOverdrive.codeGrep(this, q.substring(10)))
+                    return
+                }
+                low.startsWith("code write ") -> {
+                    val rest = q.substring(11)
+                    val bar = rest.indexOf('|')
+                    if (bar > 0) {
+                        logLine(FullOsKernelOverdrive.codeWrite(this, rest.substring(0, bar), rest.substring(bar + 1)))
+                    } else {
+                        logLine("Usage: code write <filename> | <content>")
+                    }
+                    return
+                }
                 low == "radar scan" || low == "radar" -> {
                     logLine(FullOsKernelStarkRadar.radarScan(this))
                     return
