@@ -484,6 +484,37 @@ class MainActivity : Activity() {
                     postBridge("/ethsec", payload) { res -> logLine(res) }
                     return
                 }
+                low == "os pulse" -> {
+                    logLine(FullOsKernelEverythingHub.osPulse(this))
+                    return
+                }
+                low == "mod list" -> {
+                    logLine(FullOsKernelEverythingHub.modList())
+                    return
+                }
+                low.startsWith("mod info ") -> {
+                    logLine(FullOsKernelEverythingHub.modInfo(q.substring(9)))
+                    return
+                }
+                low.startsWith("mod exec ") -> {
+                    val rest = q.substring(9).trim()
+                    val sp = rest.indexOf(' ')
+                    if (sp > 0) {
+                        val mCode = rest.substring(0, sp)
+                        val innerCmd = rest.substring(sp + 1).trim()
+                        logLine(FullOsKernelEverythingHub.modExec(this, mCode, innerCmd))
+                        for (step in innerCmd.split(";;").map { it.trim() }.filter { it.isNotEmpty() }) {
+                            executeSingleCommand(step)
+                        }
+                    } else {
+                        logLine("Usage: mod exec <M01..M18> <command>")
+                    }
+                    return
+                }
+                low.startsWith("omni ") -> {
+                    logLine(FullOsKernelEverythingHub.omniEverything(this, q.substring(5)))
+                    return
+                }
                 low == "os stability" -> {
                     logLine(FullOsKernelStability.stabilityReport(this))
                     return
