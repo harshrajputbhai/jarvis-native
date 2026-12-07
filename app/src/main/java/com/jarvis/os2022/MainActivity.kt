@@ -706,6 +706,64 @@ class MainActivity : Activity() {
                     logLine(FullOsKernelGlobalKing.findCommand(q.substring(8)))
                     return
                 }
+                low == "vm list" -> {
+                    logLine(FullOsKernelGodVm.vmList(this))
+                    return
+                }
+                low.startsWith("vm create ") -> {
+                    val parts = q.substring(10).trim().split(Regex("\\s+"))
+                    val gName = parts.getOrElse(0) { "" }
+                    val gEnv = parts.getOrElse(1) { "AUTO" }
+                    logLine(FullOsKernelGodVm.vmCreate(this, gName, gEnv))
+                    return
+                }
+                low.startsWith("vm switch ") -> {
+                    logLine(FullOsKernelGodVm.vmSwitch(this, q.substring(10)))
+                    applyAtoms()
+                    return
+                }
+                low.startsWith("vm exec ") -> {
+                    val rest = q.substring(8).trim()
+                    val sp = rest.indexOf(' ')
+                    if (sp > 0) {
+                        val gName = rest.substring(0, sp)
+                        val inner = rest.substring(sp + 1).trim()
+                        logLine(FullOsKernelGodVm.vmSwitch(this, gName))
+                        for (step in inner.split(";;").map { it.trim() }.filter { it.isNotEmpty() }) {
+                            executeSingleCommand(step)
+                        }
+                    } else {
+                        logLine("Usage: vm exec <guest_name> <command>")
+                    }
+                    return
+                }
+                low == "feed list" -> {
+                    logLine(FullOsKernelGodVm.feedList(this))
+                    return
+                }
+                low.startsWith("feed set ") -> {
+                    val rest = q.substring(9).trim()
+                    val eq = rest.indexOf('=')
+                    if (eq > 0) {
+                        logLine(FullOsKernelGodVm.feedSet(this, rest.substring(0, eq), rest.substring(eq + 1)))
+                    } else {
+                        logLine("Usage: feed set <key>=<url_or_path>")
+                    }
+                    return
+                }
+                low.startsWith("feed get ") -> {
+                    logLine(FullOsKernelGodVm.feedGet(this, q.substring(9)))
+                    return
+                }
+                low == "god status" -> {
+                    logLine(FullOsKernelGodVm.godStatus(this))
+                    return
+                }
+                low.startsWith("god adapt ") -> {
+                    logLine(FullOsKernelGodVm.godAdapt(this, q.substring(10)))
+                    applyAtoms()
+                    return
+                }
                 low == "ui smooth" -> {
                     logLine(FullOsKernelSmoothCore.smoothReport(this))
                     return
