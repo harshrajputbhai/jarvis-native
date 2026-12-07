@@ -6,7 +6,7 @@ import android.content.Context
 import android.content.Intent
 import android.graphics.Color
 import android.os.Bundle
-import android.speech.RecognizerIntent
+ecognizerIntent
 import android.speech.tts.TextToSpeech
 import android.text.InputType
 import android.util.Log
@@ -48,10 +48,10 @@ class MainActivity : Activity() {
             }
         }
 
-        rootLayout = findViewById(R.id.rootJarvis)
-        islandView = findViewById(R.id.tvIsland)
-        feedView = findViewById(R.id.tvFeed)
-        cmdInput = findViewById(R.id.etCommand)
+        rootLayout = findViewById(0)
+        islandView = findViewById(0)
+        feedView = findViewById(0)
+        cmdInput = findViewById(0)
 
         val savedHistory = OsPrefs.getLog(this)
         if (savedHistory.isNotBlank()) {
