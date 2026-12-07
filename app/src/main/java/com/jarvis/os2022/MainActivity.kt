@@ -120,6 +120,59 @@ class MainActivity : Activity() {
                     logLine("[Atom Get] $k = ${AtomConfig.getAtom(this, k, "<unset>")}")
                     return
                 }
+                low.startsWith("voice enroll ") -> {
+                    val rest = q.substring(13)
+                    val bar = rest.indexOf('|')
+                    if (bar > 0) {
+                        logLine(FullOsKernel_IronManMax.voiceEnroll(this, rest.substring(0, bar), rest.substring(bar + 1)))
+                    } else {
+                        logLine("Usage: voice enroll <owner_name> | <voice_passphrase>")
+                    }
+                    return
+                }
+                low.startsWith("voice strict ") -> {
+                    logLine(FullOsKernel_IronManMax.voiceStrictMode(this, q.substring(13)))
+                    return
+                }
+                low.startsWith("voice auth ") -> {
+                    logLine(FullOsKernel_IronManMax.voiceAuthCommand(this, q.substring(11)))
+                    return
+                }
+                low.startsWith("suit ") -> {
+                    logLine(FullOsKernel_IronManMax.setSuitProtocol(this, q.substring(5)))
+                    applyAtoms()
+                    return
+                }
+                low.startsWith("arc route ") -> {
+                    val parts = q.substring(10).trim().split(Regex("\\s+"))
+                    if (parts.size >= 2) {
+                        val capVal = parts[1].toIntOrNull() ?: 100
+                        logLine(FullOsKernel_IronManMax.arcRoute(this, parts[0], capVal))
+                    } else {
+                        logLine("Usage: arc route <subsystem> <0..100>")
+                    }
+                    return
+                }
+                low == "stark sweep" -> {
+                    FullOsKernelSmoothCore.runAsync(
+                        task = { FullOsKernel_IronManMax.starkSweep(this) },
+                        onDone = { out ->
+                            applyAtoms()
+                            logLine(out)
+                        }
+                    )
+                    return
+                }
+                low.startsWith("protocol ") -> {
+                    FullOsKernelSmoothCore.runAsync(
+                        task = { FullOsKernel_IronManMax.runProtocol(this, q.substring(9)) },
+                        onDone = { out ->
+                            applyAtoms()
+                            logLine(out)
+                        }
+                    )
+                    return
+                }
                 low == "vault list" -> {
                     logLine(PowerOsEngine.vaultList(this))
                     return
