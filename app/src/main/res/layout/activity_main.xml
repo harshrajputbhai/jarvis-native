@@ -3,85 +3,93 @@
     android:id="@+id/rootJarvis"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/os_bg"
     android:orientation="vertical"
-    android:padding="14dp">
+    android:background="#05080F"
+    android:padding="12dp">
 
     <TextView
         android:id="@+id/tvIsland"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@drawable/bg_island_pill"
-        android:gravity="center"
-        android:padding="10dp"
-        android:text="JARVIS 2022 • iOS HUD • BYO Keys &amp; Models"
-        android:textColor="@color/stark_cyan"
-        android:textSize="13sp"
-        android:textStyle="bold" />
+        android:text="JARVIS 2022 • Full OS #1 (1B+BYO)"
+        android:textColor="#00F0FF"
+        android:textSize="15sp"
+        android:paddingBottom="8dp" />
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:orientation="horizontal">
+        android:orientation="horizontal"
+        android:paddingBottom="6dp">
 
         <Button
             android:id="@+id/btnProfIos"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="iOS"
-            android:textSize="11sp" />
+            android:text="iOS" />
 
         <Button
             android:id="@+id/btnProfStark"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="4dp"
             android:layout_weight="1"
-            android:text="Stark"
-            android:textSize="11sp" />
+            android:text="StarkHUD" />
 
         <Button
             android:id="@+id/btnProfStudy"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="4dp"
             android:layout_weight="1"
-            android:text="Study"
-            android:textSize="11sp" />
+            android:text="Study" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingBottom="8dp">
+
+        <Button
+            android:id="@+id/btnOpenModules"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Modules" />
+
+        <Button
+            android:id="@+id/btnOpenKeysSettings"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Keys &amp; 1B" />
 
         <Button
             android:id="@+id/btnVoiceStt"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="4dp"
             android:layout_weight="1"
-            android:text="Voice"
-            android:textSize="11sp" />
+            android:text="Voice" />
     </LinearLayout>
 
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_marginTop="8dp"
         android:layout_weight="1"
-        android:background="@drawable/bg_glass_card"
-        android:padding="12dp">
+        android:paddingBottom="8dp">
 
         <TextView
             android:id="@+id/tvFeed"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="JARVIS 2022 initialized. Add your API keys &amp; models anytime in Keys/Settings."
-            android:textColor="@color/text_primary"
+            android:text="JARVIS 2022 Full OS Terminal Ready."
+            android:textColor="#F8FAFC"
             android:textSize="13sp" />
     </ScrollView>
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
         android:orientation="horizontal">
 
         <EditText
@@ -89,45 +97,14 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:background="@drawable/bg_glass_card"
-            android:hint="Command / M01..M18 / Prompt..."
-            android:inputType="text"
-            android:padding="10dp"
-            android:textColor="@color/text_primary"
-            android:textColorHint="@color/text_muted"
-            android:textSize="13sp" />
+            android:hint="Enter command, atom, vault, pack, env..."
+            android:textColor="#FFFFFF"
+            android:textColorHint="#888888" />
 
         <Button
             android:id="@+id/btnExec"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginStart="6dp"
             android:text="Run" />
-    </LinearLayout>
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:background="@drawable/bg_dock_bar"
-        android:orientation="horizontal"
-        android:padding="6dp">
-
-        <Button
-            android:id="@+id/btnOpenModules"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="18 Modules"
-            android:textSize="11sp" />
-
-        <Button
-            android:id="@+id/btnOpenKeysSettings"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="6dp"
-            android:layout_weight="1"
-            android:text="Keys &amp; Settings"
-            android:textSize="11sp" />
     </LinearLayout>
 </LinearLayout>

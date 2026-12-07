@@ -29,7 +29,7 @@ class SettingsActivity : Activity() {
 
         val tvTitle = TextView(this).apply {
             text = "JARVIS 2022 • Security, Theme, 1B & BYO Keys"
-            setTextColor(Color.parseColor(OsPrefs.getAccent(this)))
+            setTextColor(Color.parseColor(OsPrefs.getAccent(this@SettingsActivity)))
             textSize = 16f
             setPadding(0, 0, 0, 12)
         }
