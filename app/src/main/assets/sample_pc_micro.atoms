@@ -1,0 +1,9 @@
+# External Sub-Millimeter Micro-Atom Pack
+ui.shell=PC_WORKSTATION
+ui.accent=#00FF66
+ui.font_sp=13
+ui.border.width_dp=1
+ui.border.radius_dp=2
+hud.title=JARVIS OS 2022 • PC KERNEL EDITION
+hud.prompt=root@jarvis2022:~#
+atom.granularity=SUB_MILLIMETER_INFINITE

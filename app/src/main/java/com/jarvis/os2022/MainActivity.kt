@@ -356,6 +356,31 @@ class MainActivity : Activity() {
                     logLine(FullOsKernelExt.vaultUnseal(this, q.substring(13)))
                     return
                 }
+                low.startsWith("atom tree") -> {
+                    val pfx = if (q.length > 9) q.substring(9).trim() else ""
+                    logLine(AtomConfig.atomTree(this, pfx))
+                    return
+                }
+                low.startsWith("atom clone ") -> {
+                    val parts = q.substring(11).trim().split(Regex("\\s+"))
+                    if (parts.size >= 2) {
+                        logLine(AtomConfig.cloneBranch(this, parts[0], parts[1]))
+                        applyAtoms()
+                    } else {
+                        logLine("Usage: atom clone <src.branch> <dst.branch>")
+                    }
+                    return
+                }
+                low.startsWith("atom seed ") -> {
+                    logLine(AtomConfig.seedMicroAtoms(this, q.substring(10)))
+                    applyAtoms()
+                    return
+                }
+                low.startsWith("ui mode ") -> {
+                    logLine(AtomConfig.seedMicroAtoms(this, q.substring(8)))
+                    applyAtoms()
+                    return
+                }
                 low.startsWith("atom import ") -> {
                     logLine(AtomConfig.importFromFile(this, q.substring(12)))
                     applyAtoms()
