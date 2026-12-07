@@ -9,6 +9,73 @@ object FullOsKernel {
     private const val TASK_PREF = "jarvis_2022_task_queue"
     private const val SNAP_PREF = "jarvis_2022_os_snapshots"
     private const val REG_PREF = "jarvis_2022_os_registry"
+    private const val CAP_PREF = "jarvis_2022_manual_caps"
+
+    fun setMasterPower(ctx: Context, level: Int): String {
+        val v = level.coerceIn(0, 100)
+        ctx.getSharedPreferences(CAP_PREF, Context.MODE_PRIVATE).edit().putInt("master_power", v).apply()
+        return "[JARVIS Manual Power] Master Authority = $v/100"
+    }
+
+    fun getMasterPower(ctx: Context): Int =
+        ctx.getSharedPreferences(CAP_PREF, Context.MODE_PRIVATE).getInt("master_power", 100).coerceIn(0, 100)
+
+    fun setSubsystemCap(ctx: Context, subsys: String, level: Int): String {
+        val key = subsys.trim().lowercase()
+        if (key.isEmpty()) return "Usage: jarvis cap <subsystem> <0..100>"
+        val v = level.coerceIn(0, 100)
+        ctx.getSharedPreferences(CAP_PREF, Context.MODE_PRIVATE).edit().putInt("cap_$key", v).apply()
+        return "[JARVIS Capability Cap] $key = $v/100"
+    }
+
+    fun getSubsystemCap(ctx: Context, subsys: String): Int {
+        val key = subsys.trim().lowercase()
+        val master = getMasterPower(ctx)
+        val raw = ctx.getSharedPreferences(CAP_PREF, Context.MODE_PRIVATE).getInt("cap_$key", 100).coerceIn(0, 100)
+        return ((master * raw) / 100).coerceIn(0, 100)
+    }
+
+    fun capReport(ctx: Context): String {
+        val master = getMasterPower(ctx)
+        val subs = listOf("ai", "automation", "storage", "osint", "env", "ui")
+        val lines = subs.map { "$it=${getSubsystemCap(ctx, it)}/100" }
+        return "[JARVIS 0..100 Control Matrix] Master=$master/100 | " + lines.joinToString(" | ")
+    }
+
+    fun osintOffline(ctx: Context, target: String): String {
+        val eff = getSubsystemCap(ctx, "osint")
+        if (eff == 0) return "[OSINT Gated] osint effective authority is 0/100."
+        val q = target.trim()
+        if (q.isEmpty()) return "Usage: osint offline <handle_or_indicator_or_keyword>"
+        val low = q.lowercase()
+        val hits = mutableListOf<String>()
+
+        val vaultAll = ctx.getSharedPreferences("jarvis_2022_power_vault", Context.MODE_PRIVATE).all
+        for ((k, v) in vaultAll) {
+            val txt = v?.toString() ?: ""
+            if (txt.lowercase().contains(low) || k.toString().lowercase().contains(low)) {
+                hits.add("Vault[$k]: ${txt.take(140)}")
+            }
+        }
+
+        val files = PowerOsEngine.localWorkspaceDir(ctx).listFiles() ?: emptyArray()
+        for (f in files) {
+            if (!f.isFile) continue
+            val lines = runCatching { f.readLines() }.getOrDefault(emptyList())
+            lines.forEachIndexed { idx, line ->
+                if (line.lowercase().contains(low)) {
+                    hits.add("Pack[${f.name}:${idx + 1}]: ${line.take(140)}")
+                }
+            }
+            if (hits.size >= 25) break
+        }
+
+        val digest = sha256Hex(q).take(12)
+        if (hits.isEmpty()) {
+            return "[Offline OSINT @ cap=$eff/100] Target='$q' | RefHash=$digest | No local vault/pack hits yet."
+        }
+        return "[Offline OSINT @ cap=$eff/100] Target='$q' | RefHash=$digest | Matches=${hits.size}\n" + hits.joinToString("\n")
+    }
 
     fun sha256Hex(input: String): String {
         val md = MessageDigest.getInstance("SHA-256")
@@ -52,6 +119,7 @@ object FullOsKernel {
 
     fun jarvisBrief(ctx: Context): String {
         return "[JARVIS 2022 Tactical Briefing]\n" +
+            "${capReport(ctx)}\n" +
             "${EnvMatrixEngine.statusReport(ctx)}\n" +
             "${PowerOsEngine.deepTelemetry(ctx)}\n" +
             "${taskList(ctx)}\n" +
@@ -61,13 +129,12 @@ object FullOsKernel {
     fun osOverview(ctx: Context): String {
         return """
 === JARVIS 2022 FULL-OS MASTER OVERVIEW ===
-1. Kernel & Scale: FullOsKernel + PowerOsEngine + AtomConfig + OsPrefs (unlimited scale, 20GB+ ready packs & volumes, snapshots, task queue, rules, macro ';;', loops, OS registry).
-2. Env Matrix (0..100): NON_ROOT / ROOT / PC auto-detection & per-env 0..100 control scaling via EnvMatrixEngine.
-3. AI & Bridge: Zero hardcoded API keys | BYO multi-provider pool | Always-ready offline/online 1B (llama3.2:1b) fallback | Local bridge 127.0.0.1:8765.
-4. Modules & Scope: M01..M18 active (Wikipedia deferred for later).
-5. Security & Forensics: PIN gate, SHA-256 forensic hashing, posture audit, network interface diagnostics.
---- Key Commands ---
-jarvis brief | os doctor | os overview | env status | env mode <AUTO|NON_ROOT|ROOT|PC> | env level <non_root|root|pc> <0..100> | atom set k=v | vault save/read/list | pack write/append/search/list | vol create/info | kb ask <q> | task add/run/list | snap save/load/list | sec hash/audit/netinfo | loop <N> <cmd>
+1. Manual 0..100 Authority: jarvis power <0..100> | jarvis cap <ai|automation|storage|osint|env|ui> <0..100> | jarvis caps
+2. Kernel & Scale: FullOsKernel + PowerOsEngine + AtomConfig + OsPrefs (unlimited scale, 20GB+ ready packs & volumes, snapshots, task queue, rules, macro ';;', loops, OS registry).
+3. Env Matrix (0..100): NON_ROOT / ROOT / PC auto-detection & per-env 0..100 control scaling via EnvMatrixEngine.
+4. AI & Bridge: Zero hardcoded API keys | BYO multi-provider pool | Always-ready offline/online 1B (llama3.2:1b) fallback | Local bridge 127.0.0.1:8765.
+5. OSINT & Forensics: osint offline <target> | osint online <host_or_url> | sec hash/audit/netinfo.
+6. Modules & Scope: M01..M18 active (Wikipedia deferred for later).
 """.trimIndent()
     }
 
@@ -97,7 +164,7 @@ jarvis brief | os doctor | os overview | env status | env mode <AUTO|NON_ROOT|RO
         val pinActive = OsPrefs.getPin(ctx).isNotEmpty()
         val envInfo = EnvMatrixEngine.statusReport(ctx)
         val sysInfo = PowerOsEngine.systemStats()
-        return "[JARVIS 2022 OS Doctor]\nPIN Lock: ${if (pinActive) "ARMED" else "OFF"} | Packs Dir: ${ws.absolutePath} (files=$packCount) | Wiki: Deferred\n$envInfo\n$sysInfo"
+        return "[JARVIS 2022 OS Doctor]\n${capReport(ctx)}\nPIN Lock: ${if (pinActive) "ARMED" else "OFF"} | Packs Dir: ${ws.absolutePath} (files=$packCount) | Wiki: Deferred\n$envInfo\n$sysInfo"
     }
 
     fun taskAdd(ctx: Context, cmd: String): String {
