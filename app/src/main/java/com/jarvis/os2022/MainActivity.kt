@@ -519,6 +519,28 @@ class MainActivity : Activity() {
                     postBridge("/ethsec", payload) { res -> logLine(res) }
                     return
                 }
+                low == "os matrix" -> {
+                    logLine(FullOsKernelDenseCore.osMatrix(this))
+                    return
+                }
+                low.startsWith("wal append ") -> {
+                    logLine(FullOsKernelDenseCore.walAppend(this, q.substring(11)))
+                    return
+                }
+                low.startsWith("wal tail") -> {
+                    val n = if (q.length > 8) q.substring(8).trim().toIntOrNull() ?: 25 else 25
+                    logLine(FullOsKernelDenseCore.walTail(this, n))
+                    return
+                }
+                low.startsWith("atom count") -> {
+                    val pfx = if (q.length > 10) q.substring(10).trim() else ""
+                    logLine(FullOsKernelDenseCore.atomCount(this, pfx))
+                    return
+                }
+                low.startsWith("atom query ") -> {
+                    logLine(FullOsKernelDenseCore.atomQuery(this, q.substring(11)))
+                    return
+                }
                 low == "os finale" -> {
                     logLine(FullOsKernelFinale.osFinale(this))
                     return
