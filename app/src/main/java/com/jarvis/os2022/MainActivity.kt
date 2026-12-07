@@ -252,6 +252,28 @@ class MainActivity : Activity() {
                     }
                     return
                 }
+                low == "os doctor" -> {
+                    logLine(FullOsKernel.osDoctor(this))
+                    return
+                }
+                low == "reg list" -> {
+                    logLine(FullOsKernel.regList(this))
+                    return
+                }
+                low.startsWith("reg get ") -> {
+                    logLine(FullOsKernel.regGet(this, q.substring(8)))
+                    return
+                }
+                low.startsWith("reg set ") -> {
+                    val rest = q.substring(8).trim()
+                    val sp = rest.indexOf(' ')
+                    if (sp > 0) {
+                        logLine(FullOsKernel.regSet(this, rest.substring(0, sp), rest.substring(sp + 1)))
+                    } else {
+                        logLine("Usage: reg set <key> <value>")
+                    }
+                    return
+                }
                 low == "sys stats" -> {
                     logLine(PowerOsEngine.systemStats())
                     return
