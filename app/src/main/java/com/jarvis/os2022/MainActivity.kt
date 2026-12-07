@@ -706,6 +706,24 @@ class MainActivity : Activity() {
                     logLine(FullOsKernelGlobalKing.findCommand(q.substring(8)))
                     return
                 }
+                low == "heal full" || low == "heal" -> {
+                    logLine(FullOsKernel_ImmortalHeal.healFull(this))
+                    applyAtoms()
+                    return
+                }
+                low.startsWith("heal atom ") -> {
+                    logLine(FullOsKernel_ImmortalHeal.healAtom(this, q.substring(10)))
+                    applyAtoms()
+                    return
+                }
+                low.startsWith("heal file ") -> {
+                    logLine(FullOsKernel_ImmortalHeal.healFile(this, q.substring(10)))
+                    return
+                }
+                low == "immortal shield" -> {
+                    logLine(FullOsKernel_ImmortalHeal.immortalShield(this))
+                    return
+                }
                 low == "king1b status" -> {
                     logLine(FullOsKernelImmortal1B.king1bStatus(this))
                     return
