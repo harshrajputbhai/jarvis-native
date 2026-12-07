@@ -355,6 +355,56 @@ class MainActivity : Activity() {
                     logLine(FullOsKernelExt.vaultUnseal(this, q.substring(13)))
                     return
                 }
+                low == "ckpt list" -> {
+                    logLine(FullOsKernelExt.ckptList(this))
+                    return
+                }
+                low.startsWith("ckpt save ") -> {
+                    val rest = q.substring(10).trim()
+                    val sp = rest.indexOf(' ')
+                    if (sp > 0) {
+                        logLine(FullOsKernelExt.ckptSave(this, rest.substring(0, sp), rest.substring(sp + 1)))
+                    } else {
+                        logLine("Usage: ckpt save <job> <pointer>")
+                    }
+                    return
+                }
+                low.startsWith("ckpt resume ") -> {
+                    val job = q.substring(12).trim()
+                    val ptr = FullOsKernelExt.ckptGet(this, job)
+                    if (!ptr.isNullOrBlank()) {
+                        logLine("[Checkpoint Resume:$job] -> $ptr")
+                        for (step in ptr.split(";;").map { it.trim() }.filter { it.isNotEmpty() }) {
+                            executeSingleCommand(step)
+                        }
+                    } else {
+                        logLine("[Checkpoint] '$job' not found.")
+                    }
+                    return
+                }
+                low == "bm list" -> {
+                    logLine(FullOsKernelExt.bmList(this))
+                    return
+                }
+                low.startsWith("bm add ") -> {
+                    val rest = q.substring(7).trim()
+                    val sp = rest.indexOf(' ')
+                    if (sp > 0) {
+                        logLine(FullOsKernelExt.bmAdd(this, rest.substring(0, sp), rest.substring(sp + 1)))
+                    } else {
+                        logLine("Usage: bm add <tag> <note>")
+                    }
+                    return
+                }
+                low.startsWith("bm get ") -> {
+                    logLine(FullOsKernelExt.bmGet(this, q.substring(7)))
+                    return
+                }
+                low.startsWith("preset apply ") -> {
+                    logLine(FullOsKernelExt.applyPreset(this, q.substring(13)))
+                    applyAtoms()
+                    return
+                }
                 low == "os history" -> {
                     logLine(FullOsKernelExt.showHistory())
                     return
