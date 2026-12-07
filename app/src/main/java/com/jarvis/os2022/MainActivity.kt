@@ -314,6 +314,35 @@ class MainActivity : Activity() {
                     }
                     return
                 }
+                low.startsWith("hud preset ") -> {
+                    logLine(FullOsKernel_ApexV2.hudPreset(this, q.substring(11)))
+                    applyAtoms()
+                    return
+                }
+                low == "sec audit" -> {
+                    logLine(FullOsKernel_ApexV2.secAudit(this))
+                    return
+                }
+                low == "os index" || low == "cmd index" -> {
+                    logLine(FullOsKernel_ApexV2.masterIndex())
+                    return
+                }
+                low.startsWith("retry ") -> {
+                    val rest = q.substring(6)
+                    val bar = rest.indexOf('|')
+                    if (bar > 0) {
+                        val tries = rest.substring(0, bar).trim().toIntOrNull()?.coerceIn(1, 5) ?: 2
+                        val targetCmd = rest.substring(bar + 1).trim()
+                        logLine("[Retry Engine] executing '$targetCmd' up to $tries attempt(s)...")
+                        for (attempt in 1..tries) {
+                            logLine("[Attempt $attempt/$tries] -> $targetCmd")
+                            executeSingleCommand(targetCmd)
+                        }
+                    } else {
+                        logLine("Usage: retry <1..5> | <command>")
+                    }
+                    return
+                }
                 low == "sys telemetry" || low == "telemetry" -> {
                     logLine(FullOsKernel_OmegaCore.liveTelemetry(this))
                     return
