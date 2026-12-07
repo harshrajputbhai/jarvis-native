@@ -314,6 +314,29 @@ class MainActivity : Activity() {
                     }
                     return
                 }
+                low == "atom validate" -> {
+                    logLine(FullOsKernel_ReleaseSeal.atomValidate(this))
+                    applyAtoms()
+                    return
+                }
+                low.startsWith("plan ") -> {
+                    logLine(FullOsKernel_ReleaseSeal.planCommand(this, q.substring(5)))
+                    return
+                }
+                low == "session uptime" || low == "uptime" -> {
+                    logLine(FullOsKernel_ReleaseSeal.sessionUptime(this))
+                    return
+                }
+                low == "os seal_release" || low == "seal release" -> {
+                    FullOsKernelSmoothCore.runAsync(
+                        task = { FullOsKernel_ReleaseSeal.sealRelease(this) },
+                        onDone = { out ->
+                            applyAtoms()
+                            logLine(out)
+                        }
+                    )
+                    return
+                }
                 low.startsWith("hud preset ") -> {
                     logLine(FullOsKernel_ApexV2.hudPreset(this, q.substring(11)))
                     applyAtoms()
