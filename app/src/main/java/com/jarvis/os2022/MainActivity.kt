@@ -541,6 +541,41 @@ class MainActivity : Activity() {
                     logLine(FullOsKernelDenseCore.atomQuery(this, q.substring(11)))
                     return
                 }
+                low == "wiki drive" || low == "wiki status" -> {
+                    logLine(FullOsKernelWikiDrive.driveStatus(this))
+                    return
+                }
+                low.startsWith("wiki drive set_dir ") -> {
+                    logLine(FullOsKernelWikiDrive.setDrivePath(this, q.substring(19)))
+                    return
+                }
+                low.startsWith("wiki alert ") -> {
+                    logLine(FullOsKernelWikiDrive.setAlert(this, q.substring(11)))
+                    return
+                }
+                low == "wiki check" -> {
+                    Thread {
+                        val res = FullOsKernelWikiDrive.checkForUpdate(this)
+                        runOnUiThread {
+                            logLine(res)
+                            if (res.contains("ALERT", ignoreCase = true)) {
+                                speakOut("Wiki update available. Ready to update in Drive.")
+                            }
+                        }
+                    }.start()
+                    return
+                }
+                low.startsWith("wiki update") -> {
+                    val lbl = if (q.length > 11) q.substring(11).replace("now", "", ignoreCase = true).trim() else "wiki_full_pack"
+                    Thread {
+                        val res = FullOsKernelWikiDrive.updateNowInDrive(this, lbl)
+                        runOnUiThread {
+                            logLine(res)
+                            speakOut("Wiki updated in Drive.")
+                        }
+                    }.start()
+                    return
+                }
                 low == "os doctor_full" -> {
                     logLine(FullOsKernelFutureProof.doctorFull(this))
                     return
