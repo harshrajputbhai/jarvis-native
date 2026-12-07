@@ -314,6 +314,52 @@ class MainActivity : Activity() {
                     }
                     return
                 }
+                low == "sys telemetry" || low == "telemetry" -> {
+                    logLine(FullOsKernel_OmegaCore.liveTelemetry(this))
+                    return
+                }
+                low.startsWith("os export_bundle") -> {
+                    val fn = if (q.length > 16) q.substring(16).trim() else "jarvis_2022_portable_state.bundle"
+                    logLine(FullOsKernel_OmegaCore.exportPortableBundle(this, fn))
+                    return
+                }
+                low.startsWith("os import_bundle ") -> {
+                    logLine(FullOsKernel_OmegaCore.importPortableBundle(this, q.substring(17)))
+                    applyAtoms()
+                    return
+                }
+                low.startsWith("cron every ") -> {
+                    val rest = q.substring(11)
+                    val bar = rest.indexOf('|')
+                    if (bar > 0) {
+                        val sec = rest.substring(0, bar).trim().toIntOrNull() ?: 30
+                        val cCmd = rest.substring(bar + 1).trim()
+                        logLine(FullOsKernel_OmegaCore.cronStart(this, sec, cCmd) { step ->
+                            executeSingleCommand(step)
+                        })
+                    } else {
+                        logLine("Usage: cron every <sec_5..3600> | <command>")
+                    }
+                    return
+                }
+                low == "cron status" -> {
+                    logLine(FullOsKernel_OmegaCore.cronStatus())
+                    return
+                }
+                low == "cron stop" -> {
+                    logLine(FullOsKernel_OmegaCore.cronStop())
+                    return
+                }
+                low == "jarvis god_mode" || low == "god mode" -> {
+                    FullOsKernelSmoothCore.runAsync(
+                        task = { FullOsKernel_OmegaCore.godModeEngage(this) },
+                        onDone = { out ->
+                            applyAtoms()
+                            logLine(out)
+                        }
+                    )
+                    return
+                }
                 low.startsWith("chaos drill ") -> {
                     logLine(FullOsKernel_DeadlyApex.chaosDrill(this, q.substring(12)))
                     applyAtoms()
