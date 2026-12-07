@@ -1958,5 +1958,27 @@ class MainActivity : Activity() {
             }
         }
     }
+
+private fun MainActivity.getBridge(path: String, onResult: (String) -> Unit) {
+    FullOsKernelSmoothCore.runAsync(
+        task = {
+            try {
+                val pClean = if (path.startsWith("/")) path else "/$path"
+                val conn = java.net.URL("http://127.0.0.1:8765$pClean").openConnection() as java.net.HttpURLConnection
+                conn.connectTimeout = 1500
+                conn.readTimeout = 2000
+                val code = conn.responseCode
+                val body = try { conn.inputStream.bufferedReader().use { it.readText() } } catch (_: Exception) { "" }
+                conn.disconnect()
+                "[Bridge $pClean -> HTTP $code] ${body.take(180)}"
+            } catch (e: Exception) {
+                "[Bridge Offline $path] ${e.message ?: "unreachable"} (1B King offline/local fallback active)"
+            }
+        },
+        onDone = onResult
+    )
 }
-// JARVIS 2022 Step 94 build sync
+
+}
+
+// JARVIS 2022 Step 97 bridge helper & build trigger
