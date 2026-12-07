@@ -38,9 +38,13 @@ class MainActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         // programmatic UI fallback
-        PowerOsEngine.localWorkspaceDir(this)
-        FullOsKernelStability.armGlobalCrashGuard(this)
-        handleIncomingSystemIntent(intent)
+        try {
+            PowerOsEngine.localWorkspaceDir(this)
+            FullOsKernelStability.armGlobalCrashGuard(this)
+            handleIncomingSystemIntent(intent)
+        } catch (e: Throwable) {
+            Log.e("JARVIS2022", "Startup init error", e)
+        }
 
         tts = TextToSpeech(this) { status ->
             if (status == TextToSpeech.SUCCESS) {
@@ -74,12 +78,15 @@ class MainActivity : Activity() {
         rootLayout.addView(cmdInput)
         setContentView(rootLayout)
 
-        val savedHistory = OsPrefs.getLog(this)
-        if (savedHistory.isNotBlank()) {
-            feedView.text = savedHistory.trim()
+        try {
+            val savedHistory = OsPrefs.getLog(this)
+            if (savedHistory.isNotBlank()) {
+                feedView.text = savedHistory.trim()
+            }
+            applyAtoms()
+        } catch (e: Throwable) {
+            feedView.append("\n[Init warning: ${e.javaClass.simpleName}: ${e.message}]")
         }
-
-        applyAtoms()
 
         Button(this).setOnClickListener {
             switchProfile("iOS", "#05080F", "#38BDF8")
