@@ -1940,8 +1940,9 @@ class MainActivity : Activity() {
             val spoken = data?.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS)?.firstOrNull() ?: return
             findViewById<EditText>(R.id.etCommand).setText(spoken)
             findViewById<Button>(R.id.btnExec).performClick()
-        }
-    
+    }
+    }
+
     private fun getBridge(path: String, onResult: (String) -> Unit) {
         FullOsKernelSmoothCore.runAsync(
             task = {
@@ -1951,9 +1952,9 @@ class MainActivity : Activity() {
                     conn.connectTimeout = 1500
                     conn.readTimeout = 2000
                     val code = conn.responseCode
-                    val body = try { conn.inputStream.bufferedReader().use { it.readText() } } catch (_: Exception) { "" }
+                    val resp = try { conn.inputStream.bufferedReader().use { it.readText() } } catch (_: Exception) { "" }
                     conn.disconnect()
-                    "[Bridge $pClean -> HTTP $code] ${body.take(180)}"
+                    "[Bridge $pClean -> HTTP $code] ${resp.take(180)}"
                 } catch (e: Exception) {
                     "[Bridge Offline $path] ${e.message ?: "unreachable"} (1B King offline/local fallback active)"
                 }
@@ -1978,8 +1979,6 @@ class MainActivity : Activity() {
             }
         }
     }
-
 }
 
-}
-// JARVIS 2022 Step 100 clean scope & brace balance
+// JARVIS 2022 Step 101 exact class-level brace closure
