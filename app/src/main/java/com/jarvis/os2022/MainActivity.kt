@@ -314,6 +314,51 @@ class MainActivity : Activity() {
                     }
                     return
                 }
+                low.startsWith("chaos drill ") -> {
+                    logLine(FullOsKernel_DeadlyApex.chaosDrill(this, q.substring(12)))
+                    applyAtoms()
+                    return
+                }
+                low == "rule list" -> {
+                    logLine(FullOsKernel_DeadlyApex.ruleList(this))
+                    return
+                }
+                low.startsWith("rule add ") -> {
+                    val parts = q.substring(9).split("|", limit = 3)
+                    if (parts.size >= 3) {
+                        logLine(FullOsKernel_DeadlyApex.ruleAdd(this, parts[0], parts[1], parts[2]))
+                    } else {
+                        logLine("Usage: rule add <id> | <condition> | <action_cmd>")
+                    }
+                    return
+                }
+                low == "rule eval" -> {
+                    val hits = FullOsKernel_DeadlyApex.ruleEvaluate(this)
+                    if (hits.isEmpty()) {
+                        logLine("[Rule Eval] 0 rules matched current state.")
+                    } else {
+                        logLine("[Rule Eval] ${hits.size} rule(s) matched — executing...")
+                        for ((rId, rCmd) in hits) {
+                            logLine("[Rule Triggered: $rId] -> $rCmd")
+                            executeSingleCommand(rCmd)
+                        }
+                    }
+                    return
+                }
+                low == "apex correlate" -> {
+                    logLine(FullOsKernel_DeadlyApex.correlateApex(this))
+                    return
+                }
+                low == "apex strike" -> {
+                    FullOsKernelSmoothCore.runAsync(
+                        task = { FullOsKernel_DeadlyApex.apexStrike(this) },
+                        onDone = { out ->
+                            applyAtoms()
+                            logLine(out)
+                        }
+                    )
+                    return
+                }
                 low == "pipeline list" -> {
                     logLine(FullOsKernel_Pipelines.pipelineList(this))
                     return
