@@ -706,6 +706,18 @@ class MainActivity : Activity() {
                     logLine(FullOsKernelGlobalKing.findCommand(q.substring(8)))
                     return
                 }
+                low == "env detect" -> {
+                    logLine(FullOsKernelEnvGate.detectEnv(this))
+                    return
+                }
+                low == "env tier" -> {
+                    logLine(FullOsKernelEnvGate.envTier(this))
+                    return
+                }
+                low.startsWith("env gate ") -> {
+                    logLine(FullOsKernelEnvGate.envGateCheck(this, q.substring(9)))
+                    return
+                }
                 low == "os finale" -> {
                     logLine(FullOsKernelFinale.osFinale(this))
                     return
