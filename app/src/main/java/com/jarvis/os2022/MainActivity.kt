@@ -1,10 +1,12 @@
 package com.jarvis.os2022
 
 import android.app.Activity
+import android.app.AlertDialog
 import android.content.Intent
 import android.graphics.Color
 import android.os.Bundle
 import android.speech.RecognizerIntent
+import android.text.InputType
 import android.widget.Button
 import android.widget.EditText
 import android.widget.LinearLayout
@@ -20,15 +22,41 @@ import kotlin.concurrent.thread
 class MainActivity : Activity() {
     private val reqVoice = 702
     private var currentProfile = "iOS"
+    private var unlocked = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
+        PowerOsEngine.localWorkspaceDir(this)
 
         val root = findViewById<LinearLayout>(R.id.rootJarvis)
         val island = findViewById<TextView>(R.id.tvIsland)
         val feed = findViewById<TextView>(R.id.tvFeed)
         val cmdInput = findViewById<EditText>(R.id.etCommand)
+
+        val savedHistory = OsPrefs.getLog(this)
+        if (savedHistory.isNotBlank()) {
+            feed.text = savedHistory.trim()
+        }
+
+        fun applyAtoms() {
+            val accent = AtomConfig.getAtom(this, "ui.accent", OsPrefs.getAccent(this))
+            val fontSp = AtomConfig.getAtom(this, "ui.font_sp", "13").toFloatOrNull()?.coerceIn(10f, 24f) ?: 13f
+            val hudBanner = AtomConfig.getAtom(this, "hud.title", "JARVIS 2022 • $currentProfile • #1 PowerOS 1B+BYO")
+            try {
+                island.setTextColor(Color.parseColor(accent))
+            } catch (_: Exception) {
+                island.setTextColor(Color.parseColor("#00F0FF"))
+            }
+            feed.textSize = fontSp
+            island.text = hudBanner
+        }
+        applyAtoms()
+
+        fun logLine(text: String) {
+            feed.append("\n$text")
+            OsPrefs.appendLog(this, text)
+        }
 
         fun postBridge(path: String, jsonBody: String, onDone: (String) -> Unit) = thread {
             try {
@@ -51,25 +79,99 @@ class MainActivity : Activity() {
             }
         }
 
-        fun switchProfile(name: String, bgHex: String, accentHex: Int) {
+        fun executeSingleCommand(q: String) {
+            val low = q.lowercase()
+            when {
+                low == "atom list" -> {
+                    logLine("[Atoms]\n${AtomConfig.allAtoms(this)}")
+                    return
+                }
+                low.startsWith("atom set ") -> {
+                    val rest = q.substring(9).trim()
+                    val eq = rest.indexOf('=')
+                    if (eq > 0) {
+                        val k = rest.substring(0, eq).trim()
+                        val v = rest.substring(eq + 1).trim()
+                        AtomConfig.setAtom(this, k, v)
+                        if (k == "ui.accent") OsPrefs.setAccent(this, v)
+                        applyAtoms()
+                        logLine("[Atom Set] $k = $v")
+                    } else {
+                        logLine("Usage: atom set key=value")
+                    }
+                    return
+                }
+                low.startsWith("atom get ") -> {
+                    val k = q.substring(9).trim()
+                    logLine("[Atom Get] $k = ${AtomConfig.getAtom(this, k, "<unset>")}")
+                    return
+                }
+                low == "vault list" -> {
+                    logLine(PowerOsEngine.vaultList(this))
+                    return
+                }
+                low.startsWith("vault read ") -> {
+                    logLine(PowerOsEngine.vaultRead(this, q.substring(11).trim()))
+                    return
+                }
+                low.startsWith("vault save ") -> {
+                    val rest = q.substring(11).trim()
+                    val sp = rest.indexOf(' ')
+                    if (sp > 0) {
+                        val tag = rest.substring(0, sp).trim()
+                        val bodyTxt = rest.substring(sp + 1).trim()
+                        logLine(PowerOsEngine.vaultSave(this, tag, bodyTxt))
+                    } else {
+                        logLine("Usage: vault save <tag> <text>")
+                    }
+                    return
+                }
+                low == "sys stats" -> {
+                    logLine(PowerOsEngine.systemStats())
+                    return
+                }
+            }
+
+            val body = """{"text":${org.json.JSONObject.quote(q)}}"""
+            postBridge("/chat", body) { res ->
+                logLine(res)
+            }
+        }
+
+        fun runCommandInput(rawQ: String) {
+            val q = rawQ.trim()
+            if (q.isEmpty()) return
+            logLine("\n> $q")
+            if (q.contains(";;")) {
+                val parts = q.split(";;").map { it.trim() }.filter { it.isNotEmpty() }
+                for (step in parts) {
+                    executeSingleCommand(step)
+                }
+            } else {
+                executeSingleCommand(q)
+            }
+        }
+
+        fun switchProfile(name: String, bgHex: String, accentHex: String) {
             currentProfile = name
             root.setBackgroundColor(Color.parseColor(bgHex))
-            island.setTextColor(accentHex)
-            island.text = "JARVIS 2022 • $currentProfile • Limitless BYO Mode"
-            val body = """{"module":"M04","action":"set","payload":${org.json.JSONObject.quote("$currentProfile 95")}}"""
+            AtomConfig.setAtom(this, "ui.accent", accentHex)
+            OsPrefs.setAccent(this, accentHex)
+            applyAtoms()
+            val body = """{"module":"M04","action":"set","payload":${org.json.JSONObject.quote("$currentProfile 100")}}"""
             postBridge("/module_action", body) { res ->
-                feed.append("\n\n[$currentProfile] $res")
+                logLine("\n[$currentProfile] $res")
             }
         }
 
         findViewById<Button>(R.id.btnProfIos).setOnClickListener {
-            switchProfile("iOS", "#05080F", Color.parseColor("#38BDF8"))
+            switchProfile("iOS", "#05080F", "#38BDF8")
         }
         findViewById<Button>(R.id.btnProfStark).setOnClickListener {
-            switchProfile("StarkHUD", "#030914", Color.parseColor("#00F0FF"))
+            switchProfile("StarkHUD", "#030914", "#00F0FF")
         }
         findViewById<Button>(R.id.btnProfStudy).setOnClickListener {
-            switchProfile("Study", "#0A1020", Color.parseColor("#A78BFA"))
+            switchProfile("Study", "#0A1020", "#A78BFA")
         }
         findViewById<Button>(R.id.btnVoiceStt).setOnClickListener {
             val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
@@ -79,19 +181,15 @@ class MainActivity : Activity() {
             try {
                 startActivityForResult(intent, reqVoice)
             } catch (_: Exception) {
-                feed.append("\nVoice STT not available on this device.")
+                logLine("Voice STT unavailable on this device.")
             }
         }
 
         findViewById<Button>(R.id.btnExec).setOnClickListener {
             val q = cmdInput.text.toString().trim()
             if (q.isEmpty()) return@setOnClickListener
-            feed.append("\n\n> $q")
             cmdInput.setText("")
-            val body = """{"text":${org.json.JSONObject.quote(q)}}"""
-            postBridge("/chat", body) { res ->
-                feed.append("\n$res")
-            }
+            runCommandInput(q)
         }
 
         findViewById<Button>(R.id.btnOpenModules).setOnClickListener {
@@ -101,6 +199,8 @@ class MainActivity : Activity() {
             startActivity(Intent(this, SettingsActivity::class.java))
         }
 
+        checkPinGate()
+
         thread {
             try {
                 val conn = (URL("http://127.0.0.1:8765/ping").openConnection() as HttpURLConnection).apply {
@@ -109,13 +209,40 @@ class MainActivity : Activity() {
                 }
                 val raw = BufferedReader(InputStreamReader(conn.inputStream)).readText()
                 val pong = org.json.JSONObject(raw).optString("reply", raw)
-                runOnUiThread { feed.append("\n\n$pong") }
+                runOnUiThread { logLine("\n$pong") }
             } catch (_: Exception) {
-                runOnUiThread {
-                    feed.append("\n\nLocal bridge 127.0.0.1:8765 standby — UI & local tools ready.")
-                }
+                runOnUiThread { logLine("\nBridge standby — PowerOS engine, 1B & modules active.") }
             }
         }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        val accent = AtomConfig.getAtom(this, "ui.accent", OsPrefs.getAccent(this))
+        try {
+            findViewById<TextView>(R.id.tvIsland).setTextColor(Color.parseColor(accent))
+        } catch (_: Exception) {}
+    }
+
+    private fun checkPinGate() {
+        val savedPin = OsPrefs.getPin(this)
+        if (savedPin.isEmpty() || unlocked) return
+        val input = EditText(this).apply {
+            inputType = InputType.TYPE_CLASS_NUMBER or InputType.TYPE_NUMBER_VARIATION_PASSWORD
+            hint = "Enter 4-digit PIN"
+        }
+        AlertDialog.Builder(this)
+            .setTitle("JARVIS 2022 Security Lock")
+            .setView(input)
+            .setCancelable(false)
+            .setPositiveButton("Unlock") { _, _ ->
+                if (input.text.toString().trim() == savedPin) {
+                    unlocked = true
+                } else {
+                    checkPinGate()
+                }
+            }
+            .show()
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {

@@ -28,43 +28,57 @@ class SettingsActivity : Activity() {
         }
 
         val tvTitle = TextView(this).apply {
-            text = "JARVIS 2022 • Keys & Local 1B Hub"
-            setTextColor(Color.parseColor("#00F0FF"))
+            text = "JARVIS 2022 • Security, Theme, 1B & BYO Keys"
+            setTextColor(Color.parseColor(OsPrefs.getAccent(this)))
             textSize = 16f
             setPadding(0, 0, 0, 12)
         }
 
+        val etPin = EditText(this).apply {
+            setText(OsPrefs.getPin(this@SettingsActivity))
+            hint = "Set 4-digit PIN (leave blank to disable lock)"
+            setTextColor(Color.WHITE)
+            setHintTextColor(Color.GRAY)
+        }
+        val etAccent = EditText(this).apply {
+            setText(OsPrefs.getAccent(this@SettingsActivity))
+            hint = "Accent HEX (e.g. #00F0FF, #0A84FF, #10B981)"
+            setTextColor(Color.WHITE)
+            setHintTextColor(Color.GRAY)
+        }
         val etProvider = EditText(this).apply {
-            hint = "Provider (groq / gemini / openrouter / deepseek / nvidia / mistral...)"
+            hint = "BYO Provider (groq / gemini / openrouter / deepseek / nvidia / mistral...)"
             setTextColor(Color.WHITE)
             setHintTextColor(Color.GRAY)
         }
         val etApiKey = EditText(this).apply {
-            hint = "Paste API key here (optional — 1B works without any key)"
+            hint = "Paste API key (optional — 1B works offline & online without keys)"
             setTextColor(Color.WHITE)
             setHintTextColor(Color.GRAY)
         }
         val etLocalUrl = EditText(this).apply {
             setText("http://127.0.0.1:11434")
-            hint = "Local Ollama URL (default http://127.0.0.1:11434)"
+            hint = "Local 1B Endpoint (http://127.0.0.1:11434)"
             setTextColor(Color.WHITE)
             setHintTextColor(Color.GRAY)
         }
         val etLocalModel = EditText(this).apply {
             setText("llama3.2:1b")
-            hint = "Local 1B Model (e.g. llama3.2:1b)"
+            hint = "Local 1B Model (llama3.2:1b)"
             setTextColor(Color.WHITE)
             setHintTextColor(Color.GRAY)
         }
 
         val tvStatus = TextView(this).apply {
-            text = "Zero keys preloaded. Local 1B works offline & online without API keys."
+            val curPin = OsPrefs.getPin(this@SettingsActivity)
+            val lockTxt = if (curPin.isEmpty()) "PIN: OFF" else "PIN: ON"
+            text = "$lockTxt | Accent: ${OsPrefs.getAccent(this@SettingsActivity)} | Local 1B ready without API keys."
             setTextColor(Color.parseColor("#F8FAFC"))
             setPadding(0, 14, 0, 14)
         }
 
         fun postJson(path: String, jsonBody: String) {
-            tvStatus.text = "Updating..."
+            tvStatus.text = "Syncing..."
             thread {
                 try {
                     val conn = (URL("http://127.0.0.1:8765$path").openConnection() as HttpURLConnection).apply {
@@ -82,30 +96,60 @@ class SettingsActivity : Activity() {
                     val msg = org.json.JSONObject(raw).optString("reply", raw)
                     runOnUiThread { tvStatus.text = msg }
                 } catch (e: Exception) {
-                    runOnUiThread { tvStatus.text = "Bridge offline: ${e.message}" }
+                    runOnUiThread { tvStatus.text = "Bridge standby: ${e.message}" }
                 }
             }
         }
 
-        val btnAddKey = Button(this).apply {
-            text = "Save API Key to Local Vault"
+        val btnSaveOs = Button(this).apply {
+            text = "Save PIN Lock & Accent Theme"
             setOnClickListener {
-                val p = etProvider.text.toString().trim().lowercase()
-                val k = etApiKey.text.toString().trim()
-                if (p.isEmpty() || k.isEmpty()) {
-                    tvStatus.text = "Enter both provider name and key."
+                val p = etPin.text.toString().trim()
+                val rawHex = etAccent.text.toString().trim().ifEmpty { "#00F0FF" }
+                val validHex = if (rawHex.startsWith("#")) rawHex else "#$rawHex"
+                try {
+                    Color.parseColor(validHex)
+                    OsPrefs.setPin(this@SettingsActivity, p)
+                    OsPrefs.setAccent(this@SettingsActivity, validHex)
+                    tvTitle.setTextColor(Color.parseColor(validHex))
+                    tvStatus.text = if (p.isEmpty()) {
+                        "Saved. PIN Lock OFF | Accent: $validHex"
+                    } else {
+                        "Saved. PIN Lock ON | Accent: $validHex"
+                    }
+                } catch (_: Exception) {
+                    tvStatus.text = "Invalid HEX color (use e.g. #00F0FF)."
+                }
+            }
+        }
+
+        val btnClearLog = Button(this).apply {
+            text = "Clear Saved Chat History"
+            setOnClickListener {
+                OsPrefs.clearLog(this@SettingsActivity)
+                tvStatus.text = "Chat history cleared."
+            }
+        }
+
+        val btnAddKey = Button(this).apply {
+            text = "Save BYO API Key"
+            setOnClickListener {
+                val prov = etProvider.text.toString().trim().lowercase()
+                val key = etApiKey.text.toString().trim()
+                if (prov.isEmpty() || key.isEmpty()) {
+                    tvStatus.text = "Enter provider & key."
                     return@setOnClickListener
                 }
                 etApiKey.setText("")
                 postJson(
                     "/save_key",
-                    """{"provider":${org.json.JSONObject.quote(p)},"key":${org.json.JSONObject.quote(k)}}"""
+                    """{"provider":${org.json.JSONObject.quote(prov)},"key":${org.json.JSONObject.quote(key)}}"""
                 )
             }
         }
 
         val btnSaveLocal = Button(this).apply {
-            text = "Save Local 1B Config (No-API Mode)"
+            text = "Save Local 1B Config"
             setOnClickListener {
                 val u = etLocalUrl.text.toString().trim().ifEmpty { "http://127.0.0.1:11434" }
                 val m = etLocalModel.text.toString().trim().ifEmpty { "llama3.2:1b" }
@@ -117,20 +161,24 @@ class SettingsActivity : Activity() {
         }
 
         val btnTest1B = Button(this).apply {
-            text = "Test Local 1B Now (Offline/Online)"
+            text = "Test Local 1B (No API Needed)"
             setOnClickListener {
                 postJson("/chat", """{"text":"1b:Reply in 3 words: JARVIS 1B READY"}""")
             }
         }
 
         val btnClearKeys = Button(this).apply {
-            text = "Reset All Saved API Keys (Keep 1B)"
+            text = "Clear All BYO Keys (Keep 1B)"
             setOnClickListener {
                 postJson("/clear_keys", "{}")
             }
         }
 
         root.addView(tvTitle)
+        root.addView(etPin)
+        root.addView(etAccent)
+        root.addView(btnSaveOs)
+        root.addView(btnClearLog)
         root.addView(etProvider)
         root.addView(etApiKey)
         root.addView(btnAddKey)
