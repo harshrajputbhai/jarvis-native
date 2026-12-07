@@ -484,6 +484,29 @@ class MainActivity : Activity() {
                     postBridge("/ethsec", payload) { res -> logLine(res) }
                     return
                 }
+                low == "mega status" -> {
+                    logLine(FullOsKernelMegaScale.megaStatus(this))
+                    return
+                }
+                low.startsWith("mega slice ") -> {
+                    val parts = q.substring(11).trim().split(Regex("\\s+"))
+                    val rel = parts.getOrElse(0) { "" }
+                    val off = parts.getOrElse(1) { "0" }.toLongOrNull() ?: 0L
+                    val sz = parts.getOrElse(2) { "512" }.toIntOrNull() ?: 512
+                    logLine(FullOsKernelMegaScale.megaSlice(this, rel, off, sz))
+                    return
+                }
+                low == "bridge diag" -> {
+                    Thread {
+                        val res = FullOsKernelMegaScale.bridgeDiag("127.0.0.1", 8765)
+                        runOnUiThread { logLine(res) }
+                    }.start()
+                    return
+                }
+                low == "os cmdcheck" -> {
+                    logLine(FullOsKernelMegaScale.osCmdCheck(this))
+                    return
+                }
                 low == "os pulse" -> {
                     logLine(FullOsKernelEverythingHub.osPulse(this))
                     return
