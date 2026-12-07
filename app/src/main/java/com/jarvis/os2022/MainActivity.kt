@@ -8,6 +8,7 @@ import android.content.Intent
 import android.graphics.Color
 import android.os.Bundle
 import android.speech.RecognizerIntent
+import android.speech.tts.TextToSpeech
 import android.text.InputType
 import android.widget.Button
 import android.widget.EditText
@@ -25,11 +26,14 @@ class MainActivity : Activity() {
     private val reqVoice = 702
     private var currentProfile = "iOS"
     private var unlocked = false
+    private var tts: TextToSpeech? = null
+    private var voiceEnabled = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
         PowerOsEngine.localWorkspaceDir(this)
+        tts = TextToSpeech(this) { status -> if (status == TextToSpeech.SUCCESS) { tts?.language = Locale.US } }
 
         val root = findViewById<LinearLayout>(R.id.rootJarvis)
         val island = findViewById<TextView>(R.id.tvIsland)
@@ -54,6 +58,12 @@ class MainActivity : Activity() {
             island.text = hudBanner
         }
         applyAtoms()
+
+        fun speakOut(msg: String) {
+            if (voiceEnabled && msg.isNotBlank()) {
+                tts?.speak(msg.take(280), TextToSpeech.QUEUE_FLUSH, null, "jarvis_utt")
+            }
+        }
 
         fun logLine(text: String) {
             feed.append("\n$text")
@@ -301,6 +311,48 @@ class MainActivity : Activity() {
                 }
                 low == "jarvis brief" -> {
                     logLine(FullOsKernel.jarvisBrief(this))
+                    return
+                }
+                low == "help" || low == "?" -> {
+                    logLine(FullOsKernelExt.fullCommandHelp())
+                    return
+                }
+                low == "os bench" -> {
+                    val res = FullOsKernelExt.runOsBenchmark(this)
+                    logLine(res)
+                    speakOut(res)
+                    return
+                }
+                low == "voice on" -> {
+                    voiceEnabled = true
+                    logLine("[JARVIS Voice TTS] ENABLED")
+                    speakOut("JARVIS voice synthesis online.")
+                    return
+                }
+                low == "voice off" -> {
+                    voiceEnabled = false
+                    tts?.stop()
+                    logLine("[JARVIS Voice TTS] MUTED")
+                    return
+                }
+                low.startsWith("say ") -> {
+                    val msg = q.substring(4).trim()
+                    logLine("[JARVIS Say] $msg")
+                    tts?.speak(msg.take(280), TextToSpeech.QUEUE_FLUSH, null, "jarvis_say")
+                    return
+                }
+                low.startsWith("vault seal ") -> {
+                    val rest = q.substring(11).trim()
+                    val sp = rest.indexOf(' ')
+                    if (sp > 0) {
+                        logLine(FullOsKernelExt.vaultSeal(this, rest.substring(0, sp), rest.substring(sp + 1)))
+                    } else {
+                        logLine("Usage: vault seal <tag> <secret>")
+                    }
+                    return
+                }
+                low.startsWith("vault unseal ") -> {
+                    logLine(FullOsKernelExt.vaultUnseal(this, q.substring(13)))
                     return
                 }
                 low == "os manifest" -> {
@@ -580,6 +632,12 @@ class MainActivity : Activity() {
                 runOnUiThread { logLine("\nBridge standby — Full OS kernel, 1B & modules active.") }
             }
         }
+    }
+
+    override fun onDestroy() {
+        tts?.stop()
+        tts?.shutdown()
+        super.onDestroy()
     }
 
     override fun onResume() {
