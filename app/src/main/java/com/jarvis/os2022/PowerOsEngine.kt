@@ -35,7 +35,7 @@ object PowerOsEngine {
         val keys = ctx.getSharedPreferences(VAULT_PREF, Context.MODE_PRIVATE).all.keys
             .map { it.toString() }
             .sorted()
-        if (keys.isEmpty()) return "[Vault] Empty — ready for 20GB+ scale packs & notes."
+        if (keys.isEmpty()) return "[Vault] Empty — ready for unlimited scale packs & notes."
         return "[Vault Tags (${keys.size})]\n" + keys.joinToString(", ")
     }
 
@@ -43,6 +43,26 @@ object PowerOsEngine {
         val dir = File(ctx.filesDir, "power_os_20gb_ready")
         if (!dir.exists()) dir.mkdirs()
         return dir
+    }
+
+    fun volumeDir(ctx: Context): File {
+        val dir = File(localWorkspaceDir(ctx), "volumes")
+        if (!dir.exists()) dir.mkdirs()
+        return dir
+    }
+
+    fun volCreate(ctx: Context, name: String, label: String): String {
+        val clean = name.trim().replace(Regex("[^a-zA-Z0-9._-]"), "_")
+        if (clean.isEmpty()) return "Usage: vol create <name> <scale_tag>"
+        val vf = File(volumeDir(ctx), "$clean.vol.meta")
+        vf.writeText("volume=$clean\nscale=${label.trim().ifEmpty { "UNLIMITED_OS_VOL" }}\nstatus=MOUNTED\n")
+        return "[FullOS Volume Mounted] ${vf.name} (${label.trim().ifEmpty { "UNLIMITED_OS_VOL" }})"
+    }
+
+    fun volInfo(ctx: Context): String {
+        val vols = volumeDir(ctx).listFiles()?.sortedBy { it.name } ?: emptyList()
+        if (vols.isEmpty()) return "[Volumes] No mounted volumes yet in power_os_20gb_ready/volumes/"
+        return "[Mounted Volumes (${vols.size})]\n" + vols.joinToString("\n") { it.name }
     }
 
     private fun safePackFile(ctx: Context, name: String): File? {
@@ -59,7 +79,7 @@ object PowerOsEngine {
     }
 
     fun packList(ctx: Context): String {
-        val files = localWorkspaceDir(ctx).listFiles()?.sortedBy { it.name } ?: emptyList()
+        val files = localWorkspaceDir(ctx).listFiles()?.filter { it.isFile }?.sortedBy { it.name } ?: emptyList()
         if (files.isEmpty()) return "[Packs] No packs yet in power_os_20gb_ready/"
         val totalBytes = files.sumOf { it.length() }
         val lines = files.map { "${it.name} (${it.length()} B)" }
@@ -83,6 +103,38 @@ object PowerOsEngine {
         }
         if (hits.isEmpty()) return "[Pack Search] No matches for '$query'"
         return "[Pack Search '$query' (${hits.size})]\n" + hits.joinToString("\n")
+    }
+
+    fun offlineKbAsk(ctx: Context, query: String): String {
+        val q = query.trim()
+        if (q.isEmpty()) return "Usage: kb ask <question_or_topic>"
+        val tokens = q.lowercase().split(Regex("[^a-z0-9]+")).filter { it.length >= 2 }
+        val scored = mutableListOf<Pair<Int, String>>()
+
+        val vaultAll = ctx.getSharedPreferences(VAULT_PREF, Context.MODE_PRIVATE).all
+        for ((k, v) in vaultAll) {
+            val txt = v?.toString() ?: ""
+            val low = txt.lowercase()
+            val score = tokens.count { low.contains(it) }
+            if (score > 0) scored.add(score to "Vault[$k]: ${txt.take(140)}")
+        }
+
+        val files = localWorkspaceDir(ctx).listFiles() ?: emptyArray()
+        for (f in files) {
+            if (!f.isFile) continue
+            val lines = runCatching { f.readLines() }.getOrDefault(emptyList())
+            lines.forEachIndexed { i, line ->
+                val low = line.lowercase()
+                val score = tokens.count { low.contains(it) }
+                if (score > 0) scored.add(score to "Pack[${f.name}:${i + 1}]: ${line.take(140)}")
+            }
+        }
+
+        if (scored.isEmpty()) {
+            return "[Offline KB] No local vault/pack match for '$q'. Save notes with 'vault save <tag> <text>' or 'pack write <name> <text>'."
+        }
+        val top = scored.sortedByDescending { it.first }.take(5).map { "[score=${it.first}] ${it.second}" }
+        return "[Offline KB Answer Context for '$q']\n" + top.joinToString("\n")
     }
 
     fun ruleAdd(ctx: Context, eventName: String, cmdChain: String): String {

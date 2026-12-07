@@ -274,6 +274,41 @@ class MainActivity : Activity() {
                     }
                     return
                 }
+                low == "vol info" -> {
+                    logLine(PowerOsEngine.volInfo(this))
+                    return
+                }
+                low.startsWith("vol create ") -> {
+                    val rest = q.substring(11).trim()
+                    val sp = rest.indexOf(' ')
+                    if (sp > 0) {
+                        logLine(PowerOsEngine.volCreate(this, rest.substring(0, sp), rest.substring(sp + 1)))
+                    } else {
+                        logLine(PowerOsEngine.volCreate(this, rest, "UNLIMITED_BEAST_VOL"))
+                    }
+                    return
+                }
+                low.startsWith("kb ask ") -> {
+                    logLine(PowerOsEngine.offlineKbAsk(this, q.substring(7)))
+                    return
+                }
+                low.startsWith("loop ") -> {
+                    val rest = q.substring(5).trim()
+                    val sp = rest.indexOf(' ')
+                    if (sp > 0) {
+                        val n = (rest.substring(0, sp).toIntOrNull() ?: 1).coerceIn(1, 25)
+                        val inner = rest.substring(sp + 1).trim()
+                        for (i in 1..n) {
+                            logLine("[Loop $i/$n] $inner")
+                            for (step in inner.split(";;").map { it.trim() }.filter { it.isNotEmpty() }) {
+                                executeSingleCommand(step)
+                            }
+                        }
+                    } else {
+                        logLine("Usage: loop <count> <command>")
+                    }
+                    return
+                }
                 low == "sys stats" -> {
                     logLine(PowerOsEngine.systemStats())
                     return
