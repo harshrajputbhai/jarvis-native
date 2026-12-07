@@ -706,6 +706,18 @@ class MainActivity : Activity() {
                     logLine(FullOsKernelGlobalKing.findCommand(q.substring(8)))
                     return
                 }
+                low == "radar scan" || low == "radar" -> {
+                    logLine(FullOsKernelStarkRadar.radarScan(this))
+                    return
+                }
+                low == "jarvis brief" || low == "voice pulse" -> {
+                    val radar = FullOsKernelStarkRadar.radarScan(this)
+                    val line = FullOsKernelStarkRadar.buildSpokenBrief(this)
+                    logLine("$radar
+[JARVIS Voice Brief] $line")
+                    speakOut(line)
+                    return
+                }
                 low == "vm list" -> {
                     logLine(FullOsKernelGodVm.vmList(this))
                     return
