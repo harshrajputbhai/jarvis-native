@@ -209,6 +209,10 @@ class MainActivity : Activity() {
                     }
                     return
                 }
+                low == "os build_report" || low == "build report" -> {
+                    logLine(FullOsKernel_BuildAudit.buildReport(this))
+                    return
+                }
                 low == "base status" || low == "base" -> {
                     logLine(FullOsKernel_EnterpriseBase.baseStatus(this))
                     return
