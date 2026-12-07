@@ -541,6 +541,26 @@ class MainActivity : Activity() {
                     logLine(FullOsKernelDenseCore.atomQuery(this, q.substring(11)))
                     return
                 }
+                low.startsWith("king crown ") -> {
+                    logLine(FullOsKernelGlobalKing.kingCrown(this, q.substring(11)))
+                    applyAtoms()
+                    return
+                }
+                low.startsWith("os bundle export") -> {
+                    val fn = if (q.length > 16) q.substring(16).trim() else "jarvis_2022_full_bundle.osb"
+                    logLine(FullOsKernelGlobalKing.bundleExport(this, fn))
+                    return
+                }
+                low.startsWith("os bundle import") -> {
+                    val fn = if (q.length > 16) q.substring(16).trim() else "jarvis_2022_full_bundle.osb"
+                    logLine(FullOsKernelGlobalKing.bundleImport(this, fn))
+                    applyAtoms()
+                    return
+                }
+                low.startsWith("os find ") -> {
+                    logLine(FullOsKernelGlobalKing.findCommand(q.substring(8)))
+                    return
+                }
                 low == "os finale" -> {
                     logLine(FullOsKernelFinale.osFinale(this))
                     return
